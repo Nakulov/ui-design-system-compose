@@ -1,0 +1,19 @@
+{
+  "enabledPlugins": {
+    "engineering-standards@engineering-standards": true
+  },
+  "extraKnownMarketplaces": {
+    "engineering-standards": {
+      "source": {
+        "source": "github",
+        "repo": "Nakulov/engineering-standards"
+      }
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(task:*)",
+      "Edit(/plans/journal/**)"
+    ]
+  }
+}
