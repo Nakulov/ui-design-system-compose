@@ -89,7 +89,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустой модуль собирается в CI под Android и десктоп
   - [x] Задача 1: Gradle запускается из репозитория
-  - [ ] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
+  - [x] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
   - [ ] Задача 3: PR проверяет задание `check`
   - [ ] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
@@ -129,7 +129,7 @@
 
 Тест: не применим — настройка сборки, её проверяет сама сборка.
 
-- [ ] 1. Создать `gradle.properties`:
+- [x] 1. Создать `gradle.properties`:
   ```properties
   # Локальная сборка — младше любой опубликованной версии; номер выпуска придёт через -Pversion.
   version=0.0.0-SNAPSHOT
@@ -139,7 +139,7 @@
   org.gradle.caching=true
   org.gradle.configuration-cache=true
   ```
-- [ ] 2. Создать `gradle/libs.versions.toml`:
+- [x] 2. Создать `gradle/libs.versions.toml`:
   ```toml
   # Каталог версий сборки и build-logic. Kotlin, Compose, AGP и SDK — как у моделей (ui-design-system,
   # kotlin/gradle/libs.versions.toml): обновляются вместе с ними.
@@ -171,7 +171,7 @@
   # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
   uidesign-multiplatform = { id = "uidesign.multiplatform" }
   ```
-- [ ] 3. Создать `settings.gradle.kts`:
+- [x] 3. Создать `settings.gradle.kts`:
   ```kotlin
   pluginManagement {
       includeBuild(/* rootProject = */ "build-logic")
@@ -230,7 +230,7 @@
 
   include(":uidesign-compose-core")
   ```
-- [ ] 4. Создать `build-logic/settings.gradle.kts`:
+- [x] 4. Создать `build-logic/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
       repositories {
@@ -265,7 +265,7 @@
 
   include(":convention")
   ```
-- [ ] 5. Создать `build-logic/convention/build.gradle.kts`:
+- [x] 5. Создать `build-logic/convention/build.gradle.kts`:
   ```kotlin
   plugins {
       `kotlin-dsl`
@@ -293,7 +293,7 @@
       "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}"
   }
   ```
-- [ ] 6. Создать `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/Libs.kt`:
+- [x] 6. Создать `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/Libs.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.buildlogic
 
@@ -305,7 +305,7 @@
   internal val Project.libs: LibrariesForLibs
       get() = the<LibrariesForLibs>()
   ```
-- [ ] 7. Создать `build-logic/convention/src/main/kotlin/uidesign.multiplatform.gradle.kts`:
+- [x] 7. Создать `build-logic/convention/src/main/kotlin/uidesign.multiplatform.gradle.kts`:
   ```kotlin
   import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
   import io.github.nakulov.uidesign.buildlogic.libs
@@ -364,14 +364,14 @@
       config.from(rootProject.file(/* path = */ "detekt-project.yml"))
   }
   ```
-- [ ] 8. Создать `detekt-project.yml`:
+- [x] 8. Создать `detekt-project.yml`:
   ```yaml
   # Правила detekt проекта — поверх конфига стандарта.
   naming:
     FunctionNaming: # Отступление от KT-NAME-6: функции @Composable — с заглавной буквы по соглашению Compose
       ignoreAnnotated: ['Composable']
   ```
-- [ ] 9. Создать `uidesign-compose-core/build.gradle.kts`:
+- [x] 9. Создать `uidesign-compose-core/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.uidesign.multiplatform)
@@ -382,9 +382,9 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 10. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Запустить `./gradlew build` — `BUILD SUCCESSFUL`, в выводе есть `:uidesign-compose-core:bundleAndroidMainAar` и `:uidesign-compose-core:desktopJar`
-- [ ] 12. Коммит
+- [x] 10. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 11. Запустить `./gradlew build` — `BUILD SUCCESSFUL`, в выводе есть `:uidesign-compose-core:bundleAndroidMainAar` и `:uidesign-compose-core:desktopJar`
+- [x] 12. Коммит
 
 ### Задача 3: PR проверяет задание `check`
 - Создать: `.github/workflows/check.yml` — проверка PR в `dev` и `long/**`
