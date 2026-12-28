@@ -156,7 +156,7 @@ PR 5 — отвечает за коробку компонента одним в
 - PR 3: Компоненты получают размер по `layout` модели
   - [x] Задача 5: Размер по одной оси
   - [x] Задача 6: Внутренние отступы
-  - [ ] Задача 7: Размер ребёнка внутри родителя
+  - [x] Задача 7: Размер ребёнка внутри родителя
   - [ ] Задача 8: Место для `fill` у корня экрана
   - [ ] Приёмка
 - PR 4: Компоненты оформляются по `appearance` модели
@@ -1367,7 +1367,7 @@ private fun toDp(spacing: Spacing): Dp {
 - Создать: `…/layout/ComponentOverlay.kt`, `…/layout/OverlayMeasurePolicy.kt` — дети друг над другом
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSizeSpec.kt`, `ComponentOverlaySpec.kt`, `ComponentOverlaySpecData.kt` — случаи из опытов груминга
 
-- [ ] 1. Тест: `fill` в родителе `hug` и в точном родителе, все дети `fill`, вложенная обёртка, настоящие `LazyColumn` и текст, компонент больше места, выравнивание — в том числе ребёнка `fill` в родителе `hug` с `min`.
+- [x] 1. Тест: `fill` в родителе `hug` и в точном родителе, все дети `fill`, вложенная обёртка, настоящие `LazyColumn` и текст, компонент больше места, выравнивание — в том числе ребёнка `fill` в родителе `hug` с `min`.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSizeSpec.kt`:
 ```kotlin
@@ -1593,7 +1593,7 @@ class ComponentOverlaySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: свой размер, `layout` ребёнка для родителя, раскладка наложения.
+- [x] 2. Минимальный код: свой размер, `layout` ребёнка для родителя, раскладка наложения.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSize.kt`:
 ```kotlin
@@ -1794,10 +1794,10 @@ public fun ComponentOverlay(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentSizeSpec*' --tests '*ComponentOverlaySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `withComponentSize` и `ComponentOverlay`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Назначать размер ребёнку внутри родителя»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentSizeSpec*' --tests '*ComponentOverlaySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `withComponentSize` и `ComponentOverlay`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Назначать размер ребёнку внутри родителя»
 
 ### Задача 8: Место для `fill` у корня экрана
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/RenderSpec.kt` — случай `fill` у корня

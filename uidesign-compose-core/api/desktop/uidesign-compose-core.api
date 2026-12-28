@@ -21,8 +21,20 @@ public final class io/github/nakulov/uidesign/compose/core/layout/AxisSizeKt {
 	public static final fun getFillSize (Landroidx/compose/ui/unit/Density;Lio/github/nakulov/uidesign/core/layout/LayoutDimension;Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;Ljava/util/List;)Ljava/lang/Integer;
 }
 
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentOverlayKt {
+	public static final fun ComponentOverlay (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingKt {
 	public static final fun withComponentPadding (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/padding/Padding;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentSizeKt {
+	public static final fun withComponentSize (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/layout/Layout;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/LayoutParentDataKt {
+	public static final fun getChildLayout (Landroidx/compose/ui/layout/IntrinsicMeasurable;)Lio/github/nakulov/uidesign/core/layout/Layout;
 }
 
 public final class io/github/nakulov/uidesign/compose/core/rendering/RenderKt {
