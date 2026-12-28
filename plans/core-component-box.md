@@ -155,7 +155,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Приёмка
 - PR 3: Компоненты получают размер по `layout` модели
   - [x] Задача 5: Размер по одной оси
-  - [ ] Задача 6: Внутренние отступы
+  - [x] Задача 6: Внутренние отступы
   - [ ] Задача 7: Размер ребёнка внутри родителя
   - [ ] Задача 8: Место для `fill` у корня экрана
   - [ ] Приёмка
@@ -1214,7 +1214,7 @@ private fun Density.toPx(size: Size): Int {
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPadding.kt` — отступы
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingSpec.kt`, `ComponentPaddingSpecData.kt` — виды отступов, письмо справа налево
 
-- [ ] 1. Тест: `all`, `symmetric`, `sides`, `sides` при письме справа налево.
+- [x] 1. Тест: `all`, `symmetric`, `sides`, `sides` при письме справа налево.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingSpecData.kt`:
 ```kotlin
@@ -1319,7 +1319,7 @@ class ComponentPaddingSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `Padding` модели — в отступы Compose.
+- [x] 2. Минимальный код: `Padding` модели — в отступы Compose.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPadding.kt`:
 ```kotlin
@@ -1356,10 +1356,10 @@ private fun toDp(spacing: Spacing): Dp {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentPaddingSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentPadding`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить внутренние отступы компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentPaddingSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentPadding`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить внутренние отступы компонента»
 
 ### Задача 7: Размер ребёнка внутри родителя
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSize.kt` — свой размер

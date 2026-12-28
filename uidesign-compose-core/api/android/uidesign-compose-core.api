@@ -21,6 +21,10 @@ public final class io/github/nakulov/uidesign/compose/core/layout/AxisSizeKt {
 	public static final fun getFillSize (Landroidx/compose/ui/unit/Density;Lio/github/nakulov/uidesign/core/layout/LayoutDimension;Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;Ljava/util/List;)Ljava/lang/Integer;
 }
 
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingKt {
+	public static final fun withComponentPadding (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/padding/Padding;)Landroidx/compose/ui/Modifier;
+}
+
 public final class io/github/nakulov/uidesign/compose/core/rendering/RenderKt {
 	public static final fun Render (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
