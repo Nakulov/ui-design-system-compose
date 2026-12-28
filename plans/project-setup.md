@@ -88,10 +88,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустой модуль собирается в CI под Android и десктоп
-  - [ ] Задача 1: Gradle запускается из репозитория
-  - [ ] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
-  - [ ] Задача 3: PR проверяет задание `check`
-  - [ ] Приёмка
+  - [x] Задача 1: Gradle запускается из репозитория
+  - [x] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
+  - [x] Задача 3: PR проверяет задание `check`
+  - [x] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
   - [ ] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
   - [ ] Задача 5: плагин `uidesign.component` для модулей компонентов
@@ -114,12 +114,12 @@
 
 Тест: не применим — готовые файлы Gradle без нашей логики. Проверки языка: не применимы — кода Kotlin нет. Команды — из корня рабочей копии.
 
-- [ ] 1. Создать папку: `mkdir -p gradle/wrapper`
-- [ ] 2. Скопировать скрипты: `cp -p /Users/nakulov/projects/ui-design-system/kotlin/gradlew /Users/nakulov/projects/ui-design-system/kotlin/gradlew.bat .`
-- [ ] 3. Скопировать wrapper: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
-- [ ] 4. Скопировать JVM демона: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/gradle-daemon-jvm.properties gradle/`
-- [ ] 5. Запустить `./gradlew --version` — в выводе `Gradle 9.8.2`
-- [ ] 6. Коммит
+- [x] 1. Создать папку: `mkdir -p gradle/wrapper`
+- [x] 2. Скопировать скрипты: `cp -p /Users/nakulov/projects/ui-design-system/kotlin/gradlew /Users/nakulov/projects/ui-design-system/kotlin/gradlew.bat .`
+- [x] 3. Скопировать wrapper: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
+- [x] 4. Скопировать JVM демона: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/gradle-daemon-jvm.properties gradle/`
+- [x] 5. Запустить `./gradlew --version` — в выводе `Gradle 9.8.2`
+- [x] 6. Коммит
 
 ### Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
 - Создать: `gradle.properties`, `gradle/libs.versions.toml`, `settings.gradle.kts` — корень сборки
@@ -129,7 +129,7 @@
 
 Тест: не применим — настройка сборки, её проверяет сама сборка.
 
-- [ ] 1. Создать `gradle.properties`:
+- [x] 1. Создать `gradle.properties`:
   ```properties
   # Локальная сборка — младше любой опубликованной версии; номер выпуска придёт через -Pversion.
   version=0.0.0-SNAPSHOT
@@ -139,7 +139,7 @@
   org.gradle.caching=true
   org.gradle.configuration-cache=true
   ```
-- [ ] 2. Создать `gradle/libs.versions.toml`:
+- [x] 2. Создать `gradle/libs.versions.toml`:
   ```toml
   # Каталог версий сборки и build-logic. Kotlin, Compose, AGP и SDK — как у моделей (ui-design-system,
   # kotlin/gradle/libs.versions.toml): обновляются вместе с ними.
@@ -171,7 +171,7 @@
   # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
   uidesign-multiplatform = { id = "uidesign.multiplatform" }
   ```
-- [ ] 3. Создать `settings.gradle.kts`:
+- [x] 3. Создать `settings.gradle.kts`:
   ```kotlin
   pluginManagement {
       includeBuild(/* rootProject = */ "build-logic")
@@ -230,7 +230,7 @@
 
   include(":uidesign-compose-core")
   ```
-- [ ] 4. Создать `build-logic/settings.gradle.kts`:
+- [x] 4. Создать `build-logic/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
       repositories {
@@ -265,7 +265,7 @@
 
   include(":convention")
   ```
-- [ ] 5. Создать `build-logic/convention/build.gradle.kts`:
+- [x] 5. Создать `build-logic/convention/build.gradle.kts`:
   ```kotlin
   plugins {
       `kotlin-dsl`
@@ -293,7 +293,7 @@
       "${plugin.pluginId}:${plugin.pluginId}.gradle.plugin:${plugin.version.requiredVersion}"
   }
   ```
-- [ ] 6. Создать `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/Libs.kt`:
+- [x] 6. Создать `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/Libs.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.buildlogic
 
@@ -305,7 +305,7 @@
   internal val Project.libs: LibrariesForLibs
       get() = the<LibrariesForLibs>()
   ```
-- [ ] 7. Создать `build-logic/convention/src/main/kotlin/uidesign.multiplatform.gradle.kts`:
+- [x] 7. Создать `build-logic/convention/src/main/kotlin/uidesign.multiplatform.gradle.kts`:
   ```kotlin
   import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
   import io.github.nakulov.uidesign.buildlogic.libs
@@ -364,14 +364,14 @@
       config.from(rootProject.file(/* path = */ "detekt-project.yml"))
   }
   ```
-- [ ] 8. Создать `detekt-project.yml`:
+- [x] 8. Создать `detekt-project.yml`:
   ```yaml
   # Правила detekt проекта — поверх конфига стандарта.
   naming:
     FunctionNaming: # Отступление от KT-NAME-6: функции @Composable — с заглавной буквы по соглашению Compose
       ignoreAnnotated: ['Composable']
   ```
-- [ ] 9. Создать `uidesign-compose-core/build.gradle.kts`:
+- [x] 9. Создать `uidesign-compose-core/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.uidesign.multiplatform)
@@ -382,16 +382,16 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 10. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Запустить `./gradlew build` — `BUILD SUCCESSFUL`, в выводе есть `:uidesign-compose-core:bundleAndroidMainAar` и `:uidesign-compose-core:desktopJar`
-- [ ] 12. Коммит
+- [x] 10. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 11. Запустить `./gradlew build` — `BUILD SUCCESSFUL`, в выводе есть `:uidesign-compose-core:bundleAndroidMainAar` и `:uidesign-compose-core:desktopJar`
+- [x] 12. Коммит
 
 ### Задача 3: PR проверяет задание `check`
 - Создать: `.github/workflows/check.yml` — проверка PR в `dev` и `long/**`
 
 Тест: не применим — workflow проверяется прогоном в PR блока. Проверки языка: не применимы.
 
-- [ ] 1. Создать `.github/workflows/check.yml`:
+- [x] 1. Создать `.github/workflows/check.yml`:
   ```yaml
   name: check
 
@@ -428,12 +428,12 @@
         - name: Сборка и тесты
           run: ./gradlew build
   ```
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Пустой модуль собирается под Android и десктоп: есть `uidesign-compose-core/build/outputs/aar/` и `uidesign-compose-core/build/libs/`
-- [ ] Задание `check` в PR зелёное; ошибка 401 или 403 от `maven.pkg.github.com` — остановиться и предложить пользователю запасной вариант с `GPR_KEY`
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Пустой модуль собирается под Android и десктоп: есть `uidesign-compose-core/build/outputs/aar/` и `uidesign-compose-core/build/libs/`
+- [x] Задание `check` в PR зелёное; ошибка 401 или 403 от `maven.pkg.github.com` — остановиться и предложить пользователю запасной вариант с `GPR_KEY` — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 2: модули библиотеки подключаются готовыми convention-плагинами
 **Объём:** четыре convention-плагина, эталон ABI, подключение; ≈ 11 файлов

@@ -1,0 +1,4 @@
+# Правила detekt проекта — поверх конфига стандарта.
+naming:
+  FunctionNaming: # Отступление от KT-NAME-6: функции @Composable — с заглавной буквы по соглашению Compose
+    ignoreAnnotated: ['Composable']

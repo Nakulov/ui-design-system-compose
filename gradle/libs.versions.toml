@@ -1,0 +1,29 @@
+# Каталог версий сборки и build-logic. Kotlin, Compose, AGP и SDK — как у моделей (ui-design-system,
+# kotlin/gradle/libs.versions.toml): обновляются вместе с ними.
+[versions]
+kotlin = "2.4.21"
+agp = "9.4.1"
+# Compose UI 1.13 требует compileSdk не ниже 37.1.
+android-compileSdk = "37"
+android-compileSdkMinor = "1"
+android-minSdk = "24"
+# Модели собраны под Java 21: на JVM ниже их классы не загрузятся.
+jvm = "21"
+standards = "2.0.0"
+# Версия detekt-gradle-plugin — как в зависимостях standards.
+detekt = "2.0.0-alpha.6"
+kotestkit = "2.3.1"
+mockk = "1.14.9"
+
+[libraries]
+detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+
+[plugins]
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
+
+# Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+uidesign-multiplatform = { id = "uidesign.multiplatform" }
