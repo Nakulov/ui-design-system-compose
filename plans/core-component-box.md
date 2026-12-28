@@ -160,7 +160,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 8: Место для `fill` у корня экрана
   - [x] Приёмка
 - PR 4: Компоненты оформляются по `appearance` модели
-  - [ ] Задача 9: Вид по состоянию
+  - [x] Задача 9: Вид по состоянию
   - [ ] Задача 10: Слои оформления
   - [ ] Приёмка
 - PR 5: Модуль компонента получает коробку одним вызовом
@@ -1971,7 +1971,7 @@ public fun Render(
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceState.kt` — вид по состоянию
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceStateSpec.kt`, `AppearanceStateSpecData.kt` — сочетания состояний
 
-- [ ] 1. Тест: `Control`, `Focusable`, `Selectable`; недоступный важнее нажатого и фокуса; обычный вид каждого варианта.
+- [x] 1. Тест: `Control`, `Focusable`, `Selectable`; недоступный важнее нажатого и фокуса; обычный вид каждого варианта.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceStateSpecData.kt`:
 ```kotlin
@@ -2111,7 +2111,7 @@ class AppearanceStateSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: по функции на вариант `Appearance`. `getDefaultPlain` понадобится вырезу под индикатор (задача 11).
+- [x] 2. Минимальный код: по функции на вариант `Appearance`. `getDefaultPlain` понадобится вырезу под индикатор (задача 11).
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceState.kt`:
 ```kotlin
@@ -2164,10 +2164,10 @@ internal fun Appearance.getDefaultPlain(): Appearance.Plain {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились три `getPlain`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Выбирать вид компонента по состоянию»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились три `getPlain`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Выбирать вид компонента по состоянию»
 
 ### Задача 10: Слои оформления
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearance.kt` — слои оформления
