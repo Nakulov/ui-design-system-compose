@@ -98,7 +98,7 @@
   - [x] Задача 6: CI проверяет публикацию
   - [x] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
-  - [ ] Задача 7: правила проекта в `docs/project/`
+  - [x] Задача 7: правила проекта в `docs/project/`
   - [ ] Задача 8: `README.md`
   - [ ] Приёмка
 
@@ -653,7 +653,7 @@
 
 Тест: не применим — текст. Проверки языка: не применимы.
 
-- [ ] 1. Создать `docs/project/README.md`:
+- [x] 1. Создать `docs/project/README.md`:
   ```markdown
   # Правила проекта
 
@@ -665,7 +665,7 @@
   | делаешь или правишь компонент | [components.md](components.md) | до коммита: `./gradlew :<модуль>:check` — `BUILD SUCCESSFUL` |
   | меняешь публичный API модуля | — | после правки: `./gradlew :<модуль>:updateKotlinAbi` — отдельной командой, не вместе с `build` или `check` |
   ```
-- [ ] 2. Создать `docs/project/modules.md`:
+- [x] 2. Создать `docs/project/modules.md`:
   ````markdown
   # Модули
 
@@ -714,7 +714,7 @@
 
   Kotlin, Compose, AGP и SDK — как в `kotlin/gradle/libs.versions.toml` репозитория `ui-design-system`: обновляются вместе с моделями. JVM — не ниже той, под которую собраны модели.
   ````
-- [ ] 3. Создать `docs/project/components.md`:
+- [x] 3. Создать `docs/project/components.md`:
   ````markdown
   # Компоненты
 
@@ -757,7 +757,7 @@
 
   - `KT-NAME-6` — функции `@Composable` называются с заглавной буквы: `Container`, а не `container`. Причина: соглашение Compose, и так же названы функции `ComponentRenderers`. Проверка — `detekt-project.yml`.
   ````
-- [ ] 4. Коммит
+- [x] 4. Коммит
 
 ### Задача 8: `README.md`
 - Создать: `README.md` — что за библиотека и как собрать
