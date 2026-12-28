@@ -146,8 +146,8 @@ PR 5 — отвечает за коробку компонента одним в
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Цвет и стиль текста берутся из темы приложения
   - [x] Задача 1: Сборка общего модуля с Compose
-  - [ ] Задача 2: Цвет и стиль текста из темы
-  - [ ] Приёмка
+  - [x] Задача 2: Цвет и стиль текста из темы
+  - [x] Приёмка
 - PR 2: Приложение показывает модель своими отрисовщиками
   - [ ] Задача 3: Обёртка экрана
   - [ ] Задача 4: Отрисовка модели
@@ -266,7 +266,7 @@ uidesign-shared = { id = "uidesign.shared" }
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/theme/SampleTheme.kt`, `RoleColorSpec.kt`, `RoleColorSpecData.kt` — выбор цвета
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/UiResult.kt`, `theme/RoleTextStyleSpec.kt`, `theme/RoleTextStyleSpecData.kt` — стиль текста
 
-- [ ] 1. Тест: цвет светлой и тёмной темы, замена алиаса по имени, `custom` тема не меняет; стиль алиаса и его замена.
+- [x] 1. Тест: цвет светлой и тёмной темы, замена алиаса по имени, `custom` тема не меняет; стиль алиаса и его замена.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/theme/SampleTheme.kt`:
 ```kotlin
@@ -473,7 +473,7 @@ class RoleTextStyleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: интерфейс темы и перевод ролей в значения Compose.
+- [x] 2. Минимальный код: интерфейс темы и перевод ролей в значения Compose.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/theme/ComponentTheme.kt`:
 ```kotlin
@@ -556,16 +556,16 @@ public fun ComponentTheme.getTextStyle(role: TypographyRole): TextStyle {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Role*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `ComponentTheme`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить тему приложения»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Role*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `ComponentTheme`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить тему приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Цвет и стиль текста роли берутся из темы приложения (`RoleColorSpec`, `RoleTextStyleSpec`)
-- [ ] Крайние случаи: роль, которой нет в теме, `ColorRole.Custom` — есть в спеках
-- [ ] Документация: `docs/project/modules.md` — плагин `uidesign.shared`, отступления `KT-NAME-12` и `KT-KIT-3`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Цвет и стиль текста роли берутся из темы приложения (`RoleColorSpec`, `RoleTextStyleSpec`)
+- [x] Крайние случаи: роль, которой нет в теме, `ColorRole.Custom` — есть в спеках
+- [x] Документация: `docs/project/modules.md` — плагин `uidesign.shared`, отступления `KT-NAME-12` и `KT-KIT-3`
 
 ## PR 2: Приложение показывает модель своими отрисовщиками
 **Объём:** `UiDesign`, пакет `rendering`, текущая тема; 9 файлов
