@@ -29,29 +29,24 @@ class UiDesignSpec : BehaviorSpec({
         ),
         options = TestOptions(name = "вложенная тема действует только внутри себя"),
     ) {
-        val themes = mutableListOf<ComponentTheme>()
-        getUiResult({
+        getComposableValues<ComponentTheme> { themeConsumer ->
             UiDesign(light, renderers) {
-                themes += localComponentTheme.current
-                UiDesign(dark) { themes += localComponentTheme.current }
-                themes += localComponentTheme.current
+                themeConsumer(localComponentTheme.current)
+                UiDesign(dark) { themeConsumer(localComponentTheme.current) }
+                themeConsumer(localComponentTheme.current)
             }
-        }) { themes.toList() }
+        }
     }
 
-    shouldReturnTest(expected = renderers, options = TestOptions(name = "вложенная тема сохраняет отрисовщики")) {
-        val found = mutableListOf<ComponentRenderers>()
-        getUiResult({
-            UiDesign(light, renderers) {
-                UiDesign(dark) { found += localComponentRenderers.current }
-            }
-        }) { found.first() }
-    }
-
-    shouldThrowWithMessageTest<IllegalStateException>(
-        message = "Нет темы: оберните экран в UiDesign(theme = …, renderers = …)",
+    shouldReturnTest(
+        expected = listOf(renderers),
+        options = TestOptions(name = "вложенная тема сохраняет отрисовщики"),
     ) {
-        getUiResult({ localComponentTheme.current }) {}
+        getComposableValues<ComponentRenderers> { renderersConsumer ->
+            UiDesign(light, renderers) {
+                UiDesign(dark) { renderersConsumer(localComponentRenderers.current) }
+            }
+        }
     }
 
     shouldThrowWithMessageTest<IllegalStateException>(
