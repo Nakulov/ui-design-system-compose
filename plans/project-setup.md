@@ -98,9 +98,9 @@
   - [x] Задача 6: CI проверяет публикацию
   - [x] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
-  - [ ] Задача 7: правила проекта в `docs/project/`
-  - [ ] Задача 8: `README.md`
-  - [ ] Приёмка
+  - [x] Задача 7: правила проекта в `docs/project/`
+  - [x] Задача 8: `README.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - включить обязательную проверку `check`
@@ -653,7 +653,7 @@
 
 Тест: не применим — текст. Проверки языка: не применимы.
 
-- [ ] 1. Создать `docs/project/README.md`:
+- [x] 1. Создать `docs/project/README.md`:
   ```markdown
   # Правила проекта
 
@@ -665,7 +665,7 @@
   | делаешь или правишь компонент | [components.md](components.md) | до коммита: `./gradlew :<модуль>:check` — `BUILD SUCCESSFUL` |
   | меняешь публичный API модуля | — | после правки: `./gradlew :<модуль>:updateKotlinAbi` — отдельной командой, не вместе с `build` или `check` |
   ```
-- [ ] 2. Создать `docs/project/modules.md`:
+- [x] 2. Создать `docs/project/modules.md`:
   ````markdown
   # Модули
 
@@ -714,7 +714,7 @@
 
   Kotlin, Compose, AGP и SDK — как в `kotlin/gradle/libs.versions.toml` репозитория `ui-design-system`: обновляются вместе с моделями. JVM — не ниже той, под которую собраны модели.
   ````
-- [ ] 3. Создать `docs/project/components.md`:
+- [x] 3. Создать `docs/project/components.md`:
   ````markdown
   # Компоненты
 
@@ -757,14 +757,14 @@
 
   - `KT-NAME-6` — функции `@Composable` называются с заглавной буквы: `Container`, а не `container`. Причина: соглашение Compose, и так же названы функции `ComponentRenderers`. Проверка — `detekt-project.yml`.
   ````
-- [ ] 4. Коммит
+- [x] 4. Коммит
 
 ### Задача 8: `README.md`
 - Создать: `README.md` — что за библиотека и как собрать
 
 Тест: не применим — текст. Проверки языка: не применимы.
 
-- [ ] 1. Создать `README.md`:
+- [x] 1. Создать `README.md`:
   ````markdown
   # ui-design-system-compose
 
@@ -803,13 +803,13 @@
 
   Работаем по стандарту [engineering-standards](https://github.com/Nakulov/engineering-standards): груминг → план → выполнение → PR в `dev`. Его скиллы подключены плагином в `.claude/settings.json`.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `ls README.md docs/project/README.md docs/project/modules.md docs/project/components.md` — код выхода 0, все четыре файла на месте
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Имена плагинов и модулей в `docs/project/` совпадают с `gradle/libs.versions.toml` и `build-logic/convention/src/main/kotlin/`
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `ls README.md docs/project/README.md docs/project/modules.md docs/project/components.md` — код выхода 0, все четыре файла на месте
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Имена плагинов и модулей в `docs/project/` совпадают с `gradle/libs.versions.toml` и `build-logic/convention/src/main/kotlin/`
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## После завершения
 - Обязательная проверка: после слияния в `dev`, когда на нём прошёл первый прогон `check`, запустить `task setup` в папке проекта → `check` становится обязательной проверкой PR
