@@ -99,7 +99,7 @@
   - [x] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
   - [x] Задача 7: правила проекта в `docs/project/`
-  - [ ] Задача 8: `README.md`
+  - [x] Задача 8: `README.md`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -764,7 +764,7 @@
 
 Тест: не применим — текст. Проверки языка: не применимы.
 
-- [ ] 1. Создать `README.md`:
+- [x] 1. Создать `README.md`:
   ````markdown
   # ui-design-system-compose
 
@@ -803,7 +803,7 @@
 
   Работаем по стандарту [engineering-standards](https://github.com/Nakulov/engineering-standards): груминг → план → выполнение → PR в `dev`. Его скиллы подключены плагином в `.claude/settings.json`.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
 - [ ] Запустить `ls README.md docs/project/README.md docs/project/modules.md docs/project/components.md` — код выхода 0, все четыре файла на месте
