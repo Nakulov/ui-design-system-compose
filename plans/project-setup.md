@@ -100,7 +100,7 @@
 - PR 3: правила проекта говорят, как добавить компонент
   - [x] Задача 7: правила проекта в `docs/project/`
   - [x] Задача 8: `README.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - включить обязательную проверку `check`
@@ -806,10 +806,10 @@
 - [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `ls README.md docs/project/README.md docs/project/modules.md docs/project/components.md` — код выхода 0, все четыре файла на месте
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Имена плагинов и модулей в `docs/project/` совпадают с `gradle/libs.versions.toml` и `build-logic/convention/src/main/kotlin/`
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `ls README.md docs/project/README.md docs/project/modules.md docs/project/components.md` — код выхода 0, все четыре файла на месте
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Имена плагинов и модулей в `docs/project/` совпадают с `gradle/libs.versions.toml` и `build-logic/convention/src/main/kotlin/`
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## После завершения
 - Обязательная проверка: после слияния в `dev`, когда на нём прошёл первый прогон `check`, запустить `task setup` в папке проекта → `check` становится обязательной проверкой PR
