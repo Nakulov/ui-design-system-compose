@@ -1,6 +1,15 @@
 package io.github.nakulov.uidesign.compose.core.rendering
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.uidesign.components.badge.Badge
@@ -8,12 +17,17 @@ import io.github.nakulov.uidesign.compose.core.UiDesign
 import io.github.nakulov.uidesign.compose.core.getUiResult
 import io.github.nakulov.uidesign.compose.core.theme.SampleTheme
 import io.github.nakulov.uidesign.core.component.Component
+import io.github.nakulov.uidesign.core.layout.Layout
+import io.github.nakulov.uidesign.core.layout.LayoutDimension
+import io.github.nakulov.uidesign.core.layout.LayoutSizing
 import io.github.nakulov.uidesign.runtime.Interaction
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
+
+private const val ROOT_TAG = "root"
 
 @OptIn(ExperimentalTestApi::class)
 class RenderSpec : BehaviorSpec({
@@ -33,6 +47,27 @@ class RenderSpec : BehaviorSpec({
             then {
                 verifySequence { renderConsumer(badge, interactionConsumer) }
             }
+        }
+    }
+
+    shouldReturnTest(
+        expected = IntSize(width = 400, height = 300),
+        options = TestOptions(name = "fill у корня экрана — всё место"),
+    ) {
+        val fill = LayoutDimension(sizing = LayoutSizing.Fill)
+        val renderers = ComponentRenderersBridge { _, modifier, _ -> Box(modifier.testTag(ROOT_TAG)) }
+        getUiResult({
+            UiDesign(SampleTheme(), renderers) {
+                Box(Modifier.size(width = 400.dp, height = 300.dp)) {
+                    Render(
+                        Badge(layout = Layout(width = fill, height = fill)),
+                        interactionConsumer = interactionConsumer,
+                    )
+                }
+            }
+        }) {
+            onNodeWithTag(ROOT_TAG).fetchSemanticsNode()
+                .size
         }
     }
 })

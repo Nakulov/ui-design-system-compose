@@ -93,7 +93,7 @@ PR 4 — отвечает за оформление компонента (9 фа
 - Создать: `desktopTest/<core>/ScreenPixel.kt` — цвет точки экрана
 - Изменить: два файла `api/`
 
-PR 5 — отвечает за коробку компонента одним вызовом (19 файлов):
+PR 5 — отвечает за коробку компонента одним вызовом (20 файлов):
 - Создать: `commonMain/<core>/event/ComponentPress.kt` — описание нажатий компонента
 - Создать: `commonMain/<core>/event/PressModifier.kt` — обработка нажатий; вход: `Modifier.withComponentPress(press, interactionConsumer)`
 - Создать: `commonMain/<core>/event/ForwardedPress.kt` — касания части передаются компоненту
@@ -107,6 +107,7 @@ PR 5 — отвечает за коробку компонента одним в
 - Создать: `desktopTest/<core>/`: `SampleScreen.kt`, `ComponentRootSpec.kt`, `ComponentRootSpecData.kt` — нажатия, вырез, индикаторы
 - Изменить: `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts` — `uidesign.shared` и `core`
 - Изменить: `docs/project/modules.md`, `docs/project/components.md` — что даёт плагин, как собрать компонент
+- Изменить: `.claude/settings.json` — тесты из Claude не забирают фокус
 - Изменить: два файла `api/`
 
 ## Прогресс
@@ -153,11 +154,11 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 4: Отрисовка модели
   - [x] Приёмка
 - PR 3: Компоненты получают размер по `layout` модели
-  - [ ] Задача 5: Размер по одной оси
-  - [ ] Задача 6: Внутренние отступы
-  - [ ] Задача 7: Размер ребёнка внутри родителя
-  - [ ] Задача 8: Место для `fill` у корня экрана
-  - [ ] Приёмка
+  - [x] Задача 5: Размер по одной оси
+  - [x] Задача 6: Внутренние отступы
+  - [x] Задача 7: Размер ребёнка внутри родителя
+  - [x] Задача 8: Место для `fill` у корня экрана
+  - [x] Приёмка
 - PR 4: Компоненты оформляются по `appearance` модели
   - [ ] Задача 9: Вид по состоянию
   - [ ] Задача 10: Слои оформления
@@ -166,6 +167,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [ ] Задача 11: Место индикатора и форма выреза
   - [ ] Задача 12: Готовый корень компонента
   - [ ] Задача 13: Плагин компонента подключает `core`
+  - [ ] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -938,7 +940,7 @@ public fun Render(
 - Создать: `…/layout/AxisSize.kt` — размер по оси
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisSizeSpec.kt`, `AxisSizeSpecData.kt` — `hug`, `fill`, `fixed`, `min`, `max`, корень экрана
 
-- [ ] 1. Тест: свои границы компонента, размер `fill` от родителя, корень экрана.
+- [x] 1. Тест: свои границы компонента, размер `fill` от родителя, корень экрана.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisSizeSpecData.kt`:
 ```kotlin
@@ -1114,7 +1116,7 @@ class AxisSizeSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: границы по оси и три правила размера.
+- [x] 2. Минимальный код: границы по оси и три правила размера.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisBounds.kt`:
 ```kotlin
@@ -1203,16 +1205,16 @@ private fun Density.toPx(size: Size): Int {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AxisSizeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `getFillSize`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Считать размер компонента по оси»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AxisSizeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `getFillSize`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Считать размер компонента по оси»
 
 ### Задача 6: Внутренние отступы
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPadding.kt` — отступы
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingSpec.kt`, `ComponentPaddingSpecData.kt` — виды отступов, письмо справа налево
 
-- [ ] 1. Тест: `all`, `symmetric`, `sides`, `sides` при письме справа налево.
+- [x] 1. Тест: `all`, `symmetric`, `sides`, `sides` при письме справа налево.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingSpecData.kt`:
 ```kotlin
@@ -1317,7 +1319,7 @@ class ComponentPaddingSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `Padding` модели — в отступы Compose.
+- [x] 2. Минимальный код: `Padding` модели — в отступы Compose.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPadding.kt`:
 ```kotlin
@@ -1354,10 +1356,10 @@ private fun toDp(spacing: Spacing): Dp {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentPaddingSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentPadding`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить внутренние отступы компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentPaddingSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentPadding`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить внутренние отступы компонента»
 
 ### Задача 7: Размер ребёнка внутри родителя
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSize.kt` — свой размер
@@ -1365,7 +1367,7 @@ private fun toDp(spacing: Spacing): Dp {
 - Создать: `…/layout/ComponentOverlay.kt`, `…/layout/OverlayMeasurePolicy.kt` — дети друг над другом
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSizeSpec.kt`, `ComponentOverlaySpec.kt`, `ComponentOverlaySpecData.kt` — случаи из опытов груминга
 
-- [ ] 1. Тест: `fill` в родителе `hug` и в точном родителе, все дети `fill`, вложенная обёртка, настоящие `LazyColumn` и текст, компонент больше места, выравнивание — в том числе ребёнка `fill` в родителе `hug` с `min`.
+- [x] 1. Тест: `fill` в родителе `hug` и в точном родителе, все дети `fill`, вложенная обёртка, настоящие `LazyColumn` и текст, компонент больше места, выравнивание — в том числе ребёнка `fill` в родителе `hug` с `min`.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSizeSpec.kt`:
 ```kotlin
@@ -1591,7 +1593,7 @@ class ComponentOverlaySpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: свой размер, `layout` ребёнка для родителя, раскладка наложения.
+- [x] 2. Минимальный код: свой размер, `layout` ребёнка для родителя, раскладка наложения.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentSize.kt`:
 ```kotlin
@@ -1792,10 +1794,10 @@ public fun ComponentOverlay(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentSizeSpec*' --tests '*ComponentOverlaySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `withComponentSize` и `ComponentOverlay`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Назначать размер ребёнку внутри родителя»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentSizeSpec*' --tests '*ComponentOverlaySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `withComponentSize` и `ComponentOverlay`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Назначать размер ребёнку внутри родителя»
 
 ### Задача 8: Место для `fill` у корня экрана
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/RenderSpec.kt` — случай `fill` у корня
@@ -1803,7 +1805,7 @@ public fun ComponentOverlay(
 - Создать: `…/rendering/RenderChild.kt` — вход ребёнка
 - Изменить: `…/rendering/Render.kt` — место для корня экрана
 
-- [ ] 1. Падающий тест: модель с `fill` занимает всё место 400 × 300. Файл целиком:
+- [x] 1. Падающий тест: модель с `fill` занимает всё место 400 × 300. Файл целиком:
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/RenderSpec.kt`:
 ```kotlin
@@ -1882,8 +1884,8 @@ class RenderSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — падает: `expected:<400 x 300> but was:<0 x 0>`
-- [ ] 3. Минимальный код. В `ComponentSize.kt` после `withComponentSize` добавить:
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — падает: `expected:<400 x 300> but was:<0 x 0>`
+- [x] 3. Минимальный код. В `ComponentSize.kt` после `withComponentSize` добавить:
 ```kotlin
 internal fun Modifier.withScreenFill(layout: Layout): Modifier = layout { measurable, constraints ->
     val width = getScreenBounds(layout.width, constraints.widthBounds)
@@ -1952,15 +1954,15 @@ public fun Render(
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `RenderChild`
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, код и `api/` вместе: «Выделять место корню экрана»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `RenderChild`
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, код и `api/` вместе: «Выделять место корню экрана»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Размеры `hug`, `fill`, `fixed`, `min`, `max` считаются по `layout` модели (`AxisSizeSpec`, `ComponentOverlaySpec`)
-- [ ] Крайние случаи: все дети `fill`, ребёнок `fill` в родителе `hug` с `min`, вложенная обёртка, `LazyColumn`, прокрутка, компонент больше места — есть в спеках
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Размеры `hug`, `fill`, `fixed`, `min`, `max` считаются по `layout` модели (`AxisSizeSpec`, `ComponentOverlaySpec`)
+- [x] Крайние случаи: все дети `fill`, ребёнок `fill` в родителе `hug` с `min`, вложенная обёртка, `LazyColumn`, прокрутка, компонент больше места — есть в спеках
 
 ## PR 4: Компоненты оформляются по `appearance` модели
 **Объём:** пакет `appearance`; 9 файлов
@@ -2493,7 +2495,7 @@ private fun Modifier.withClip(isClipped: Boolean, shape: Shape): Modifier {
 - [ ] Крайние случаи: нет фона, обводка нулевой толщины, наложение без `clip`, недоступный и нажатый сразу — есть в спеках
 
 ## PR 5: Модуль компонента получает коробку одним вызовом
-**Объём:** пакеты `event` и `indicator`, `ComponentRoot`, плагин компонента, правила проекта; 19 файлов
+**Объём:** пакеты `event` и `indicator`, `ComponentRoot`, плагин компонента, правила проекта; 20 файлов
 
 ### Задача 11: Место индикатора и форма выреза
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt` — место и форма
@@ -3702,6 +3704,20 @@ private fun makeInteraction(event: PressableEvent): PressableInteraction {
 
 - [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — «Подключить коробку компонента в плагин»
+
+### Задача 14: Тесты из Claude не забирают фокус на маке
+- Изменить: `.claude/settings.json` — флаг для Java-процессов, которые запускает Claude
+
+Тест: не применим — логики нет. Флаг проверен замером 2026-12-28: `desktopTest` прошёл, активное приложение не сменилось. То же решение в android-arch (#265).
+
+- [ ] 1. `.claude/settings.json`: первым ключом добавить блок `env`, остальное не менять:
+```json
+  "env": {
+    "JAVA_TOOL_OPTIONS": "-Dapple.awt.UIElement=true"
+  },
+```
+- [ ] 2. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [ ] 3. Коммит — «Не забирать фокус тестами из Claude»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
