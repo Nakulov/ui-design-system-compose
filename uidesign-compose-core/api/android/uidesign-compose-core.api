@@ -37,6 +37,10 @@ public final class io/github/nakulov/uidesign/compose/core/layout/LayoutParentDa
 	public static final fun getChildLayout (Landroidx/compose/ui/layout/IntrinsicMeasurable;)Lio/github/nakulov/uidesign/core/layout/Layout;
 }
 
+public final class io/github/nakulov/uidesign/compose/core/rendering/RenderChildKt {
+	public static final fun RenderChild (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/nakulov/uidesign/compose/core/rendering/RenderKt {
 	public static final fun Render (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }

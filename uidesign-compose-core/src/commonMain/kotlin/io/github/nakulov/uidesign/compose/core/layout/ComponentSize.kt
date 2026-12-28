@@ -20,6 +20,15 @@ public fun Modifier.withComponentSize(layout: Layout): Modifier = layout { measu
     }
 }
 
+internal fun Modifier.withScreenFill(layout: Layout): Modifier = layout { measurable, constraints ->
+    val width = getScreenBounds(layout.width, constraints.widthBounds)
+    val height = getScreenBounds(layout.height, constraints.heightBounds)
+    val placeable = measurable.measure(makeConstraints(width, height))
+    layout(placeable.width, placeable.height) {
+        placeable.placeRelative(x = 0, y = 0)
+    }
+}
+
 internal val Constraints.widthBounds: AxisBounds
     get() = AxisBounds(min = minWidth, max = maxWidth)
 

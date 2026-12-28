@@ -157,7 +157,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 5: Размер по одной оси
   - [x] Задача 6: Внутренние отступы
   - [x] Задача 7: Размер ребёнка внутри родителя
-  - [ ] Задача 8: Место для `fill` у корня экрана
+  - [x] Задача 8: Место для `fill` у корня экрана
   - [ ] Приёмка
 - PR 4: Компоненты оформляются по `appearance` модели
   - [ ] Задача 9: Вид по состоянию
@@ -1805,7 +1805,7 @@ public fun ComponentOverlay(
 - Создать: `…/rendering/RenderChild.kt` — вход ребёнка
 - Изменить: `…/rendering/Render.kt` — место для корня экрана
 
-- [ ] 1. Падающий тест: модель с `fill` занимает всё место 400 × 300. Файл целиком:
+- [x] 1. Падающий тест: модель с `fill` занимает всё место 400 × 300. Файл целиком:
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/RenderSpec.kt`:
 ```kotlin
@@ -1884,8 +1884,8 @@ class RenderSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — падает: `expected:<400 x 300> but was:<0 x 0>`
-- [ ] 3. Минимальный код. В `ComponentSize.kt` после `withComponentSize` добавить:
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — падает: `expected:<400 x 300> but was:<0 x 0>`
+- [x] 3. Минимальный код. В `ComponentSize.kt` после `withComponentSize` добавить:
 ```kotlin
 internal fun Modifier.withScreenFill(layout: Layout): Modifier = layout { measurable, constraints ->
     val width = getScreenBounds(layout.width, constraints.widthBounds)
@@ -1954,10 +1954,10 @@ public fun Render(
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `RenderChild`
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — тест, код и `api/` вместе: «Выделять место корню экрана»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `RenderChild`
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — тест, код и `api/` вместе: «Выделять место корню экрана»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
