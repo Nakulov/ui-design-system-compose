@@ -32,7 +32,7 @@ public final class io/github/nakulov/uidesign/compose/core/event/ComponentPress 
 }
 
 public final class io/github/nakulov/uidesign/compose/core/event/PressModifierKt {
-	public static final fun withComponentPress (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;Lkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+	public static final fun withComponentPress (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/Indication;)Landroidx/compose/ui/Modifier;
 }
 
 public final class io/github/nakulov/uidesign/compose/core/layout/AxisBounds {

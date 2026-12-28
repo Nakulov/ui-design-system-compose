@@ -93,8 +93,7 @@ class ComponentAppearanceSpec : BehaviorSpec({
         shouldReturnTest(expected, options = TestOptions(name)) {
             val component = Modifier.padding(all = 40.dp)
                 .size(size = 100.dp)
-                .withComponentStroke(appearance, SampleTheme())
-                .withComponentSurface(appearance, SampleTheme())
+                .withComponentAppearance(appearance, SampleTheme())
             getUiResult({
                 Box(screen) {
                     Box(component) { Box(content) }

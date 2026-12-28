@@ -16,29 +16,51 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.uidesign.compose.core.theme.ComponentTheme
 import io.github.nakulov.uidesign.compose.core.theme.getColor
 import io.github.nakulov.uidesign.core.appearance.Appearance
+import io.github.nakulov.uidesign.core.appearance.AppearanceStroke
 import io.github.nakulov.uidesign.foundation.cornerradius.CornerRadius
 import io.github.nakulov.uidesign.foundation.elevation.Elevation
 
-// Слои снизу вверх: тень, фон, содержимое, наложение. Наложение обрезается по скруглению всегда, содержимое — только с
-// clip. Обводка отдельно, в withComponentStroke: между ней и наложением встаёт отклик на нажатие.
-internal fun Modifier.withComponentSurface(appearance: Appearance.Plain, theme: ComponentTheme): Modifier {
+// Слои снизу вверх: тень, фон, содержимое, наложение, отклик на нажатие, обводка. Наложение обрезается по скруглению
+// всегда, содержимое — с clip и у нажимаемого: обрезка волны действует на всё, что внутри. pressModifier — только у
+// нажимаемого компонента.
+internal fun Modifier.withComponentAppearance(
+    appearance: Appearance.Plain,
+    theme: ComponentTheme,
+    pressModifier: Modifier? = null,
+): Modifier {
     val shape = makeShape(appearance.cornerRadius)
     val background = appearance.background
         ?.let { fill -> theme.getColor(fill) }
     val overlay = appearance.overlay
         ?.let { fill -> theme.getColor(fill) }
-    return withShadow(
-        appearance.shadow,
+    return withStroke(
+        appearance.stroke,
         shape,
         theme,
     )
+        .withShadow(
+            appearance.shadow,
+            shape,
+            theme,
+        )
         .background(background ?: Color.Transparent, shape)
+        .withClip(appearance.clip || pressModifier != null, shape)
+        .then(pressModifier ?: Modifier)
         .withOverlay(overlay, shape)
-        .withClip(appearance.clip, shape)
 }
 
-internal fun Modifier.withComponentStroke(appearance: Appearance.Plain, theme: ComponentTheme): Modifier {
-    val stroke = appearance.stroke ?: return this
+// Радиус больше половины меньшей стороны Compose уменьшает сам, поэтому full даёт полукруги.
+private fun makeShape(cornerRadius: CornerRadius?): Shape {
+    val radius = cornerRadius?.value ?: 0
+    return RoundedCornerShape(radius.dp)
+}
+
+private fun Modifier.withStroke(
+    stroke: AppearanceStroke?,
+    shape: Shape,
+    theme: ComponentTheme,
+): Modifier {
+    if (stroke == null) return this
     val width = stroke.width
         .value
     // border с нулевой толщиной рисует линию в один пиксель.
@@ -46,14 +68,8 @@ internal fun Modifier.withComponentStroke(appearance: Appearance.Plain, theme: C
     return border(
         width.dp,
         theme.getColor(stroke.color),
-        makeShape(appearance.cornerRadius),
+        shape,
     )
-}
-
-// Радиус больше половины меньшей стороны Compose уменьшает сам, поэтому full даёт полукруги.
-internal fun makeShape(cornerRadius: CornerRadius?): Shape {
-    val radius = cornerRadius?.value ?: 0
-    return RoundedCornerShape(radius.dp)
 }
 
 private fun Modifier.withShadow(

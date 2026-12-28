@@ -8,14 +8,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import io.github.nakulov.uidesign.compose.core.appearance.withComponentAppearance
 import io.github.nakulov.uidesign.compose.core.event.ComponentPress
 import io.github.nakulov.uidesign.compose.core.event.hasLongPress
 import io.github.nakulov.uidesign.compose.core.event.isPressable
+import io.github.nakulov.uidesign.compose.core.event.rememberRippleIndication
 import io.github.nakulov.uidesign.compose.core.event.withComponentPress
 import io.github.nakulov.uidesign.compose.core.event.withForwardedPress
 import io.github.nakulov.uidesign.compose.core.indicator.IndicatorLayout
 import io.github.nakulov.uidesign.compose.core.layout.withComponentPadding
 import io.github.nakulov.uidesign.compose.core.layout.withComponentSize
+import io.github.nakulov.uidesign.compose.core.theme.localComponentTheme
 import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentTestId
@@ -24,7 +27,7 @@ import io.github.nakulov.uidesign.runtime.Interaction
 /**
  * Коробка компонента: размеры, отступы, оформление, нажатия, отклик на них и индикаторы базовой модели. Модуль
  * компонента рисует только [contentAction]. [appearance] — вид в текущем состоянии, его выбирает `getPlain`; без [press]
- * компонент не нажимается.
+ * компонент не нажимается. Содержимое нажимаемого компонента обрезается по скруглению и без `clip`.
  */
 @Composable
 public fun ComponentRoot(
@@ -53,14 +56,20 @@ public fun ComponentRoot(
         modifier = modifier.withTestTag(component.testId)
             .withComponentSize(component.layout),
     ) {
-        AppearanceLayers(
+        val theme = localComponentTheme.current
+        // Выключенный компонент касание ловит, но не откликается.
+        val ripple = if (press.isPressable && press?.isEnabled == true) theme.getRipple(appearance) else null
+        val pressModifier = Modifier.withComponentPress(
+            observedPress,
+            interactionConsumer,
+            indication = ripple?.let { value -> rememberRippleIndication(value) },
+        )
+        val boxModifier = Modifier.withComponentAppearance(
             appearance,
-            // Выключенный компонент касание ловит, но не откликается.
-            interactionSource.takeIf { press.isPressable && press?.isEnabled == true },
-            modifier = Modifier.withComponentPress(observedPress, interactionConsumer),
-        ) {
-            Box(Modifier.withComponentPadding(component.padding), propagateMinConstraints = true) { contentAction() }
-        }
+            theme,
+            pressModifier.takeIf { press.isPressable },
+        )
+        Box(boxModifier.withComponentPadding(component.padding), propagateMinConstraints = true) { contentAction() }
     }
 }
 

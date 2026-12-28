@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.core
+package io.github.nakulov.uidesign.compose.core.event
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
@@ -12,6 +12,18 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.components.container.ContainerEvent
+import io.github.nakulov.uidesign.compose.core.CARRIER_COLOR
+import io.github.nakulov.uidesign.compose.core.SCREEN_TAG
+import io.github.nakulov.uidesign.compose.core.SampleScreen
+import io.github.nakulov.uidesign.compose.core.UiDesign
+import io.github.nakulov.uidesign.compose.core.makeAppearance
+import io.github.nakulov.uidesign.compose.core.makeCarrier
+import io.github.nakulov.uidesign.compose.core.makeCarrierPoint
+import io.github.nakulov.uidesign.compose.core.makeRipple
+import io.github.nakulov.uidesign.compose.core.makeRoundedCarrier
+import io.github.nakulov.uidesign.compose.core.makeShadowCarrier
+import io.github.nakulov.uidesign.compose.core.makeStrokedCarrier
+import io.github.nakulov.uidesign.compose.core.makeSurfacePoint
 import io.github.nakulov.uidesign.compose.core.screen.getScreenPixel
 import io.github.nakulov.uidesign.compose.core.screen.getUiResult
 import io.github.nakulov.uidesign.compose.core.theme.SampleTheme
@@ -25,7 +37,7 @@ import io.mockk.mockk
 import io.mockk.spyk
 
 @OptIn(ExperimentalTestApi::class)
-class AppearanceLayersSpec : BehaviorSpec({
+class RippleIndicationSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val events = setOf(ContainerEvent.Click(payload = mockk<Payload>()))
@@ -69,11 +81,18 @@ class AppearanceLayersSpec : BehaviorSpec({
             arg5 = be(Color.Yellow).invert(),
         ),
         case(
-            arg1 = "содержимое за границей носителя волна не закрывает",
+            arg1 = "тень нажимаемого не обрезана",
+            arg2 = makeShadowCarrier().copy(events = events),
+            arg3 = IntOffset(x = 90, y = 145),
+            arg4 = true,
+            arg5 = be(Color.White).invert(),
+        ),
+        case(
+            arg1 = "содержимое нажимаемого за границей обрезано и без clip",
             arg2 = makeShadowCarrier().copy(events = events),
             arg3 = IntOffset(x = 200, y = 80),
             arg4 = true,
-            arg5 = be(Color.Green),
+            arg5 = be(Color.White),
         ),
         case(
             arg1 = "бейдж волна не закрывает",
