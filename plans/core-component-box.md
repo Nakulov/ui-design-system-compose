@@ -93,7 +93,7 @@ PR 4 — отвечает за оформление компонента (9 фа
 - Создать: `desktopTest/<core>/ScreenPixel.kt` — цвет точки экрана
 - Изменить: два файла `api/`
 
-PR 5 — отвечает за коробку компонента одним вызовом (19 файлов):
+PR 5 — отвечает за коробку компонента одним вызовом (20 файлов):
 - Создать: `commonMain/<core>/event/ComponentPress.kt` — описание нажатий компонента
 - Создать: `commonMain/<core>/event/PressModifier.kt` — обработка нажатий; вход: `Modifier.withComponentPress(press, interactionConsumer)`
 - Создать: `commonMain/<core>/event/ForwardedPress.kt` — касания части передаются компоненту
@@ -107,6 +107,7 @@ PR 5 — отвечает за коробку компонента одним в
 - Создать: `desktopTest/<core>/`: `SampleScreen.kt`, `ComponentRootSpec.kt`, `ComponentRootSpecData.kt` — нажатия, вырез, индикаторы
 - Изменить: `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts` — `uidesign.shared` и `core`
 - Изменить: `docs/project/modules.md`, `docs/project/components.md` — что даёт плагин, как собрать компонент
+- Изменить: `.claude/settings.json` — тесты из Claude не забирают фокус
 - Изменить: два файла `api/`
 
 ## Прогресс
@@ -166,6 +167,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [ ] Задача 11: Место индикатора и форма выреза
   - [ ] Задача 12: Готовый корень компонента
   - [ ] Задача 13: Плагин компонента подключает `core`
+  - [ ] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2493,7 +2495,7 @@ private fun Modifier.withClip(isClipped: Boolean, shape: Shape): Modifier {
 - [ ] Крайние случаи: нет фона, обводка нулевой толщины, наложение без `clip`, недоступный и нажатый сразу — есть в спеках
 
 ## PR 5: Модуль компонента получает коробку одним вызовом
-**Объём:** пакеты `event` и `indicator`, `ComponentRoot`, плагин компонента, правила проекта; 19 файлов
+**Объём:** пакеты `event` и `indicator`, `ComponentRoot`, плагин компонента, правила проекта; 20 файлов
 
 ### Задача 11: Место индикатора и форма выреза
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt` — место и форма
@@ -3702,6 +3704,20 @@ private fun makeInteraction(event: PressableEvent): PressableInteraction {
 
 - [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — «Подключить коробку компонента в плагин»
+
+### Задача 14: Тесты из Claude не забирают фокус на маке
+- Изменить: `.claude/settings.json` — флаг для Java-процессов, которые запускает Claude
+
+Тест: не применим — логики нет. Флаг проверен замером 2026-12-28: `desktopTest` прошёл, активное приложение не сменилось. То же решение в android-arch (#265).
+
+- [ ] 1. `.claude/settings.json`: первым ключом добавить блок `env`, остальное не менять:
+```json
+  "env": {
+    "JAVA_TOOL_OPTIONS": "-Dapple.awt.UIElement=true"
+  },
+```
+- [ ] 2. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [ ] 3. Коммит — «Не забирать фокус тестами из Claude»
 
 ### Приёмка
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
