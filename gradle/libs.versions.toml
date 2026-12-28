@@ -33,4 +33,3 @@ standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 uidesign-component = { id = "uidesign.component" }
 uidesign-library = { id = "uidesign.library" }
-uidesign-multiplatform = { id = "uidesign.multiplatform" }
