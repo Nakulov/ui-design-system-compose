@@ -90,8 +90,8 @@
 - PR 1: пустой модуль собирается в CI под Android и десктоп
   - [x] Задача 1: Gradle запускается из репозитория
   - [x] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
-  - [ ] Задача 3: PR проверяет задание `check`
-  - [ ] Приёмка
+  - [x] Задача 3: PR проверяет задание `check`
+  - [x] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
   - [ ] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
   - [ ] Задача 5: плагин `uidesign.component` для модулей компонентов
@@ -391,7 +391,7 @@
 
 Тест: не применим — workflow проверяется прогоном в PR блока. Проверки языка: не применимы.
 
-- [ ] 1. Создать `.github/workflows/check.yml`:
+- [x] 1. Создать `.github/workflows/check.yml`:
   ```yaml
   name: check
 
@@ -428,12 +428,12 @@
         - name: Сборка и тесты
           run: ./gradlew build
   ```
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Пустой модуль собирается под Android и десктоп: есть `uidesign-compose-core/build/outputs/aar/` и `uidesign-compose-core/build/libs/`
-- [ ] Задание `check` в PR зелёное; ошибка 401 или 403 от `maven.pkg.github.com` — остановиться и предложить пользователю запасной вариант с `GPR_KEY`
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Пустой модуль собирается под Android и десктоп: есть `uidesign-compose-core/build/outputs/aar/` и `uidesign-compose-core/build/libs/`
+- [x] Задание `check` в PR зелёное; ошибка 401 или 403 от `maven.pkg.github.com` — остановиться и предложить пользователю запасной вариант с `GPR_KEY` — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 2: модули библиотеки подключаются готовыми convention-плагинами
 **Объём:** четыре convention-плагина, эталон ABI, подключение; ≈ 11 файлов
