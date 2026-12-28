@@ -93,10 +93,10 @@
   - [x] Задача 3: PR проверяет задание `check`
   - [x] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
-  - [ ] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
-  - [ ] Задача 5: плагин `uidesign.component` для модулей компонентов
-  - [ ] Задача 6: CI проверяет публикацию
-  - [ ] Приёмка
+  - [x] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
+  - [x] Задача 5: плагин `uidesign.component` для модулей компонентов
+  - [x] Задача 6: CI проверяет публикацию
+  - [x] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
   - [ ] Задача 7: правила проекта в `docs/project/`
   - [ ] Задача 8: `README.md`
@@ -447,7 +447,7 @@
 
 Тест: не применим — настройка сборки; эталон проверяет `checkKotlinAbi`.
 
-- [ ] 1. Создать `build-logic/convention/src/main/kotlin/uidesign.publishing.gradle.kts`:
+- [x] 1. Создать `build-logic/convention/src/main/kotlin/uidesign.publishing.gradle.kts`:
   ```kotlin
   // Публикация модуля: группа, POM и репозиторий. Имя артефакта — имя модуля.
   plugins {
@@ -474,7 +474,7 @@
       }
   }
   ```
-- [ ] 2. Создать `build-logic/convention/src/main/kotlin/uidesign.library.gradle.kts`:
+- [x] 2. Создать `build-logic/convention/src/main/kotlin/uidesign.library.gradle.kts`:
   ```kotlin
   import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -492,18 +492,18 @@
       abiValidation()
   }
   ```
-- [ ] 3. В `gradle/libs.versions.toml` перед строкой `uidesign-multiplatform = …` добавить:
+- [x] 3. В `gradle/libs.versions.toml` перед строкой `uidesign-multiplatform = …` добавить:
   ```toml
   uidesign-library = { id = "uidesign.library" }
   ```
-- [ ] 4. В `uidesign-compose-core/build.gradle.kts` заменить `alias(libs.plugins.uidesign.multiplatform)` на:
+- [x] 4. В `uidesign-compose-core/build.gradle.kts` заменить `alias(libs.plugins.uidesign.multiplatform)` на:
   ```kotlin
       alias(libs.plugins.uidesign.library)
   ```
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:checkKotlinAbi` — падает: `Expected file with ABI declarations 'uidesign-compose-core/api/desktop/uidesign-compose-core.api' does not exist`
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` отдельной командой — `BUILD SUCCESSFUL`, созданы два пустых файла в `uidesign-compose-core/api/`
-- [ ] 7. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — вместе с файлами `api/`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:checkKotlinAbi` — падает: `Expected file with ABI declarations 'uidesign-compose-core/api/desktop/uidesign-compose-core.api' does not exist`
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` отдельной командой — `BUILD SUCCESSFUL`, созданы два пустых файла в `uidesign-compose-core/api/`
+- [x] 7. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — вместе с файлами `api/`
 
 ### Задача 5: плагин `uidesign.component` для модулей компонентов
 - Создать: `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts` — Compose в модуле
@@ -514,7 +514,7 @@
 
 Тест: не применим — настройка сборки; плагин и перевод имени модуля в пакет проверяет временный модуль (шаги 6–9).
 
-- [ ] 1. В `gradle/libs.versions.toml` добавить:
+- [x] 1. В `gradle/libs.versions.toml` добавить:
   - в `[versions]` после `kotlin = "2.4.21"`:
     ```toml
     compose-multiplatform = "1.13.0"
@@ -536,12 +536,12 @@
     ```toml
     uidesign-component = { id = "uidesign.component" }
     ```
-- [ ] 2. В `build-logic/convention/build.gradle.kts` после строки с `libs.plugins.android.kotlin.multiplatform.library.toMarker()` добавить:
+- [x] 2. В `build-logic/convention/build.gradle.kts` после строки с `libs.plugins.android.kotlin.multiplatform.library.toMarker()` добавить:
   ```kotlin
       implementation(libs.plugins.compose.multiplatform.toMarker())
       implementation(libs.plugins.kotlin.compose.toMarker())
   ```
-- [ ] 3. В `settings.gradle.kts` в `dependencyResolutionManagement { repositories { … } }` после блока `maven` с KotestKit добавить:
+- [x] 3. В `settings.gradle.kts` в `dependencyResolutionManagement { repositories { … } }` после блока `maven` с KotestKit добавить:
   ```kotlin
           // Модели и интерфейс отрисовки — GitHub Packages репозитория ui-design-system.
           maven {
@@ -555,7 +555,7 @@
               }
           }
   ```
-- [ ] 4. Создать `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts`:
+- [x] 4. Создать `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts`:
   ```kotlin
   // Compose в модуле: компилятор Compose и Compose Multiplatform. uidesign.library Compose не включает.
   plugins {
@@ -563,7 +563,7 @@
       id(/* id = */ "org.jetbrains.compose")
   }
   ```
-- [ ] 5. Создать `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts`:
+- [x] 5. Создать `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts`:
   ```kotlin
   import io.github.nakulov.uidesign.buildlogic.libs
 
@@ -582,7 +582,7 @@
       }
   }
   ```
-- [ ] 6. Временный модуль — проверка плагина, в коммит не входит. Имя из двух слов проверяет и перевод имени в пакет.
+- [x] 6. Временный модуль — проверка плагина, в коммит не входит. Имя из двух слов проверяет и перевод имени в пакет.
   - `uidesign-compose-scroll-list/build.gradle.kts`:
     ```kotlin
     plugins {
@@ -617,31 +617,31 @@
     }
     ```
   - в конец `settings.gradle.kts`: `include(":uidesign-compose-scroll-list")`
-- [ ] 7. Запустить `./gradlew :uidesign-compose-scroll-list:assemble :uidesign-compose-scroll-list:detektMainDesktop :uidesign-compose-scroll-list:detektMainAndroid` — `BUILD SUCCESSFUL`: модели скачались, модуль собран под Android и десктоп, имя `@Composable`-функции с заглавной буквы detekt пропускает
-- [ ] 8. Запустить `unzip -p uidesign-compose-scroll-list/build/outputs/aar/uidesign-compose-scroll-list.aar AndroidManifest.xml` — в выводе `package="io.github.nakulov.uidesign.compose.scrolllist"`
-- [ ] 9. Удалить временный модуль: `rm -r uidesign-compose-scroll-list` и строку `include(":uidesign-compose-scroll-list")` из `settings.gradle.kts`; `git status --short` — `uidesign-compose-scroll-list` в выводе нет
-- [ ] 10. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит
+- [x] 7. Запустить `./gradlew :uidesign-compose-scroll-list:assemble :uidesign-compose-scroll-list:detektMainDesktop :uidesign-compose-scroll-list:detektMainAndroid` — `BUILD SUCCESSFUL`: модели скачались, модуль собран под Android и десктоп, имя `@Composable`-функции с заглавной буквы detekt пропускает
+- [x] 8. Запустить `unzip -p uidesign-compose-scroll-list/build/outputs/aar/uidesign-compose-scroll-list.aar AndroidManifest.xml` — в выводе `package="io.github.nakulov.uidesign.compose.scrolllist"`
+- [x] 9. Удалить временный модуль: `rm -r uidesign-compose-scroll-list` и строку `include(":uidesign-compose-scroll-list")` из `settings.gradle.kts`; `git status --short` — `uidesign-compose-scroll-list` в выводе нет
+- [x] 10. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит
 
 ### Задача 6: CI проверяет публикацию
 - Изменить: `.github/workflows/check.yml` — шаг после «Сборка и тесты»
 
 Тест: не применим — workflow проверяется прогоном в PR блока. Проверки языка: не применимы.
 
-- [ ] 1. В конец `.github/workflows/check.yml` добавить:
+- [x] 1. В конец `.github/workflows/check.yml` добавить:
   ```yaml
         # В сеть не уходит: проверяет, что POM и метаданные KMP собираются для каждого модуля.
         - name: Публикация в локальный репозиторий
           run: ./gradlew publishToMavenLocal
   ```
-- [ ] 2. Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — `BUILD SUCCESSFUL`, есть папки `uidesign-compose-core`, `uidesign-compose-core-android` и `uidesign-compose-core-desktop` в `build/m2/io/github/nakulov/`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — `BUILD SUCCESSFUL`, есть папки `uidesign-compose-core`, `uidesign-compose-core-android` и `uidesign-compose-core-desktop` в `build/m2/io/github/nakulov/`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Модуль компонента подключается одним алиасом `uidesign.component`: временный модуль собран (задача 5, шаги 6–8) и удалён
-- [ ] Задание `check` в PR зелёное
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Модуль компонента подключается одним алиасом `uidesign.component`: временный модуль собран (задача 5, шаги 6–8) и удалён
+- [x] Задание `check` в PR зелёное — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 3: правила проекта говорят, как добавить компонент
 **Объём:** `docs/project/`, `README.md`; 4 файла

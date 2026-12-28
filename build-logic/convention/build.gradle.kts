@@ -5,6 +5,8 @@ plugins {
 dependencies {
     // Скрипты подключают плагины по id без версии: классы и версии даёт build-logic.
     implementation(libs.plugins.android.kotlin.multiplatform.library.toMarker())
+    implementation(libs.plugins.compose.multiplatform.toMarker())
+    implementation(libs.plugins.kotlin.compose.toMarker())
     implementation(libs.plugins.kotlin.multiplatform.toMarker())
     implementation(libs.plugins.standards.kotlin.toMarker())
     // detekt применяет standards.kotlin; класс DetektExtension нужен для `detekt { }` в uidesign.multiplatform.
