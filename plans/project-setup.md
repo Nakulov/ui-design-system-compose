@@ -88,7 +88,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустой модуль собирается в CI под Android и десктоп
-  - [ ] Задача 1: Gradle запускается из репозитория
+  - [x] Задача 1: Gradle запускается из репозитория
   - [ ] Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
   - [ ] Задача 3: PR проверяет задание `check`
   - [ ] Приёмка
@@ -114,12 +114,12 @@
 
 Тест: не применим — готовые файлы Gradle без нашей логики. Проверки языка: не применимы — кода Kotlin нет. Команды — из корня рабочей копии.
 
-- [ ] 1. Создать папку: `mkdir -p gradle/wrapper`
-- [ ] 2. Скопировать скрипты: `cp -p /Users/nakulov/projects/ui-design-system/kotlin/gradlew /Users/nakulov/projects/ui-design-system/kotlin/gradlew.bat .`
-- [ ] 3. Скопировать wrapper: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
-- [ ] 4. Скопировать JVM демона: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/gradle-daemon-jvm.properties gradle/`
-- [ ] 5. Запустить `./gradlew --version` — в выводе `Gradle 9.8.2`
-- [ ] 6. Коммит
+- [x] 1. Создать папку: `mkdir -p gradle/wrapper`
+- [x] 2. Скопировать скрипты: `cp -p /Users/nakulov/projects/ui-design-system/kotlin/gradlew /Users/nakulov/projects/ui-design-system/kotlin/gradlew.bat .`
+- [x] 3. Скопировать wrapper: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/ui-design-system/kotlin/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
+- [x] 4. Скопировать JVM демона: `cp /Users/nakulov/projects/ui-design-system/kotlin/gradle/gradle-daemon-jvm.properties gradle/`
+- [x] 5. Запустить `./gradlew --version` — в выводе `Gradle 9.8.2`
+- [x] 6. Коммит
 
 ### Задача 2: модуль `uidesign-compose-core` собирается под Android и десктоп
 - Создать: `gradle.properties`, `gradle/libs.versions.toml`, `settings.gradle.kts` — корень сборки
