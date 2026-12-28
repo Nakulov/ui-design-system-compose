@@ -2,6 +2,7 @@
 # kotlin/gradle/libs.versions.toml): обновляются вместе с ними.
 [versions]
 kotlin = "2.4.21"
+compose-multiplatform = "1.13.0"
 agp = "9.4.1"
 # Compose UI 1.13 требует compileSdk не ниже 37.1.
 android-compileSdk = "37"
@@ -14,17 +15,22 @@ standards = "2.0.0"
 detekt = "2.0.0-alpha.6"
 kotestkit = "2.3.1"
 mockk = "1.14.9"
+uidesign = "0.1.1-dev.165"
 
 [libraries]
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+uidesign-component = { id = "uidesign.component" }
 uidesign-library = { id = "uidesign.library" }
 uidesign-multiplatform = { id = "uidesign.multiplatform" }

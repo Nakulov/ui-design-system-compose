@@ -94,7 +94,7 @@
   - [x] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
   - [x] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
-  - [ ] Задача 5: плагин `uidesign.component` для модулей компонентов
+  - [x] Задача 5: плагин `uidesign.component` для модулей компонентов
   - [ ] Задача 6: CI проверяет публикацию
   - [ ] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
@@ -514,7 +514,7 @@
 
 Тест: не применим — настройка сборки; плагин и перевод имени модуля в пакет проверяет временный модуль (шаги 6–9).
 
-- [ ] 1. В `gradle/libs.versions.toml` добавить:
+- [x] 1. В `gradle/libs.versions.toml` добавить:
   - в `[versions]` после `kotlin = "2.4.21"`:
     ```toml
     compose-multiplatform = "1.13.0"
@@ -536,12 +536,12 @@
     ```toml
     uidesign-component = { id = "uidesign.component" }
     ```
-- [ ] 2. В `build-logic/convention/build.gradle.kts` после строки с `libs.plugins.android.kotlin.multiplatform.library.toMarker()` добавить:
+- [x] 2. В `build-logic/convention/build.gradle.kts` после строки с `libs.plugins.android.kotlin.multiplatform.library.toMarker()` добавить:
   ```kotlin
       implementation(libs.plugins.compose.multiplatform.toMarker())
       implementation(libs.plugins.kotlin.compose.toMarker())
   ```
-- [ ] 3. В `settings.gradle.kts` в `dependencyResolutionManagement { repositories { … } }` после блока `maven` с KotestKit добавить:
+- [x] 3. В `settings.gradle.kts` в `dependencyResolutionManagement { repositories { … } }` после блока `maven` с KotestKit добавить:
   ```kotlin
           // Модели и интерфейс отрисовки — GitHub Packages репозитория ui-design-system.
           maven {
@@ -555,7 +555,7 @@
               }
           }
   ```
-- [ ] 4. Создать `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts`:
+- [x] 4. Создать `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts`:
   ```kotlin
   // Compose в модуле: компилятор Compose и Compose Multiplatform. uidesign.library Compose не включает.
   plugins {
@@ -563,7 +563,7 @@
       id(/* id = */ "org.jetbrains.compose")
   }
   ```
-- [ ] 5. Создать `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts`:
+- [x] 5. Создать `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts`:
   ```kotlin
   import io.github.nakulov.uidesign.buildlogic.libs
 
@@ -582,7 +582,7 @@
       }
   }
   ```
-- [ ] 6. Временный модуль — проверка плагина, в коммит не входит. Имя из двух слов проверяет и перевод имени в пакет.
+- [x] 6. Временный модуль — проверка плагина, в коммит не входит. Имя из двух слов проверяет и перевод имени в пакет.
   - `uidesign-compose-scroll-list/build.gradle.kts`:
     ```kotlin
     plugins {
@@ -617,11 +617,11 @@
     }
     ```
   - в конец `settings.gradle.kts`: `include(":uidesign-compose-scroll-list")`
-- [ ] 7. Запустить `./gradlew :uidesign-compose-scroll-list:assemble :uidesign-compose-scroll-list:detektMainDesktop :uidesign-compose-scroll-list:detektMainAndroid` — `BUILD SUCCESSFUL`: модели скачались, модуль собран под Android и десктоп, имя `@Composable`-функции с заглавной буквы detekt пропускает
-- [ ] 8. Запустить `unzip -p uidesign-compose-scroll-list/build/outputs/aar/uidesign-compose-scroll-list.aar AndroidManifest.xml` — в выводе `package="io.github.nakulov.uidesign.compose.scrolllist"`
-- [ ] 9. Удалить временный модуль: `rm -r uidesign-compose-scroll-list` и строку `include(":uidesign-compose-scroll-list")` из `settings.gradle.kts`; `git status --short` — `uidesign-compose-scroll-list` в выводе нет
-- [ ] 10. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит
+- [x] 7. Запустить `./gradlew :uidesign-compose-scroll-list:assemble :uidesign-compose-scroll-list:detektMainDesktop :uidesign-compose-scroll-list:detektMainAndroid` — `BUILD SUCCESSFUL`: модели скачались, модуль собран под Android и десктоп, имя `@Composable`-функции с заглавной буквы detekt пропускает
+- [x] 8. Запустить `unzip -p uidesign-compose-scroll-list/build/outputs/aar/uidesign-compose-scroll-list.aar AndroidManifest.xml` — в выводе `package="io.github.nakulov.uidesign.compose.scrolllist"`
+- [x] 9. Удалить временный модуль: `rm -r uidesign-compose-scroll-list` и строку `include(":uidesign-compose-scroll-list")` из `settings.gradle.kts`; `git status --short` — `uidesign-compose-scroll-list` в выводе нет
+- [x] 10. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит
 
 ### Задача 6: CI проверяет публикацию
 - Изменить: `.github/workflows/check.yml` — шаг после «Сборка и тесты»

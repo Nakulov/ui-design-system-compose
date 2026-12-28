@@ -48,6 +48,17 @@ dependencyResolutionManagement {
                 includeModuleByRegex(packagesGroup, /* moduleNameRegex = */ "kotestkit.*")
             }
         }
+        // Модели и интерфейс отрисовки — GitHub Packages репозитория ui-design-system.
+        maven {
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/ui-design-system")
+            credentials {
+                username = packagesUser
+                password = packagesKey
+            }
+            content {
+                includeModuleByRegex(packagesGroup, /* moduleNameRegex = */ "uidesign-(models|renderers).*")
+            }
+        }
     }
 }
 
