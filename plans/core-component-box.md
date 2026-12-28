@@ -145,9 +145,9 @@ PR 5 — отвечает за коробку компонента одним в
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Цвет и стиль текста берутся из темы приложения
-  - [ ] Задача 1: Сборка общего модуля с Compose
-  - [ ] Задача 2: Цвет и стиль текста из темы
-  - [ ] Приёмка
+  - [x] Задача 1: Сборка общего модуля с Compose
+  - [x] Задача 2: Цвет и стиль текста из темы
+  - [x] Приёмка
 - PR 2: Приложение показывает модель своими отрисовщиками
   - [ ] Задача 3: Обёртка экрана
   - [ ] Задача 4: Отрисовка модели
@@ -182,7 +182,7 @@ PR 5 — отвечает за коробку компонента одним в
 
 Тест: не применим — логики нет, проверяет сборка.
 
-- [ ] 1. Создать плагин.
+- [x] 1. Создать плагин.
 
 `build-logic/convention/src/main/kotlin/uidesign.shared.gradle.kts`:
 ```kotlin
@@ -221,7 +221,7 @@ tasks.withType<KotlinJvmCompile>()
     }
 ```
 
-- [ ] 2. `gradle/libs.versions.toml`: в `[libraries]` перед строкой `detekt-gradle-plugin` добавить две строки, в конец `[plugins]` — одну:
+- [x] 2. `gradle/libs.versions.toml`: в `[libraries]` перед строкой `detekt-gradle-plugin` добавить две строки, в конец `[plugins]` — одну:
 ```toml
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
@@ -230,9 +230,9 @@ compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "
 uidesign-shared = { id = "uidesign.shared" }
 ```
 
-- [ ] 3. `uidesign-compose-core/build.gradle.kts`: `alias(libs.plugins.uidesign.library)` заменить на `alias(libs.plugins.uidesign.shared)`.
+- [x] 3. `uidesign-compose-core/build.gradle.kts`: `alias(libs.plugins.uidesign.library)` заменить на `alias(libs.plugins.uidesign.shared)`.
 
-- [ ] 4. `docs/project/modules.md`: таблица «Какой плагин выбрать» и фраза под ней — было:
+- [x] 4. `docs/project/modules.md`: таблица «Какой плагин выбрать» и фраза под ней — было:
 ```markdown
 | компонент | `uidesign.component` |
 | публикуемый модуль без Compose | `uidesign.library` |
@@ -256,9 +256,9 @@ uidesign-shared = { id = "uidesign.shared" }
 - `KT-KIT-3` — интерфейс с `@Composable`-функциями в тестах заменяет свой класс без логики, а не мок. Причина: `mockk` не умеет подменять `@Composable`-функции.
 ```
 
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; файлы `api/` не изменились
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — «Добавить плагин общего модуля с Compose»
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; файлы `api/` не изменились
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — «Добавить плагин общего модуля с Compose»
 
 ### Задача 2: Цвет и стиль текста из темы
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/theme/ComponentTheme.kt` — интерфейс темы
@@ -266,7 +266,7 @@ uidesign-shared = { id = "uidesign.shared" }
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/theme/SampleTheme.kt`, `RoleColorSpec.kt`, `RoleColorSpecData.kt` — выбор цвета
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/UiResult.kt`, `theme/RoleTextStyleSpec.kt`, `theme/RoleTextStyleSpecData.kt` — стиль текста
 
-- [ ] 1. Тест: цвет светлой и тёмной темы, замена алиаса по имени, `custom` тема не меняет; стиль алиаса и его замена.
+- [x] 1. Тест: цвет светлой и тёмной темы, замена алиаса по имени, `custom` тема не меняет; стиль алиаса и его замена.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/theme/SampleTheme.kt`:
 ```kotlin
@@ -473,7 +473,7 @@ class RoleTextStyleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: интерфейс темы и перевод ролей в значения Compose.
+- [x] 2. Минимальный код: интерфейс темы и перевод ролей в значения Compose.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/theme/ComponentTheme.kt`:
 ```kotlin
@@ -556,16 +556,16 @@ public fun ComponentTheme.getTextStyle(role: TypographyRole): TextStyle {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Role*Spec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `ComponentTheme`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить тему приложения»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Role*Spec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `ComponentTheme`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить тему приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Цвет и стиль текста роли берутся из темы приложения (`RoleColorSpec`, `RoleTextStyleSpec`)
-- [ ] Крайние случаи: роль, которой нет в теме, `ColorRole.Custom` — есть в спеках
-- [ ] Документация: `docs/project/modules.md` — плагин `uidesign.shared`, отступления `KT-NAME-12` и `KT-KIT-3`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Цвет и стиль текста роли берутся из темы приложения (`RoleColorSpec`, `RoleTextStyleSpec`)
+- [x] Крайние случаи: роль, которой нет в теме, `ColorRole.Custom` — есть в спеках
+- [x] Документация: `docs/project/modules.md` — плагин `uidesign.shared`, отступления `KT-NAME-12` и `KT-KIT-3`
 
 ## PR 2: Приложение показывает модель своими отрисовщиками
 **Объём:** `UiDesign`, пакет `rendering`, текущая тема; 9 файлов
