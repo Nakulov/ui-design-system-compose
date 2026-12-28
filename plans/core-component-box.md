@@ -164,11 +164,11 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 10: Слои оформления
   - [x] Приёмка
 - PR 5: Модуль компонента получает коробку одним вызовом
-  - [ ] Задача 11: Место индикатора и форма выреза
-  - [ ] Задача 12: Готовый корень компонента
-  - [ ] Задача 13: Плагин компонента подключает `core`
-  - [ ] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
-  - [ ] Приёмка
+  - [x] Задача 11: Место индикатора и форма выреза
+  - [x] Задача 12: Готовый корень компонента
+  - [x] Задача 13: Плагин компонента подключает `core`
+  - [x] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Сверка вида на Android в витрине — вместе с #2.
@@ -2501,7 +2501,7 @@ private fun Modifier.withClip(isClipped: Boolean, shape: Shape): Modifier {
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt` — место и форма
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorFormSpec.kt`, `IndicatorFormSpecData.kt` — углы, письмо справа налево, зазор
 
-- [ ] 1. Тест: вершина прямого угла в обоих направлениях письма, середина дуги, форма с зазором и без.
+- [x] 1. Тест: вершина прямого угла в обоих направлениях письма, середина дуги, форма с зазором и без.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorFormSpecData.kt`:
 ```kotlin
@@ -2636,7 +2636,7 @@ class IndicatorFormSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: точка угла и форма выреза.
+- [x] 2. Минимальный код: точка угла и форма выреза.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt`:
 ```kotlin
@@ -2695,9 +2695,9 @@ internal fun ComponentIndicator.getCutoutShape(): Shape {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorFormSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API не изменился, `updateKotlinAbi` не нужна
-- [ ] 5. Коммит — тест и код вместе: «Считать место и форму индикатора»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorFormSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API не изменился, `updateKotlinAbi` не нужна
+- [x] 5. Коммит — тест и код вместе: «Считать место и форму индикатора»
 
 ### Задача 12: Готовый корень компонента
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/event/ComponentPress.kt`, `…/event/PressModifier.kt`, `…/event/ForwardedPress.kt` — нажатия
@@ -2707,7 +2707,7 @@ internal fun ComponentIndicator.getCutoutShape(): Shape {
 
 Нажатия и индикаторы — одной задачей: касание индикатора передаётся носителю, проверить их можно только вместе в корне.
 
-- [ ] 1. Тест: нажатия на носитель, бейдж, вырез и карточку под ним; долгое нажатие, в том числе без `LongPress`; выключенный; состояние «нажат» и его отмена, когда бейдж исчез под пальцем; размер; вид с вырезом и тенью.
+- [x] 1. Тест: нажатия на носитель, бейдж, вырез и карточку под ним; долгое нажатие, в том числе без `LongPress`; выключенный; состояние «нажат» и его отмена, когда бейдж исчез под пальцем; размер; вид с вырезом и тенью.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/SampleScreen.kt`:
 ```kotlin
@@ -3195,7 +3195,7 @@ class ComponentRootSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: нажатия, индикаторы, корень.
+- [x] 2. Минимальный код: нажатия, индикаторы, корень.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/event/ComponentPress.kt`:
 ```kotlin
@@ -3604,10 +3604,10 @@ private fun Modifier.withTestTag(id: ComponentId?): Modifier {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentRootSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `ComponentRoot`, `ComponentPress` и `withComponentPress`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить готовый корень компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentRootSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `ComponentRoot`, `ComponentPress` и `withComponentPress`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить готовый корень компонента»
 
 ### Задача 13: Плагин компонента подключает `core`
 - Изменить: `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts` — `uidesign.shared` и `core`
@@ -3616,7 +3616,7 @@ private fun Modifier.withTestTag(id: ComponentId?): Modifier {
 
 Тест: не применим — логики нет, модулей компонентов в репозитории ещё нет. Плагин и пример из документации проверены при плане: временный модуль компонента в копии проекта собран для Android и десктопа.
 
-- [ ] 1. Плагин — файл целиком.
+- [x] 1. Плагин — файл целиком.
 
 `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts`:
 ```kotlin
@@ -3635,13 +3635,13 @@ kotlin {
 }
 ```
 
-- [ ] 2. `docs/project/modules.md`: после таблицы «Какой плагин выбрать», перед фразой «Остальные плагины `build-logic`…», добавить:
+- [x] 2. `docs/project/modules.md`: после таблицы «Какой плагин выбрать», перед фразой «Остальные плагины `build-logic`…», добавить:
 ```markdown
 `uidesign.component` — это `uidesign.shared` и `uidesign-compose-core`: коробку компонента модуль получает без своих зависимостей.
 
 ```
 
-- [ ] 3. `docs/project/components.md`: перед разделом «Что делать при расхождении» добавить раздел:
+- [x] 3. `docs/project/components.md`: перед разделом «Что делать при расхождении» добавить раздел:
 ````markdown
 ## Как собрать компонент
 
@@ -3702,32 +3702,32 @@ private fun makeInteraction(event: PressableEvent): PressableInteraction {
 - `KT-NAME-12`, `KT-KIT-3` — где лежат спеки и чем заменить интерфейс с `@Composable`-функциями в тестах: [modules.md](modules.md#отступления-от-банка).
 ```
 
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — «Подключить коробку компонента в плагин»
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — «Подключить коробку компонента в плагин»
 
 ### Задача 14: Тесты из Claude не забирают фокус на маке
 - Изменить: `.claude/settings.json` — флаг для Java-процессов, которые запускает Claude
 
 Тест: не применим — логики нет. Флаг проверен замером 2026-12-28: `desktopTest` прошёл, активное приложение не сменилось. То же решение в android-arch (#265).
 
-- [ ] 1. `.claude/settings.json`: первым ключом добавить блок `env`, остальное не менять:
+- [x] 1. `.claude/settings.json`: первым ключом добавить блок `env`, остальное не менять:
 ```json
   "env": {
     "JAVA_TOOL_OPTIONS": "-Dapple.awt.UIElement=true"
   },
 ```
-- [ ] 2. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит — «Не забирать фокус тестами из Claude»
+- [x] 2. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит — «Не забирать фокус тестами из Claude»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Коробка — одним вызовом `ComponentRoot` (`SampleScreen` рисует так все модели)
-- [ ] Крайние случаи: бейдж за границей носителя, вырез, выключенный, только долгое нажатие, долгое касание без `LongPress`, бейдж исчез под пальцем, содержимое без `clip` — есть в спеках
-- [ ] Критерии цели:
-  - [ ] модуль компонента одним вызовом получает коробку и рисует только содержимое — `ComponentRoot`, пример в `components.md`
-  - [ ] на каждый случай из опытов груминга есть тест — `ComponentOverlaySpec` (размеры), `ComponentRootSpec` (вырез, тень, касания в карточке)
-  - [ ] `./gradlew build` проходит
-- [ ] Документация: `docs/project/modules.md`, `docs/project/components.md` — задача 13
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Коробка — одним вызовом `ComponentRoot` (`SampleScreen` рисует так все модели)
+- [x] Крайние случаи: бейдж за границей носителя, вырез, выключенный, только долгое нажатие, долгое касание без `LongPress`, бейдж исчез под пальцем, содержимое без `clip` — есть в спеках
+- [x] Критерии цели:
+  - [x] модуль компонента одним вызовом получает коробку и рисует только содержимое — `ComponentRoot`, пример в `components.md`
+  - [x] на каждый случай из опытов груминга есть тест — `ComponentOverlaySpec` (размеры), `ComponentRootSpec` (вырез, тень, касания в карточке)
+  - [x] `./gradlew build` проходит
+- [x] Документация: `docs/project/modules.md`, `docs/project/components.md` — задача 13
 
 ## Открыто
 - Нет

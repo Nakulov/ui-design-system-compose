@@ -72,27 +72,48 @@ class AppearanceStateSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "выбран: ${case.arg1}, нажат: ${case.arg2}" },
+        nameFn = { case -> "выбран: ${case.arg1}, доступен: ${case.arg2}, нажат: ${case.arg3}" },
+        case(
+            arg1 = false,
+            arg2 = true,
+            arg3 = false,
+            arg4 = makeDefaultPlain(),
+        ),
+        case(
+            arg1 = false,
+            arg2 = true,
+            arg3 = true,
+            arg4 = makeActivePlain(),
+        ),
         case(
             arg1 = false,
             arg2 = false,
-            arg3 = makeDefaultPlain(),
-        ),
-        case(
-            arg1 = true,
-            arg2 = false,
-            arg3 = makeSelectedPlain(),
+            arg3 = false,
+            arg4 = makeDisabledPlain(),
         ),
         case(
             arg1 = true,
             arg2 = true,
-            arg3 = makeSelectedPressedPlain(),
+            arg3 = false,
+            arg4 = makeSelectedPlain(),
         ),
-    ) { isSelected, isPressed, expected ->
+        case(
+            arg1 = true,
+            arg2 = true,
+            arg3 = true,
+            arg4 = makeSelectedPressedPlain(),
+        ),
+        case(
+            arg1 = true,
+            arg2 = false,
+            arg3 = false,
+            arg4 = makeSelectedDisabledPlain(),
+        ),
+    ) { isSelected, isEnabled, isPressed, expected ->
         shouldReturnTest(expected) {
             makeSelectable().getPlain(
                 isSelected,
-                isEnabled = true,
+                isEnabled,
                 isPressed,
             )
         }

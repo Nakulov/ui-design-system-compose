@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
-import io.github.nakulov.uidesign.compose.core.getUiResult
+import io.github.nakulov.uidesign.compose.core.screen.getUiResult
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 import io.kotest.core.spec.style.BehaviorSpec

@@ -24,7 +24,8 @@ internal fun Modifier.withScreenFill(layout: Layout): Modifier = layout { measur
     val width = getScreenBounds(layout.width, constraints.widthBounds)
     val height = getScreenBounds(layout.height, constraints.heightBounds)
     val placeable = measurable.measure(makeConstraints(width, height))
-    layout(placeable.width, placeable.height) {
+    // min больше места: узел больше ограничений Compose поставил бы по центру, и начало содержимого ушло бы за край.
+    layout(constraints.constrainWidth(placeable.width), constraints.constrainHeight(placeable.height)) {
         placeable.placeRelative(x = 0, y = 0)
     }
 }

@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.core
+package io.github.nakulov.uidesign.compose.core.screen
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap

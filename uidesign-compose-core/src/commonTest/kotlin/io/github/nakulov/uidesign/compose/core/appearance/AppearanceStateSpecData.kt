@@ -24,6 +24,10 @@ fun makeSelectedPressedPlain(): Appearance.Plain {
     return Appearance.Plain(cornerRadius = CornerRadius.Xl)
 }
 
+fun makeSelectedDisabledPlain(): Appearance.Plain {
+    return Appearance.Plain(cornerRadius = CornerRadius.Full)
+}
+
 fun makeControl(): Appearance.Control {
     return Appearance.Control(
         default = makeDefaultPlain(),
@@ -46,7 +50,7 @@ fun makeSelectable(): Appearance.Selectable {
         selected = Appearance.Control(
             default = makeSelectedPlain(),
             pressed = makeSelectedPressedPlain(),
-            disabled = makeDisabledPlain(),
+            disabled = makeSelectedDisabledPlain(),
         ),
     )
 }

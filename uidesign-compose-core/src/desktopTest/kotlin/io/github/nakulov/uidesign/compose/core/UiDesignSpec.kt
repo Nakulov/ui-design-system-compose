@@ -5,6 +5,8 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.uidesign.compose.core.rendering.localComponentRenderers
+import io.github.nakulov.uidesign.compose.core.screen.getComposableValues
+import io.github.nakulov.uidesign.compose.core.screen.getUiResult
 import io.github.nakulov.uidesign.compose.core.theme.ComponentTheme
 import io.github.nakulov.uidesign.compose.core.theme.SampleTheme
 import io.github.nakulov.uidesign.compose.core.theme.localComponentTheme

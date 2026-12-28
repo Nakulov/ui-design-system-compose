@@ -14,8 +14,8 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
-import io.github.nakulov.uidesign.compose.core.getScreenPixel
-import io.github.nakulov.uidesign.compose.core.getUiResult
+import io.github.nakulov.uidesign.compose.core.screen.getScreenPixel
+import io.github.nakulov.uidesign.compose.core.screen.getUiResult
 import io.github.nakulov.uidesign.compose.core.theme.SampleTheme
 import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.foundation.borderwidth.BorderWidth
@@ -34,7 +34,7 @@ class ComponentAppearanceSpec : BehaviorSpec({
         .background(Color.Black)
 
     withGivens(
-        nameFn = { case -> case.arg1 },
+        nameFn = { case -> "точка: ${case.arg3}, вид: ${case.arg2}" },
         case(
             arg1 = "фон",
             arg2 = makeRoundedAppearance(),

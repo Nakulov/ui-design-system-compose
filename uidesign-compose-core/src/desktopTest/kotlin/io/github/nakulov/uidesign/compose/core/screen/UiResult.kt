@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.core
+package io.github.nakulov.uidesign.compose.core.screen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ComposeUiTest
