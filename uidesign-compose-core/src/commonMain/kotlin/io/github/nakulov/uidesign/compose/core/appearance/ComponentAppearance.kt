@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.uidesign.compose.core.theme.ComponentTheme
 import io.github.nakulov.uidesign.compose.core.theme.getColor
 import io.github.nakulov.uidesign.core.appearance.Appearance
-import io.github.nakulov.uidesign.core.appearance.AppearanceFill
 import io.github.nakulov.uidesign.core.appearance.AppearanceStroke
 import io.github.nakulov.uidesign.foundation.cornerradius.CornerRadius
 import io.github.nakulov.uidesign.foundation.elevation.Elevation
@@ -50,12 +49,6 @@ public fun Modifier.withComponentAppearance(appearance: Appearance.Plain, theme:
 private fun makeShape(cornerRadius: CornerRadius?): Shape {
     val radius = cornerRadius?.value ?: 0
     return RoundedCornerShape(radius.dp)
-}
-
-private fun ComponentTheme.getColor(fill: AppearanceFill): Color {
-    return when (fill) {
-        is AppearanceFill.Solid -> getColor(fill.value)
-    }
 }
 
 private fun Modifier.withShadow(

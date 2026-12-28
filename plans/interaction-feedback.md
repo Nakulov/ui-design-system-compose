@@ -112,7 +112,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: нажимаемый компонент показывает нажатие и наведение
-  - [ ] Задача 1: Тема выбирает отклик по виду компонента
+  - [x] Задача 1: Тема выбирает отклик по виду компонента
   - [ ] Задача 2: Обводка рисуется отдельно от остального оформления
   - [ ] Задача 3: Коробка рисует волну и подсветку
   - [ ] Приёмка
@@ -139,7 +139,7 @@
 - Изменить: `uidesign-compose-core/api/android/uidesign-compose-core.api`, `uidesign-compose-core/api/desktop/uidesign-compose-core.api` — порождаются командой
 - Создать: `<commonTest>/theme/DefaultRippleSpec.kt`, `DefaultRippleSpecData.kt` — цвет по фону, наложению и теме
 
-- [ ] 1. Тест: цвет отклика на светлом, тёмном, полупрозрачном и пустом фоне, с наложением и без
+- [x] 1. Тест: цвет отклика на светлом, тёмном, полупрозрачном и пустом фоне, с наложением и без
 
   `<commonTest>/theme/DefaultRippleSpec.kt`:
   ```kotlin
@@ -235,7 +235,7 @@
       return AppearanceFill.Solid(value = ColorRole.Custom(value = color))
   }
   ```
-- [ ] 2. Минимальный код: настройки отклика, отклик по умолчанию, функция темы
+- [x] 2. Минимальный код: настройки отклика, отклик по умолчанию, функция темы
 
   `<main>/theme/ComponentRipple.kt`:
   ```kotlin
@@ -316,10 +316,10 @@
   ```
 
   `<main>/appearance/ComponentAppearance.kt` — удалить приватную `ComponentTheme.getColor(fill: AppearanceFill)` и импорт `AppearanceFill`: одноимённую функцию даёт уже существующий импорт `theme.getColor`.
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; в файлах `api/` появились `ComponentRipple` и `ComponentTheme.getRipple`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*DefaultRippleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и файлы `api/` вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; в файлах `api/` появились `ComponentRipple` и `ComponentTheme.getRipple`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*DefaultRippleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и файлы `api/` вместе
 
 ### Задача 2: Обводка рисуется отдельно от остального оформления
 Вид не меняется: задача освобождает место между наложением и обводкой.

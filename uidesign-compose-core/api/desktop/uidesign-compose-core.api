@@ -82,9 +82,27 @@ public final class io/github/nakulov/uidesign/compose/core/rendering/RenderKt {
 	public static final fun Render (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/nakulov/uidesign/compose/core/theme/ComponentRipple {
+	public static final field $stable I
+	public synthetic fun <init> (JLjava/lang/Float;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLjava/lang/Float;Ljava/lang/Float;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/Float;
+	public final fun copy-ek8zF_U (JLjava/lang/Float;Ljava/lang/Float;)Lio/github/nakulov/uidesign/compose/core/theme/ComponentRipple;
+	public static synthetic fun copy-ek8zF_U$default (Lio/github/nakulov/uidesign/compose/core/theme/ComponentRipple;JLjava/lang/Float;Ljava/lang/Float;ILjava/lang/Object;)Lio/github/nakulov/uidesign/compose/core/theme/ComponentRipple;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getHoverAlpha ()Ljava/lang/Float;
+	public final fun getPressAlpha ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface class io/github/nakulov/uidesign/compose/core/theme/ComponentTheme {
 	public fun getColors ()Ljava/util/Map;
 	public abstract fun getFontFamily (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/font/FontFamily;
+	public fun getRipple (Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;)Lio/github/nakulov/uidesign/compose/core/theme/ComponentRipple;
 	public fun getTypographies ()Ljava/util/Map;
 	public abstract fun isDark ()Z
 }
