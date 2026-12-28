@@ -161,8 +161,8 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Приёмка
 - PR 4: Компоненты оформляются по `appearance` модели
   - [x] Задача 9: Вид по состоянию
-  - [ ] Задача 10: Слои оформления
-  - [ ] Приёмка
+  - [x] Задача 10: Слои оформления
+  - [x] Приёмка
 - PR 5: Модуль компонента получает коробку одним вызовом
   - [ ] Задача 11: Место индикатора и форма выреза
   - [ ] Задача 12: Готовый корень компонента
@@ -2174,7 +2174,7 @@ internal fun Appearance.getDefaultPlain(): Appearance.Plain {
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/ScreenPixel.kt` — цвет точки экрана
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearanceSpec.kt`, `ComponentAppearanceSpecData.kt` — порядок слоёв и обрезка
 
-- [ ] 1. Тест: цвет точки экрана для каждого слоя, обрезка с `clip` и без, обводка нулевой толщины, тень.
+- [x] 1. Тест: цвет точки экрана для каждого слоя, обрезка с `clip` и без, обводка нулевой толщины, тень.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/ScreenPixel.kt`:
 ```kotlin
@@ -2366,7 +2366,7 @@ class ComponentAppearanceSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: слои в порядке модели.
+- [x] 2. Минимальный код: слои в порядке модели.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearance.kt`:
 ```kotlin
@@ -2484,15 +2484,15 @@ private fun Modifier.withClip(isClipped: Boolean, shape: Shape): Modifier {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentAppearanceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentAppearance`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Рисовать оформление компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentAppearanceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `withComponentAppearance`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Рисовать оформление компонента»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Компонент оформлен по `appearance`: слои в порядке модели, вид по состоянию (`ComponentAppearanceSpec`, `AppearanceStateSpec`)
-- [ ] Крайние случаи: нет фона, обводка нулевой толщины, наложение без `clip`, недоступный и нажатый сразу — есть в спеках
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Компонент оформлен по `appearance`: слои в порядке модели, вид по состоянию (`ComponentAppearanceSpec`, `AppearanceStateSpec`)
+- [x] Крайние случаи: нет фона, обводка нулевой толщины, наложение без `clip`, недоступный и нажатый сразу — есть в спеках
 
 ## PR 5: Модуль компонента получает коробку одним вызовом
 **Объём:** пакеты `event` и `indicator`, `ComponentRoot`, плагин компонента, правила проекта; 20 файлов
