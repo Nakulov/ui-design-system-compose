@@ -1,7 +1,7 @@
 # Компонент показывает нажатие, наведение и фокус
 
 **Цель:** нажимаемый компонент показывает волну при нажатии, подсветку при наведении и кольцо фокуса при работе с клавиатуры.
-**Архитектура:** `ComponentRoot` рисует отклик отдельным слоем между наложением и обводкой. Волну, подсветку и кольцо рисует библиотека `material3-ripple`, цвет и вид отдаёт функция темы `ComponentTheme.getRipple`. Индикатор без своих событий передаёт компоненту и нажатие, и наведение.
+**Архитектура:** коробка `ComponentRoot` — один узел с цепочкой модификаторов; отклик рисует `indication` у `combinedClickable`, он стоит между наложением и обводкой. Волну, подсветку и кольцо рисует библиотека `material3-ripple`, цвет и вид отдаёт функция темы `ComponentTheme.getRipple`. Индикатор без своих событий передаёт компоненту и нажатие, и наведение.
 **Стек:** Kotlin Multiplatform (Android, десктоп), Compose Multiplatform 1.13.0, `org.jetbrains.compose.material3:material3-ripple` 1.13.0, Kotest, KotestKit, mockk.
 
 ---
@@ -17,7 +17,7 @@
 - Какую проблему решает, что даёт: сейчас `PressModifier.kt:20` ставит `indication = null`: виден только вид `pressed` из модели, а наведение и фокус не видны совсем.
 - Как встраивается: модули компонентов ничего не меняют, отклик появляется у всех, кто рисует коробку через `ComponentRoot`.
 - Критерии цели:
-  1. При нажатии видна волна поверх вида `pressed`; она над наложением и под обводкой, обрезана по скруглению, не меняет тень, содержимое за границей и бейдж.
+  1. При нажатии видна волна поверх вида `pressed`; она над наложением и под обводкой, обрезана по скруглению, не меняет тень и бейдж. Содержимое нажимаемого компонента обрезано по скруглению и без `clip`.
   2. Под мышью компонент подсвечен.
   3. Кольцо фокуса видно после Tab и не видно после нажатия мышью; оно идёт по скруглению сразу за обводкой.
   4. Цвет по умолчанию контрастен видимому фону; полупрозрачный или не заданный фон — по `isDark`.
@@ -35,7 +35,7 @@
   - `…/core/theme/ComponentTheme.kt`, `RoleColor.kt` — тема и цвет роли
 - Паттерны: экранные спеки берут `SampleScreen`, `getUiResult`, `getScreenPixel`; тему для случая меняет `spyk(SampleTheme())`, как в `RoleColorSpec.kt`.
 - Зависимости: `createRippleModifierNode(interactionSource, configuration)` и `RippleNodeConfiguration` из `material3-ripple`; `LocalInputModeManager` из Compose UI.
-- Проверено на копии репозитория 2026-12-28: код блока 1 отдельно и код всех блоков вместе проходят `:uidesign-compose-core:check` (тесты, detekt, покрытие 100). Вид на Android глазами не проверен.
+- Проверено на копии репозитория 2026-12-28: код блока 1 с задачей 3а отдельно, затем с задачей 4 и с задачами 4–5 проходит `:uidesign-compose-core:check` (тесты, detekt, покрытие 100). Вид на Android глазами не проверен.
 
 В путях ниже:
 - `<main>` — `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core`
@@ -54,20 +54,19 @@
 - Создать: `<commonTest>/theme/DefaultRippleSpec.kt`, `DefaultRippleSpecData.kt` — отклик по умолчанию
 
 Отвечает за слои оформления:
-- Создать: `<main>/AppearanceLayers.kt` — порядок слоёв; вход: `AppearanceLayers(appearance, interactionSource, modifier, contentAction)`
-- Изменить: `<main>/appearance/ComponentAppearance.kt:28` — `withComponentAppearance` делится на `withComponentSurface` и `withComponentStroke`
-- Изменить: `<main>/ComponentRoot.kt:41` — источник взаимодействий, слои
-- Создать: `<desktopTest>/AppearanceLayersSpec.kt` — слои и волна на экране
-- Изменить: `<desktopTest>/appearance/ComponentAppearanceSpec.kt:96` — новые функции
+- Изменить: `<main>/appearance/ComponentAppearance.kt:28` — порядок слоёв; вход: `Modifier.withComponentAppearance(appearance, theme, pressModifier)`
+- Изменить: `<main>/ComponentRoot.kt:41` — источник взаимодействий, отклик
 - Изменить: `<desktopTest>/ComponentRootSpecData.kt`, `<desktopTest>/SampleScreen.kt:34` — данные, тема экрана
 
 Отвечает за отклик на взаимодействие:
 - Создать: `<main>/event/RippleIndication.kt` — перевод `ComponentRipple` в настройки библиотеки
-- Создать: `<main>/event/RippleLayer.kt` — слой отклика; вход: `BoxScope.RippleLayer(appearance, interactionSource, ripple)`
-- Изменить: `<main>/event/PressModifier.kt:19` — комментарий о том, кто рисует отклик
+- Создать: `<main>/event/RememberRippleIndication.kt` — один экземпляр отклика на компонент; вход: `rememberRippleIndication(ripple, appearance)`
+- Создать: `<main>/event/FocusConfiguration.kt` — кольцо в настройках библиотеки; вход: `makeFocusConfiguration(ring, appearance, inputModeManager)`
+- Изменить: `<main>/event/PressModifier.kt:19` — параметр `indication`
 - Изменить: `<main>/event/ForwardedPress.kt:15` — точка касания в координатах компонента, наведение
 - Изменить: `<main>/indicator/IndicatorLayout.kt:18` — место индикатора в носителе
-- Создать: `<desktopTest>/event/RippleIndicationSpec.kt` — кольцо фокуса
+- Создать: `<desktopTest>/event/RippleIndicationSpec.kt` — волна, подсветка, слои
+- Создать: `<desktopTest>/event/FocusConfigurationSpec.kt` — кольцо фокуса
 - Создать: `<desktopTest>/event/ForwardedPressSpec.kt` — касание и наведение через бейдж
 - Создать: `<desktopTest>/screen/PressPosition.kt` — место нажатия для сравнения
 
@@ -76,7 +75,7 @@
 - Изменить: `uidesign-compose-core/api/android/uidesign-compose-core.api`, `uidesign-compose-core/api/desktop/uidesign-compose-core.api` — эталон API, порождается командой
 - Изменить: `docs/project/components.md:26` — кто рисует отклик
 
-`AppearanceLayers.kt` лежит в корне пакета рядом с `ComponentRoot.kt`: он собирает части из `appearance`, `event` и `theme` (`COM-PKG-2`). В `appearance` он дал бы цикл `appearance` → `event` → `appearance` (`COM-PKG-3`). По той же причине цвет заливки живёт в `theme`.
+Части из `appearance`, `event` и `theme` собирает `ComponentRoot.kt`: `withComponentAppearance` получает нажатие готовым модификатором, поэтому `appearance` не зависит от `event` и цикла нет (`COM-PKG-3`). Цвет заливки живёт в `theme`: он нужен и `appearance`, и отклику по умолчанию.
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -86,17 +85,19 @@
 ## Обзор решения
 - Подходы: из груминга — рипл рисует `material3-ripple` в core, настройки даёт тема приложения.
 - Решения:
-  - Порядок слоёв: тень, фон, содержимое, наложение, отклик, обводка. Обводка — на внешней коробке, остальное — на внутренней, между ними слой отклика: он обрезан по скруглению и не режет содержимое.
-  - `withComponentAppearance` убирается из публичного API: вместо неё две `internal`-функции — вне core её никто не вызывает (`KT-CLASS-6`; решение пользователя, 2026-12-28).
+  - Порядок слоёв: тень, фон, содержимое, наложение, отклик, обводка. Всё — на одном узле: базовую коробку получает каждый компонент, лишний узел умножился бы на все экраны и списки (решение пользователя, 2026-12-28).
+  - Отклик рисует `combinedClickable` через `indication`. Перед ним `clip` по скруглению, поэтому содержимое нажимаемого компонента обрезано и без `clip` в модели, а углы за скруглением касание не ловят (решение пользователя, 2026-12-28; заменяет решение груминга «рипл содержимое не обрезает»). Тень стоит до `clip` и не обрезается.
+  - `withComponentAppearance` — `internal`: вне core её никто не вызывает (`KT-CLASS-6`; решение пользователя, 2026-12-28).
   - Отклик передаётся в библиотеку функцией, которая читает состояние: смена темы меняет цвет и не обрывает волну.
   - Кольцо — только при `InputMode.Keyboard`: на десктопе Compose даёт фокус и от нажатия мышью (решение пользователя, 2026-12-28). Прячет кольцо прозрачный цвет, а не `FocusConfiguration.None`: вид кольца библиотека выбирает в момент фокуса и смену режима могла бы ещё не увидеть.
   - Видимый фон — наложение, смешанное с фоном. Цвет — тот из чёрного и белого, что контрастнее по WCAG: граница — яркость 0,179.
   - Прозрачность — из Material 3: нажатие 0,1, наведение 0,08. Кольцо — две линии по 2 dp: цвет отклика снаружи, противоположный внутри.
   - Наведение на бейдж без своих событий подсвечивает компонент, как нажатие на него (решение пользователя, 2026-12-28).
 - Как вписывается в систему: `ComponentRoot` принимает те же параметры, модули компонентов не меняются. Тема без своей `getRipple` получает отклик по умолчанию.
-- Обратная совместимость: не нужна для `withComponentAppearance` — потребителей нет; `ComponentTheme` получает функцию с реализацией по умолчанию, существующие темы собираются.
+- Обратная совместимость: не нужна для `withComponentAppearance` и `withComponentPress` (новый параметр `indication`) — потребителей нет; `ComponentTheme` получает функцию с реализацией по умолчанию, существующие темы собираются.
 - Запасной: `material-ripple` — переходим, если `material3-ripple` не соберётся под одну из целей. Кольца фокуса в нём нет, его пришлось бы рисовать самим.
 - Отклонено:
+  - отдельный слой отклика (`AppearanceLayers`, `RippleLayer`) — до двух лишних узлов на компонент ради содержимого за границей; сделан в задачах 2 и 3, заменён в задаче 3а
   - `material-ripple` — наведение и фокус настраиваются только прозрачностью, кольца фокуса нет
   - `material3` целиком в core — вторая тема рядом с `ComponentTheme`, зависимость навязана всем приложениям
   - своя волна в core — анимацию, отмену и повторные нажатия пришлось бы писать самим
@@ -107,7 +108,7 @@
 ## Технические детали
 - Структуры данных и изменения: `ComponentRipple(color: Color, pressAlpha: Float? = null, hoverAlpha: Float? = null, focusRing: ComponentFocusRing? = null)`; `focusRing` появляется в блоке 3. `null` выключает часть.
 - Параметры и форматы: прозрачность — от 0 до 1; толщина линий — `Dp`. Отступ внешней линии — толщина обводки, внутренней — толщина обводки и внешней линии.
-- Поток обработки: касание, мышь и клавиатура → `combinedClickable` и `withForwardedPress` → `interactionSource` → `RippleIndication` → слой отклика. Источник из `ComponentPress` пуст — `ComponentRoot` создаёт свой.
+- Поток обработки: касание, мышь и клавиатура → `combinedClickable` и `withForwardedPress` → `interactionSource` → `RippleIndication`, её узел создаёт `combinedClickable`. Источник из `ComponentPress` пуст — `ComponentRoot` создаёт свой.
 
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
@@ -115,6 +116,7 @@
   - [x] Задача 1: Тема выбирает отклик по виду компонента
   - [x] Задача 2: Обводка рисуется отдельно от остального оформления
   - [x] Задача 3: Коробка рисует волну и подсветку
+  - [x] ➕ Задача 3а: Волна рисуется на одном узле коробки
   - [x] Приёмка
 - PR 2: индикатор без своих событий ведёт себя как часть компонента
   - [ ] Задача 4: Точка касания и наведение доходят до компонента через индикатор
@@ -322,6 +324,8 @@
 - [x] 6. Коммит — тест, код и файлы `api/` вместе
 
 ### Задача 2: Обводка рисуется отдельно от остального оформления
+⚠️ Код задачи заменён в задаче 3а — здесь он как история.
+
 Вид не меняется: задача освобождает место между наложением и обводкой.
 - Изменить: `<main>/appearance/ComponentAppearance.kt:24` — две функции вместо одной
 - Изменить: `<main>/ComponentRoot.kt:55` — вызов обеих
@@ -392,6 +396,8 @@
 - [x] 6. Коммит — тест, код и файлы `api/` вместе
 
 ### Задача 3: Коробка рисует волну и подсветку
+⚠️ `AppearanceLayers`, `RippleLayer`, `ComponentRoot` и `AppearanceLayersSpec` заменены в задаче 3а — здесь они как история. Зависимость, `RippleIndication` и тестовые данные действуют.
+
 - Изменить: `gradle/libs.versions.toml:22`, `uidesign-compose-core/build.gradle.kts:4` — зависимость
 - Создать: `<main>/event/RippleIndication.kt` — перевод настроек темы в настройки библиотеки
 - Создать: `<main>/event/RippleLayer.kt` — слой отклика, обрезанный по скруглению
@@ -840,9 +846,42 @@
 - [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API задача не меняет
 - [x] 6. Коммит — тест и код вместе
 
+### Задача 3а: Волна рисуется на одном узле коробки
+➕ Решение пользователя, 2026-12-28, по просмотру PR #25: без лишних узлов, встроенный отклик `combinedClickable`.
+- Удалить: `<main>/AppearanceLayers.kt`, `<main>/event/RippleLayer.kt`
+- Создать: `<main>/event/RememberRippleIndication.kt` — один экземпляр отклика на компонент
+- Изменить: `<main>/appearance/ComponentAppearance.kt` — снова одна `withComponentAppearance`, с `pressModifier`
+- Изменить: `<main>/event/PressModifier.kt` — параметр `indication`
+- Изменить: `<main>/ComponentRoot.kt` — один `Box`
+- Изменить: `uidesign-compose-core/api/android/uidesign-compose-core.api`, `uidesign-compose-core/api/desktop/uidesign-compose-core.api` — порождаются командой
+- Перенести: `<desktopTest>/AppearanceLayersSpec.kt` → `<desktopTest>/event/RippleIndicationSpec.kt`
+- Изменить: `<desktopTest>/appearance/ComponentAppearanceSpec.kt` — снова `withComponentAppearance`
+
+- [x] 1. Тест: в `RippleIndicationSpec` содержимое нажимаемого за границей обрезано, тень не обрезана; остальные случаи прежние
+- [x] 2. Код — порядок в `withComponentAppearance`, полностью — в файлах ветки:
+  ```kotlin
+      return withStroke(
+          appearance.stroke,
+          shape,
+          theme,
+      )
+          .withShadow(
+              appearance.shadow,
+              shape,
+              theme,
+          )
+          .background(background ?: Color.Transparent, shape)
+          .withClip(appearance.clip || pressModifier != null, shape)
+          .then(pressModifier ?: Modifier)
+          .withOverlay(overlay, shape)
+  ```
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; у `withComponentPress` появился параметр `indication`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест, код и файлы `api/` вместе
+
 ### Приёмка
 - [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [x] Нажимаемый компонент показывает нажатие и наведение — случаи `AppearanceLayersSpec` зелёные
+- [x] Нажимаемый компонент показывает нажатие и наведение — случаи `RippleIndicationSpec` зелёные
 - [x] Крайние случаи: выключенный, без событий, `null` от темы, смена темы и выключение во время нажатия
 
 ## PR 2: индикатор без своих событий ведёт себя как часть компонента
@@ -1093,7 +1132,7 @@
   `<main>/ComponentRoot.kt` — после `observedPress`:
   ```kotlin
       // Выключенный компонент касание ловит, но не откликается.
-      val activeSource = interactionSource.takeIf { press.isPressable && press?.isEnabled == true }
+      val isResponsive = press.isPressable && press?.isEnabled == true
   ```
   вместо аргумента `touchModifier`:
   ```kotlin
@@ -1102,19 +1141,15 @@
                   pressSupplier = { currentPress },
                   consumerSupplier = { currentConsumer },
                   offsetSupplier = offsetSupplier,
-                  hoverSource = activeSource,
+                  hoverSource = interactionSource.takeIf { isResponsive },
                   isPressable = press.isPressable,
                   hasLongPress = press.hasLongPress,
               )
           },
   ```
-  и начало вызова `AppearanceLayers` — без комментария и выражения `takeIf`:
+  и вместо строки `val ripple` с комментарием над ней:
   ```kotlin
-          AppearanceLayers(
-              appearance,
-              activeSource,
-              modifier = Modifier.withComponentPress(observedPress, interactionConsumer),
-          ) {
+          val ripple = if (isResponsive) theme.getRipple(appearance) else null
   ```
 - [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ForwardedPressSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API задача не меняет
@@ -1132,12 +1167,14 @@
 - Создать: `<main>/theme/ComponentFocusRing.kt` — настройки кольца
 - Изменить: `<main>/theme/ComponentRipple.kt` — поле `focusRing`
 - Изменить: `<main>/theme/DefaultRipple.kt` — кольцо по умолчанию
-- Изменить: `<main>/event/RippleIndication.kt` — кольцо в настройках библиотеки
-- Изменить: `<main>/event/RippleLayer.kt` — вид и режим ввода для кольца
+- Создать: `<main>/event/FocusConfiguration.kt` — кольцо в настройках библиотеки
+- Изменить: `<main>/event/RippleIndication.kt` — вид и режим ввода для кольца
+- Изменить: `<main>/event/RememberRippleIndication.kt`, `<main>/ComponentRoot.kt` — передают вид
+- Изменить: `<main>/appearance/ComponentAppearance.kt` — `makeShape` становится `internal`
 - Изменить: `uidesign-compose-core/api/android/uidesign-compose-core.api`, `uidesign-compose-core/api/desktop/uidesign-compose-core.api` — порождаются командой
 - Изменить: `<commonTest>/theme/DefaultRippleSpec.kt`, `DefaultRippleSpecData.kt` — кольцо по умолчанию
 - Изменить: `<desktopTest>/ComponentRootSpecData.kt` — отклик с одним кольцом
-- Создать: `<desktopTest>/event/RippleIndicationSpec.kt` — кольцо с клавиатуры и после мыши
+- Создать: `<desktopTest>/event/FocusConfigurationSpec.kt` — кольцо с клавиатуры и после мыши
 
 - [ ] 1. Тест: кольцо после Tab, по обводке и скруглению; после мыши и у выключенного кольца нет; цвета по умолчанию
 
@@ -1186,7 +1223,7 @@
   }
   ```
 
-  `<desktopTest>/event/RippleIndicationSpec.kt`:
+  `<desktopTest>/event/FocusConfigurationSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.event
 
@@ -1223,7 +1260,7 @@
   import io.mockk.spyk
 
   @OptIn(ExperimentalTestApi::class)
-  class RippleIndicationSpec : BehaviorSpec({
+  class FocusConfigurationSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
 
       val events = setOf(ContainerEvent.Click(payload = mockk<Payload>()))
@@ -1364,11 +1401,59 @@
   }
   ```
 
-  `<main>/event/RippleIndication.kt` — файл целиком:
+  `<main>/appearance/ComponentAppearance.kt` — `internal fun makeShape` вместо `private fun makeShape`.
+
+  `<main>/event/FocusConfiguration.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.event
 
   import androidx.compose.animation.core.tween
+  import androidx.compose.material3.ripple.RippleNodeConfiguration.FocusConfiguration
+  import androidx.compose.ui.graphics.Color
+  import androidx.compose.ui.graphics.ColorProducer
+  import androidx.compose.ui.input.InputMode
+  import androidx.compose.ui.input.InputModeManager
+  import androidx.compose.ui.unit.dp
+  import io.github.nakulov.uidesign.compose.core.appearance.makeShape
+  import io.github.nakulov.uidesign.compose.core.theme.ComponentFocusRing
+  import io.github.nakulov.uidesign.core.appearance.Appearance
+
+  private const val RING_MILLIS = 150
+
+  // Кольцо идёт по скруглению компонента сразу за его обводкой.
+  internal fun makeFocusConfiguration(
+      ring: ComponentFocusRing?,
+      appearance: Appearance.Plain,
+      inputModeManager: InputModeManager,
+  ): FocusConfiguration {
+      if (ring == null) return FocusConfiguration.None
+      val stroke = appearance.stroke
+          ?.width
+      val strokeWidth = stroke?.value ?: 0
+      return FocusConfiguration.InsetRing(
+          shape = makeShape(appearance.cornerRadius),
+          outerStrokeInset = strokeWidth.dp,
+          outerStrokeWidth = ring.outerWidth,
+          outerStrokeColor = inputModeManager.makeKeyboardColor(ring.outerColor),
+          innerStrokeInset = strokeWidth.dp + ring.outerWidth,
+          innerStrokeWidth = ring.innerWidth,
+          innerStrokeColor = inputModeManager.makeKeyboardColor(ring.innerColor),
+          focusingAnimationSpec = tween(RING_MILLIS),
+          unfocusingAnimationSpec = tween(RING_MILLIS),
+      )
+  }
+
+  // Фокус компонент получает и от нажатия мышью. Прячет кольцо цвет, а не FocusConfiguration.None: вид кольца библиотека
+  // выбирает в момент фокуса и смену режима ввода могла бы ещё не увидеть.
+  private fun InputModeManager.makeKeyboardColor(color: Color): ColorProducer = ColorProducer {
+      if (inputMode == InputMode.Keyboard) color else Color.Transparent
+  }
+  ```
+
+  `<main>/event/RippleIndication.kt` — файл целиком:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.core.event
+
   import androidx.compose.foundation.IndicationNodeFactory
   import androidx.compose.foundation.interaction.InteractionSource
   import androidx.compose.material3.ripple.RippleNodeConfiguration
@@ -1377,19 +1462,11 @@
   import androidx.compose.material3.ripple.RippleNodeConfiguration.HoverConfiguration
   import androidx.compose.material3.ripple.RippleNodeConfiguration.PressConfiguration
   import androidx.compose.material3.ripple.createRippleModifierNode
-  import androidx.compose.ui.graphics.Color
-  import androidx.compose.ui.graphics.ColorProducer
-  import androidx.compose.ui.input.InputMode
   import androidx.compose.ui.input.InputModeManager
   import androidx.compose.ui.node.DelegatableNode
   import androidx.compose.ui.unit.Dp
-  import androidx.compose.ui.unit.dp
-  import io.github.nakulov.uidesign.compose.core.appearance.makeShape
-  import io.github.nakulov.uidesign.compose.core.theme.ComponentFocusRing
   import io.github.nakulov.uidesign.compose.core.theme.ComponentRipple
   import io.github.nakulov.uidesign.core.appearance.Appearance
-
-  private const val RING_MILLIS = 150
 
   // Рипл и вид приходят функциями: библиотека следит за состоянием, которое те читают, и меняет цвет, не обрывая волну.
   internal data class RippleIndication(
@@ -1401,32 +1478,13 @@
       override fun create(interactionSource: InteractionSource): DelegatableNode {
           return createRippleModifierNode(interactionSource) {
               val ripple = rippleSupplier()
-              ripple.toConfiguration(makeFocusConfiguration(ripple.focusRing, appearanceSupplier()))
+              val focusConfiguration = makeFocusConfiguration(
+                  ripple.focusRing,
+                  appearanceSupplier(),
+                  inputModeManager,
+              )
+              ripple.toConfiguration(focusConfiguration)
           }
-      }
-
-      private fun makeFocusConfiguration(ring: ComponentFocusRing?, appearance: Appearance.Plain): FocusConfiguration {
-          if (ring == null) return FocusConfiguration.None
-          val stroke = appearance.stroke
-              ?.width
-          val strokeWidth = stroke?.value ?: 0
-          return FocusConfiguration.InsetRing(
-              shape = makeShape(appearance.cornerRadius),
-              outerStrokeInset = strokeWidth.dp,
-              outerStrokeWidth = ring.outerWidth,
-              outerStrokeColor = makeKeyboardColor(ring.outerColor),
-              innerStrokeInset = strokeWidth.dp + ring.outerWidth,
-              innerStrokeWidth = ring.innerWidth,
-              innerStrokeColor = makeKeyboardColor(ring.innerColor),
-              focusingAnimationSpec = tween(RING_MILLIS),
-              unfocusingAnimationSpec = tween(RING_MILLIS),
-          )
-      }
-
-      // Фокус компонент получает и от нажатия мышью. Прячет кольцо цвет, а не FocusConfiguration.None: вид кольца
-      // библиотека выбирает в момент фокуса и смену режима ввода могла бы ещё не увидеть.
-      private fun makeKeyboardColor(color: Color): ColorProducer = ColorProducer {
-          if (inputModeManager.inputMode == InputMode.Keyboard) color else Color.Transparent
       }
   }
 
@@ -1443,20 +1501,30 @@
   }
   ```
 
-  `<main>/event/RippleLayer.kt` — импорт `androidx.compose.ui.platform.LocalInputModeManager`, вместо строки `val indication`:
+  `<main>/event/RememberRippleIndication.kt` — импорты `androidx.compose.ui.platform.LocalInputModeManager` и `io.github.nakulov.uidesign.core.appearance.Appearance`; файл после импортов:
   ```kotlin
+  // Экземпляр не меняется вместе с темой и видом: с новым Compose пересоздал бы узел отклика и оборвал волну.
+  @Composable
+  internal fun rememberRippleIndication(ripple: ComponentRipple, appearance: Appearance.Plain): RippleIndication {
+      val currentRipple by rememberUpdatedState(ripple)
       val currentAppearance by rememberUpdatedState(appearance)
       val inputModeManager = LocalInputModeManager.current
-      val indication = remember(inputModeManager) {
+      return remember(inputModeManager) {
           RippleIndication(
               rippleSupplier = { currentRipple },
               appearanceSupplier = { currentAppearance },
               inputModeManager = inputModeManager,
           )
       }
+  }
+  ```
+
+  `<main>/ComponentRoot.kt` — аргумент `indication`:
+  ```kotlin
+              indication = ripple?.let { value -> rememberRippleIndication(value, appearance) },
   ```
 - [ ] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; в файлах `api/` появились `ComponentFocusRing` и `ComponentRipple.getFocusRing`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Ripple*'` — `BUILD SUCCESSFUL`
+- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*Ripple*' --tests '*FocusConfigurationSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
 - [ ] 6. Коммит — тест, код и файлы `api/` вместе
 
@@ -1470,13 +1538,13 @@
   ```
 - [ ] 2. Пункт списка после примера, перед «Код, нужный одному компоненту, остаётся в его модуле.»:
   ```markdown
-  - Волну, подсветку под мышью и кольцо фокуса модуль не рисует: это делает `ComponentRoot`, а вид задаёт `getRipple` темы.
+  - Волну, подсветку под мышью и кольцо фокуса модуль не рисует: это делает `ComponentRoot`, а вид задаёт `getRipple` темы. Содержимое нажимаемого компонента обрезается по скруглению и без `clip`.
   ```
 - [ ] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] С клавиатуры видно, где фокус — случаи `RippleIndicationSpec` зелёные
+- [ ] С клавиатуры видно, где фокус — случаи `FocusConfigurationSpec` зелёные
 - [ ] Крайние случаи: обводка, скругление, выключенный, нажатие мышью после Tab
 - [ ] Критерии цели из «Обзора» — по пунктам
 
