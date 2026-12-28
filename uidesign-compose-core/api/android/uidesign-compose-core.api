@@ -1,0 +1,103 @@
+public final class io/github/nakulov/uidesign/compose/core/ComponentRootKt {
+	public static final fun ComponentRoot (Lio/github/nakulov/uidesign/core/component/Component;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/nakulov/uidesign/compose/core/UiDesignKt {
+	public static final fun UiDesign (Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;Lio/github/nakulov/uidesign/core/component/ComponentRenderers;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/nakulov/uidesign/compose/core/appearance/AppearanceStateKt {
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;ZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Selectable;ZZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearanceKt {
+	public static final fun withComponentAppearance (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/event/ComponentPress {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function1;ZLjava/util/Set;Landroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ZLjava/util/Set;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function1;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun copy (Lkotlin/jvm/functions/Function1;ZLjava/util/Set;Landroidx/compose/foundation/interaction/MutableInteractionSource;)Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;Lkotlin/jvm/functions/Function1;ZLjava/util/Set;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILjava/lang/Object;)Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvents ()Ljava/util/Set;
+	public final fun getInteractionFunction ()Lkotlin/jvm/functions/Function1;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public fun hashCode ()I
+	public final fun isEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/event/PressModifierKt {
+	public static final fun withComponentPress (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/compose/core/event/ComponentPress;Lkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/AxisBounds {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;
+	public static synthetic fun copy$default (Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;IIILjava/lang/Object;)Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax ()I
+	public final fun getMin ()I
+	public fun hashCode ()I
+	public final fun isExact ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/AxisSizeKt {
+	public static final fun getFillSize (Landroidx/compose/ui/unit/Density;Lio/github/nakulov/uidesign/core/layout/LayoutDimension;Lio/github/nakulov/uidesign/compose/core/layout/AxisBounds;Ljava/util/List;)Ljava/lang/Integer;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentOverlayKt {
+	public static final fun ComponentOverlay (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentPaddingKt {
+	public static final fun withComponentPadding (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/padding/Padding;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/ComponentSizeKt {
+	public static final fun withComponentSize (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/layout/Layout;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/layout/LayoutParentDataKt {
+	public static final fun getChildLayout (Landroidx/compose/ui/layout/IntrinsicMeasurable;)Lio/github/nakulov/uidesign/core/layout/Layout;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/rendering/RenderChildKt {
+	public static final fun RenderChild (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/nakulov/uidesign/compose/core/rendering/RenderKt {
+	public static final fun Render (Lio/github/nakulov/uidesign/core/component/Component;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class io/github/nakulov/uidesign/compose/core/theme/ComponentTheme {
+	public fun getColors ()Ljava/util/Map;
+	public abstract fun getFontFamily (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/font/FontFamily;
+	public fun getTypographies ()Ljava/util/Map;
+	public abstract fun isDark ()Z
+}
+
+public final class io/github/nakulov/uidesign/compose/core/theme/LocalComponentThemeKt {
+	public static final fun getLocalComponentTheme ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/theme/RoleColorKt {
+	public static final fun getColor (Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;Lio/github/nakulov/uidesign/foundation/colorrole/ColorRole;)J
+}
+
+public final class io/github/nakulov/uidesign/compose/core/theme/RoleTextStyleKt {
+	public static final fun getTextStyle (Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;Lio/github/nakulov/uidesign/foundation/typographyrole/TypographyRole;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+}
+

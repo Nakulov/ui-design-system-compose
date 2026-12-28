@@ -1,0 +1,68 @@
+package io.github.nakulov.uidesign.compose.core
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import io.github.nakulov.uidesign.compose.core.appearance.withComponentAppearance
+import io.github.nakulov.uidesign.compose.core.event.ComponentPress
+import io.github.nakulov.uidesign.compose.core.event.hasLongPress
+import io.github.nakulov.uidesign.compose.core.event.isPressable
+import io.github.nakulov.uidesign.compose.core.event.withComponentPress
+import io.github.nakulov.uidesign.compose.core.event.withForwardedPress
+import io.github.nakulov.uidesign.compose.core.indicator.IndicatorLayout
+import io.github.nakulov.uidesign.compose.core.layout.withComponentPadding
+import io.github.nakulov.uidesign.compose.core.layout.withComponentSize
+import io.github.nakulov.uidesign.compose.core.theme.localComponentTheme
+import io.github.nakulov.uidesign.core.appearance.Appearance
+import io.github.nakulov.uidesign.core.component.Component
+import io.github.nakulov.uidesign.core.component.ComponentId
+import io.github.nakulov.uidesign.runtime.Interaction
+
+/**
+ * Коробка компонента: размеры, отступы, оформление, нажатия и индикаторы базовой модели. Модуль компонента рисует
+ * только [contentAction]. [appearance] — вид в текущем состоянии, его выбирает `getPlain`; без [press] компонент не
+ * нажимается.
+ */
+@Composable
+public fun ComponentRoot(
+    component: Component,
+    appearance: Appearance.Plain,
+    modifier: Modifier,
+    interactionConsumer: (Interaction) -> Unit,
+    press: ComponentPress<*>? = null,
+    contentAction: @Composable () -> Unit,
+) {
+    val currentPress by rememberUpdatedState(press)
+    val currentConsumer by rememberUpdatedState(interactionConsumer)
+    IndicatorLayout(
+        indicators = component.indicators
+            .orEmpty(),
+        cornerRadius = appearance.cornerRadius,
+        touchModifier = Modifier.withForwardedPress(
+            pressSupplier = { currentPress },
+            consumerSupplier = { currentConsumer },
+            isPressable = press.isPressable,
+            hasLongPress = press.hasLongPress,
+        ),
+        interactionConsumer = interactionConsumer,
+        modifier = modifier.withTestTag(component.id)
+            .withComponentSize(component.layout),
+    ) {
+        Box(
+            modifier = Modifier.withComponentPress(press, interactionConsumer)
+                .withComponentAppearance(appearance, localComponentTheme.current)
+                .withComponentPadding(component.padding),
+            propagateMinConstraints = true,
+        ) {
+            contentAction()
+        }
+    }
+}
+
+private fun Modifier.withTestTag(id: ComponentId?): Modifier {
+    if (id == null) return this
+    return testTag(id.value)
+}
