@@ -164,7 +164,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 10: Слои оформления
   - [x] Приёмка
 - PR 5: Модуль компонента получает коробку одним вызовом
-  - [ ] Задача 11: Место индикатора и форма выреза
+  - [x] Задача 11: Место индикатора и форма выреза
   - [ ] Задача 12: Готовый корень компонента
   - [ ] Задача 13: Плагин компонента подключает `core`
   - [ ] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
@@ -2501,7 +2501,7 @@ private fun Modifier.withClip(isClipped: Boolean, shape: Shape): Modifier {
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt` — место и форма
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorFormSpec.kt`, `IndicatorFormSpecData.kt` — углы, письмо справа налево, зазор
 
-- [ ] 1. Тест: вершина прямого угла в обоих направлениях письма, середина дуги, форма с зазором и без.
+- [x] 1. Тест: вершина прямого угла в обоих направлениях письма, середина дуги, форма с зазором и без.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorFormSpecData.kt`:
 ```kotlin
@@ -2636,7 +2636,7 @@ class IndicatorFormSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: точка угла и форма выреза.
+- [x] 2. Минимальный код: точка угла и форма выреза.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorForm.kt`:
 ```kotlin
@@ -2695,9 +2695,9 @@ internal fun ComponentIndicator.getCutoutShape(): Shape {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorFormSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API не изменился, `updateKotlinAbi` не нужна
-- [ ] 5. Коммит — тест и код вместе: «Считать место и форму индикатора»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorFormSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`; публичный API не изменился, `updateKotlinAbi` не нужна
+- [x] 5. Коммит — тест и код вместе: «Считать место и форму индикатора»
 
 ### Задача 12: Готовый корень компонента
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/event/ComponentPress.kt`, `…/event/PressModifier.kt`, `…/event/ForwardedPress.kt` — нажатия
