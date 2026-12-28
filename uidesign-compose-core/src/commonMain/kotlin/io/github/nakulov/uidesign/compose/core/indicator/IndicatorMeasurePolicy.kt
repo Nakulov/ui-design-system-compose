@@ -51,22 +51,14 @@ private fun MeasureScope.makeCutout(
     carrier: IntSize,
     cornerRadius: Dp,
 ): IndicatorCutout {
-    val gap = indicator.gap
-        ?.value ?: 0
-    val space = gap.dp
-        .roundToPx() * 2
-    val size = IntSize(content.width + space, content.height + space)
+    val cutout = makeGapCutout(indicator, content)
     val point = indicator.anchor
         .getPoint(
             carrier,
             cornerRadius.toPx(),
             layoutDirection,
         )
-    return IndicatorCutout(
-        offset = point.toTopLeft(size),
-        size = size,
-        shape = indicator.getCutoutShape(),
-    )
+    return cutout.copy(offset = point.toTopLeft(cutout.size))
 }
 
 private fun makeFixedConstraints(size: IntSize): Constraints = Constraints.fixed(size.width, size.height)

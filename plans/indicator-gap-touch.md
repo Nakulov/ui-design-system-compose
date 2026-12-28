@@ -87,7 +87,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: зазор индикатора пропускает касание к тому, что под ним видно
-  - [ ] Задача 1: зазор считается в одном месте
+  - [x] Задача 1: зазор считается в одном месте
   - [ ] Задача 2: в зазоре не рисуют и не ловят касания ни носитель, ни бейдж
   - [ ] Задача 3: синхронизация в IDE остаётся параллельной
   - [ ] Приёмка
@@ -103,7 +103,7 @@
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorMeasurePolicy.kt:48` — `makeCutout` берёт размер выреза из `makeGapCutout`
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/GapCutoutSpec.kt` — округление зазора
 
-- [ ] 1. Тест: зазор 4 dp при плотности 2,625 — 11 пикселей с каждой стороны; при плотности 1 — 4; без зазора вырез равен содержимому. Файл `GapCutoutSpec.kt`:
+- [x] 1. Тест: зазор 4 dp при плотности 2,625 — 11 пикселей с каждой стороны; при плотности 1 — 4; без зазора вырез равен содержимому. Файл `GapCutoutSpec.kt`:
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.indicator
@@ -159,7 +159,7 @@ class GapCutoutSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: общая функция выреза. Файл `GapCutout.kt`:
+- [x] 2. Минимальный код: общая функция выреза. Файл `GapCutout.kt`:
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.indicator
@@ -205,9 +205,9 @@ private fun MeasureScope.makeCutout(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*GapCutoutSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`: прежние тесты вида и нажатий проходят, поведение не изменилось
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*GapCutoutSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`: прежние тесты вида и нажатий проходят, поведение не изменилось
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: в зазоре не рисуют и не ловят касания ни носитель, ни бейдж
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/indicator/SurroundingShape.kt` — форма «всё вокруг, кроме вырезов»
