@@ -1,13 +1,11 @@
 package io.github.nakulov.uidesign.compose.core.theme
 
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.sp
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
-import io.github.nakulov.uidesign.compose.core.getUiResult
+import io.github.nakulov.uidesign.compose.core.getComposableValue
 import io.github.nakulov.uidesign.foundation.typographyrole.TypographyRole
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -15,7 +13,6 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.spyk
 
-@OptIn(ExperimentalTestApi::class)
 class RoleTextStyleSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
@@ -28,7 +25,7 @@ class RoleTextStyleSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> case.arg1 },
+        nameFn = { case -> "стили темы: ${case.arg2.typographies}" },
         case(
             arg1 = "стиль алиаса",
             arg2 = SampleTheme(),
@@ -41,8 +38,7 @@ class RoleTextStyleSpec : BehaviorSpec({
         ),
     ) { name, theme, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            val styles = mutableListOf<TextStyle>()
-            getUiResult({ styles += theme.getTextStyle(alias) }) { styles.first() }
+            getComposableValue { theme.getTextStyle(alias) }
         }
     }
 })

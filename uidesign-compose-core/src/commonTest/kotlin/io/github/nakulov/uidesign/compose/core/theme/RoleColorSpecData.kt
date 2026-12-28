@@ -6,8 +6,7 @@ import io.github.nakulov.uidesign.runtime.ColorValue
 const val COLOR_ROLE_NAME = "primary"
 const val CUSTOM_ROLE_NAME = "custom"
 
-/** Светлый — красный, тёмный — синий. */
-fun makeThemedColor(): ThemedColor {
+fun makeRedBlueColor(): ThemedColor {
     return ThemedColor(light = ColorValue(hex = "#FF0000"), dark = ColorValue(hex = "#0000FF"))
 }
 
