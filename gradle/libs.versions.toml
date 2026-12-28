@@ -26,4 +26,5 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+uidesign-library = { id = "uidesign.library" }
 uidesign-multiplatform = { id = "uidesign.multiplatform" }

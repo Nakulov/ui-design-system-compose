@@ -93,7 +93,7 @@
   - [x] Задача 3: PR проверяет задание `check`
   - [x] Приёмка
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
-  - [ ] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
+  - [x] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
   - [ ] Задача 5: плагин `uidesign.component` для модулей компонентов
   - [ ] Задача 6: CI проверяет публикацию
   - [ ] Приёмка
@@ -447,7 +447,7 @@
 
 Тест: не применим — настройка сборки; эталон проверяет `checkKotlinAbi`.
 
-- [ ] 1. Создать `build-logic/convention/src/main/kotlin/uidesign.publishing.gradle.kts`:
+- [x] 1. Создать `build-logic/convention/src/main/kotlin/uidesign.publishing.gradle.kts`:
   ```kotlin
   // Публикация модуля: группа, POM и репозиторий. Имя артефакта — имя модуля.
   plugins {
@@ -474,7 +474,7 @@
       }
   }
   ```
-- [ ] 2. Создать `build-logic/convention/src/main/kotlin/uidesign.library.gradle.kts`:
+- [x] 2. Создать `build-logic/convention/src/main/kotlin/uidesign.library.gradle.kts`:
   ```kotlin
   import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -492,18 +492,18 @@
       abiValidation()
   }
   ```
-- [ ] 3. В `gradle/libs.versions.toml` перед строкой `uidesign-multiplatform = …` добавить:
+- [x] 3. В `gradle/libs.versions.toml` перед строкой `uidesign-multiplatform = …` добавить:
   ```toml
   uidesign-library = { id = "uidesign.library" }
   ```
-- [ ] 4. В `uidesign-compose-core/build.gradle.kts` заменить `alias(libs.plugins.uidesign.multiplatform)` на:
+- [x] 4. В `uidesign-compose-core/build.gradle.kts` заменить `alias(libs.plugins.uidesign.multiplatform)` на:
   ```kotlin
       alias(libs.plugins.uidesign.library)
   ```
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:checkKotlinAbi` — падает: `Expected file with ABI declarations 'uidesign-compose-core/api/desktop/uidesign-compose-core.api' does not exist`
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` отдельной командой — `BUILD SUCCESSFUL`, созданы два пустых файла в `uidesign-compose-core/api/`
-- [ ] 7. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — вместе с файлами `api/`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:checkKotlinAbi` — падает: `Expected file with ABI declarations 'uidesign-compose-core/api/desktop/uidesign-compose-core.api' does not exist`
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` отдельной командой — `BUILD SUCCESSFUL`, созданы два пустых файла в `uidesign-compose-core/api/`
+- [x] 7. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — вместе с файлами `api/`
 
 ### Задача 5: плагин `uidesign.component` для модулей компонентов
 - Создать: `build-logic/convention/src/main/kotlin/uidesign.compose.gradle.kts` — Compose в модуле
