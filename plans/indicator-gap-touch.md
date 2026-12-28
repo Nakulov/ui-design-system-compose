@@ -88,7 +88,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: зазор индикатора пропускает касание к тому, что под ним видно
   - [x] Задача 1: зазор считается в одном месте
-  - [ ] Задача 2: в зазоре не рисуют и не ловят касания ни носитель, ни бейдж
+  - [x] Задача 2: в зазоре не рисуют и не ловят касания ни носитель, ни бейдж
   - [ ] Задача 3: синхронизация в IDE остаётся параллельной
   - [ ] Приёмка
 
@@ -218,7 +218,7 @@ private fun MeasureScope.makeCutout(
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/indicator/IndicatorLayoutSpecData.kt` — данные спеки
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/ComponentRootSpecData.kt:31,92,150` — общие `make…` открыты для соседней спеки
 
-- [ ] 1. Падающий тест: касания в зазоре и тень бейджа. В `ComponentRootSpecData.kt`:
+- [x] 1. Падающий тест: касания в зазоре и тень бейджа. В `ComponentRootSpecData.kt`:
   - константы — `BADGE_COLOR` без `private`, рядом с публичными:
 
 ```kotlin
@@ -459,12 +459,12 @@ class IndicatorLayoutSpec : BehaviorSpec({
 
 ```
 
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorLayoutSpec*'` — падает: `16 tests completed, 5 failed`
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorLayoutSpec*'` — падает: `16 tests completed, 5 failed`
   - зазор у круглого бейджа — `Verification failed: calls are not exactly matching verification sequence`: вместо соседа нажатие получил носитель;
   - зазор над соседом, зазор маленького носителя над соседом, бейдж вырос — `Verification failed: number of calls happened not matching exact number of verification sequence`, список `Calls` пуст;
   - тень в зазоре — `expected:<Color(1.0, 1.0, 1.0, 1.0, …)> but was:<Color(0.9529412, …)>`.
   - Остальные новые случаи зелёные и на старом коде: закрепляют поведение, которое слой не должен сломать.
-- [ ] 3. Минимальный код: слои вместо `CutoutHole` и `clipPath`. Файл `SurroundingShape.kt`:
+- [x] 3. Минимальный код: слои вместо `CutoutHole` и `clipPath`. Файл `SurroundingShape.kt`:
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.indicator
@@ -657,9 +657,9 @@ internal class IndicatorMeasurePolicy(
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorLayoutSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*IndicatorLayoutSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: синхронизация в IDE остаётся параллельной
 - Изменить: `gradle.properties:7` — строка для IDE с причиной

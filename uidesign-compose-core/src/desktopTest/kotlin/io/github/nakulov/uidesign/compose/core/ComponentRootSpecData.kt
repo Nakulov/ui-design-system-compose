@@ -28,8 +28,8 @@ import io.github.nakulov.uidesign.runtime.ColorValue
 const val SCREEN_TAG = "screen"
 const val CARRIER_ID = "carrier"
 const val CARRIER_TAG = "carrierTag"
+const val BADGE_COLOR = "#0000FF"
 private const val CARRIER_COLOR = "#FF0000"
-private const val BADGE_COLOR = "#0000FF"
 private const val CONTENT_COLOR = "#00FF00"
 
 /** Носитель 100 с красным фоном; в правом верхнем углу — синий бейдж 20 с зазором 4. */
@@ -90,11 +90,28 @@ fun makeFillCarrier(): Container {
 }
 
 fun makeCard(events: Set<ContainerEvent>?, child: Component): Container {
-    return makeContainer(size = 200).copy(
-        appearance = Appearance.Plain(),
-        events = events,
-        children = listOf(child),
+    return makeEmptyCard(events).copy(children = listOf(child))
+}
+
+fun makeEmptyCard(events: Set<ContainerEvent>?): Container {
+    return makeContainer(size = 200).copy(appearance = Appearance.Plain(), events = events)
+}
+
+fun makeTopIndicator(content: Component): ComponentIndicator {
+    return ComponentIndicator(
+        anchor = ComponentIndicatorAnchor.TopEnd,
+        content = content,
+        gap = Spacing.Xs,
     )
+}
+
+fun makeLayout(size: Int): Layout {
+    return Layout(width = makeFixed(size), height = makeFixed(size))
+}
+
+fun makeAppearance(hex: String): Appearance.Plain {
+    val color = ColorRole.Custom(value = ThemedColor(light = ColorValue(hex), dark = ColorValue(hex)))
+    return Appearance.Plain(background = AppearanceFill.Solid(value = color))
 }
 
 fun makeCarrierPoint(): Offset {
@@ -145,21 +162,4 @@ private fun makeContainer(size: Int): Container {
             vertical = ContainerVerticalAlignment.Top,
         ),
     )
-}
-
-private fun makeTopIndicator(content: Component): ComponentIndicator {
-    return ComponentIndicator(
-        anchor = ComponentIndicatorAnchor.TopEnd,
-        content = content,
-        gap = Spacing.Xs,
-    )
-}
-
-private fun makeLayout(size: Int): Layout {
-    return Layout(width = makeFixed(size), height = makeFixed(size))
-}
-
-private fun makeAppearance(hex: String): Appearance.Plain {
-    val color = ColorRole.Custom(value = ThemedColor(light = ColorValue(hex), dark = ColorValue(hex)))
-    return Appearance.Plain(background = AppearanceFill.Solid(value = color))
 }

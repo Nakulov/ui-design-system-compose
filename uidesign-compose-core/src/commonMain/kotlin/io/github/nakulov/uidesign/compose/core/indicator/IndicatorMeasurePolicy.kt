@@ -13,8 +13,7 @@ import androidx.compose.ui.unit.dp
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
 import io.github.nakulov.uidesign.foundation.cornerradius.CornerRadius
 
-// Три содержимых: носитель, области вырезов, индикаторы; у второго и третьего — по узлу на индикатор. Размер — только
-// носителя.
+// Два содержимых: носитель и индикаторы, по узлу на индикатор. Размер — только носителя.
 internal class IndicatorMeasurePolicy(
     private val indicators: List<ComponentIndicator>,
     private val cornerRadius: CornerRadius?,
@@ -22,7 +21,7 @@ internal class IndicatorMeasurePolicy(
 ) : MultiContentMeasurePolicy {
 
     override fun MeasureScope.measure(measurables: List<List<Measurable>>, constraints: Constraints): MeasureResult {
-        val (carriers, holes, contents) = measurables
+        val (carriers, contents) = measurables
         val carrier = carriers.first()
             .measure(constraints)
         val radius = cornerRadius?.value ?: 0
@@ -36,10 +35,8 @@ internal class IndicatorMeasurePolicy(
             )
         }
         cutoutsConsumer(cutouts.filterIndexed { index, _ -> indicators[index].gap != null })
-        val holePlaceables = holes.zip(cutouts) { hole, cutout -> hole.measure(makeFixedConstraints(cutout.size)) }
         return layout(carrier.width, carrier.height) {
             carrier.place(IntOffset.Zero)
-            holePlaceables.zip(cutouts) { hole, cutout -> hole.place(cutout.offset) }
             placeables.zip(cutouts) { content, cutout -> content.place(cutout.getContentOffset(content.intSize)) }
         }
     }
@@ -60,8 +57,6 @@ private fun MeasureScope.makeCutout(
         )
     return cutout.copy(offset = point.toTopLeft(cutout.size))
 }
-
-private fun makeFixedConstraints(size: IntSize): Constraints = Constraints.fixed(size.width, size.height)
 
 private val Placeable.intSize: IntSize
     get() = IntSize(width, height)

@@ -7,8 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import io.github.nakulov.uidesign.compose.core.rendering.RenderChild
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
@@ -25,12 +23,13 @@ internal fun IndicatorLayout(
     modifier: Modifier,
     carrierAction: @Composable () -> Unit,
 ) {
-    // Размер индикаторов известен только после измерения, а вырез читает его при рисовании.
+    // Размер индикаторов известен только после измерения, а слой носителя читает вырезы позже.
     var cutouts by remember { mutableStateOf(emptyList<IndicatorCutout>()) }
+    val hasGap = indicators.any { indicator -> indicator.gap != null }
+    val carrierModifier = if (hasGap) Modifier.withIndicatorCutouts { cutouts } else Modifier
     Layout(
         contents = listOf(
-            { Box(Modifier.withIndicatorCutouts { cutouts }, propagateMinConstraints = true) { carrierAction() } },
-            { indicators.forEach { indicator -> CutoutHole(indicator) } },
+            { Box(carrierModifier, propagateMinConstraints = true) { carrierAction() } },
             {
                 indicators.forEach { indicator ->
                     IndicatorContent(
@@ -46,6 +45,8 @@ internal fun IndicatorLayout(
     )
 }
 
+// Касания — внутри слоя, отдельным узлом: маленькому узлу Compose расширяет область касания до 48 dp, и на узле слоя
+// она перекрыла бы зазор.
 @Composable
 private fun IndicatorContent(
     indicator: ComponentIndicator,
@@ -54,15 +55,7 @@ private fun IndicatorContent(
 ) {
     val content = indicator.content
     val modifier = if (content.events == null) touchModifier else Modifier
-    Box(modifier) { RenderChild(content, interactionConsumer = interactionConsumer) }
-}
-
-// Нажатие на вырез до носителя не доходит: узел сверху забирает касание, но не поглощает — его получает то, что видно
-// сквозь вырез.
-@Composable
-private fun CutoutHole(indicator: ComponentIndicator) {
-    val hole = Modifier.clip(indicator.getCutoutShape())
-        .pointerInput(Unit) {}
-    val modifier = if (indicator.gap == null) Modifier else hole
-    Box(modifier)
+    Box(Modifier.withIndicatorGap(indicator)) {
+        Box(modifier) { RenderChild(content, interactionConsumer = interactionConsumer) }
+    }
 }
