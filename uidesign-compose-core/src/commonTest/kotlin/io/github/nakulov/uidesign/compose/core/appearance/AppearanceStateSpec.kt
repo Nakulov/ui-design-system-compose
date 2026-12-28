@@ -1,5 +1,6 @@
 package io.github.nakulov.uidesign.compose.core.appearance
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -7,33 +8,66 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class AppearanceStateSpec : BehaviorSpec({
     withGivens(
-        nameFn = { case -> "доступен: ${case.arg1}, нажат или в фокусе: ${case.arg2}" },
+        nameFn = { case -> "доступен: ${case.arg2}, нажат: ${case.arg3}" },
         case(
-            arg1 = true,
-            arg2 = false,
-            arg3 = makeDefaultPlain(),
-        ),
-        case(
-            arg1 = true,
+            arg1 = "Control: обычный вид",
             arg2 = true,
-            arg3 = makeActivePlain(),
+            arg3 = false,
+            arg4 = makeDefaultPlain(),
         ),
         case(
-            arg1 = false,
-            arg2 = false,
-            arg3 = makeDisabledPlain(),
-        ),
-        case(
-            arg1 = false,
+            arg1 = "Control: вид нажатия",
             arg2 = true,
-            arg3 = makeDisabledPlain(),
+            arg3 = true,
+            arg4 = makeActivePlain(),
         ),
-    ) { isEnabled, isActive, expected ->
-        shouldReturnTest(expected) {
-            makeControl().getPlain(isEnabled, isPressed = isActive)
+        case(
+            arg1 = "Control: вид недоступного",
+            arg2 = false,
+            arg3 = false,
+            arg4 = makeDisabledPlain(),
+        ),
+        case(
+            arg1 = "Control: недоступный важнее нажатия",
+            arg2 = false,
+            arg3 = true,
+            arg4 = makeDisabledPlain(),
+        ),
+    ) { name, isEnabled, isPressed, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            makeControl().getPlain(isEnabled, isPressed)
         }
-        shouldReturnTest(expected) {
-            makeFocusable().getPlain(isEnabled, isFocused = isActive)
+    }
+
+    withGivens(
+        nameFn = { case -> "доступен: ${case.arg2}, в фокусе: ${case.arg3}" },
+        case(
+            arg1 = "Focusable: обычный вид",
+            arg2 = true,
+            arg3 = false,
+            arg4 = makeDefaultPlain(),
+        ),
+        case(
+            arg1 = "Focusable: вид фокуса",
+            arg2 = true,
+            arg3 = true,
+            arg4 = makeActivePlain(),
+        ),
+        case(
+            arg1 = "Focusable: вид недоступного",
+            arg2 = false,
+            arg3 = false,
+            arg4 = makeDisabledPlain(),
+        ),
+        case(
+            arg1 = "Focusable: недоступный важнее фокуса",
+            arg2 = false,
+            arg3 = true,
+            arg4 = makeDisabledPlain(),
+        ),
+    ) { name, isEnabled, isFocused, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            makeFocusable().getPlain(isEnabled, isFocused)
         }
     }
 
