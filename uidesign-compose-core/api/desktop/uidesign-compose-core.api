@@ -2,6 +2,16 @@ public final class io/github/nakulov/uidesign/compose/core/UiDesignKt {
 	public static final fun UiDesign (Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;Lio/github/nakulov/uidesign/core/component/ComponentRenderers;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/nakulov/uidesign/compose/core/appearance/AppearanceStateKt {
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Control;ZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Focusable;ZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Selectable;ZZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
+}
+
+public final class io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearanceKt {
+	public static final fun withComponentAppearance (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;)Landroidx/compose/ui/Modifier;
+}
+
 public final class io/github/nakulov/uidesign/compose/core/layout/AxisBounds {
 	public static final field $stable I
 	public fun <init> (II)V
