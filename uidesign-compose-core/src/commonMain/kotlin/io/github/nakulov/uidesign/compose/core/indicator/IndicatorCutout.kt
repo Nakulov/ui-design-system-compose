@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 
-// Вырез под индикатор в координатах носителя.
+// Вырез под индикатор. Начало координат — угол содержимого или носителя: его выбирает функция, создающая вырез.
 internal data class IndicatorCutout(
     val offset: IntOffset,
     val size: IntSize,
