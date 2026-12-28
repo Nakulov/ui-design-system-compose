@@ -1,8 +1,16 @@
+public final class io/github/nakulov/uidesign/compose/core/UiDesignKt {
+	public static final fun UiDesign (Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;Lio/github/nakulov/uidesign/core/component/ComponentRenderers;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public abstract interface class io/github/nakulov/uidesign/compose/core/theme/ComponentTheme {
 	public fun getColors ()Ljava/util/Map;
 	public abstract fun getFontFamily (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/font/FontFamily;
 	public fun getTypographies ()Ljava/util/Map;
 	public abstract fun isDark ()Z
+}
+
+public final class io/github/nakulov/uidesign/compose/core/theme/LocalComponentThemeKt {
+	public static final fun getLocalComponentTheme ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class io/github/nakulov/uidesign/compose/core/theme/RoleColorKt {
