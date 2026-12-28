@@ -15,6 +15,8 @@
 | общий модуль с Compose | `uidesign.shared` |
 | публикуемый модуль без Compose | `uidesign.library` |
 
+`uidesign.component` — это `uidesign.shared` и `uidesign-compose-core`: коробку компонента модуль получает без своих зависимостей.
+
 Остальные плагины `build-logic` — части этих трёх, модуль их напрямую не подключает:
 
 | Плагин | Что даёт |
