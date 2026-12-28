@@ -17,7 +17,7 @@ public fun ComponentOverlay(
 ) {
     Layout(
         content = contentAction,
-        modifier = modifier,
+        modifier,
         measurePolicy = OverlayMeasurePolicy(alignment = contentAlignment),
     )
 }

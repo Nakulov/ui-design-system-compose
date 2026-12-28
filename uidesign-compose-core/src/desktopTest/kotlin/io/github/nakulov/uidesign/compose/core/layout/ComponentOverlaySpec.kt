@@ -25,9 +25,9 @@ private const val CHILD_TAG = "child"
 class ComponentOverlaySpec : BehaviorSpec({
     val hug = makeHugModifier()
     val fill = makeFillModifier().testTag(CHILD_TAG)
-    val fixed80 = makeFixedModifier(size = 80)
+    val fixed80 = makeFixedModifier(CHILD_SIZE)
     val content = Modifier.testTag(CHILD_TAG)
-        .size(size = 80.dp)
+        .size(CHILD_SIZE.dp)
 
     withGivens(
         nameFn = { case -> "ширина fill, место 400: ${case.arg1}" },
@@ -39,16 +39,16 @@ class ComponentOverlaySpec : BehaviorSpec({
                     Box(fixed80)
                 }
             },
-            arg3 = 80,
+            arg3 = CHILD_SIZE,
         ),
         case(
             arg1 = "родитель hug, все дети fill — по содержимому",
             arg2 = {
                 ComponentOverlay(hug) {
-                    Box(fill) { Box(Modifier.size(size = 80.dp)) }
+                    Box(fill) { Box(Modifier.size(CHILD_SIZE.dp)) }
                 }
             },
-            arg3 = 80,
+            arg3 = CHILD_SIZE,
         ),
         case(
             arg1 = "родитель hug, рядом обёртка hug с ребёнком 80",
@@ -58,24 +58,24 @@ class ComponentOverlaySpec : BehaviorSpec({
                     ComponentOverlay(hug) { Box(fixed80) }
                 }
             },
-            arg3 = 80,
+            arg3 = CHILD_SIZE,
         ),
         case(
             arg1 = "родитель 200",
             arg2 = {
-                ComponentOverlay(makeFixedModifier(size = 200)) { Box(fill) }
+                ComponentOverlay(makeFixedModifier(FIXED_PARENT_SIZE)) { Box(fill) }
             },
-            arg3 = 200,
+            arg3 = FIXED_PARENT_SIZE,
         ),
         case(
             arg1 = "рядом список шириной 80",
             arg2 = {
                 ComponentOverlay(hug) {
                     Box(fill)
-                    LazyColumn(hug) { item { Box(Modifier.size(size = 80.dp)) } }
+                    LazyColumn(hug) { item { Box(Modifier.size(CHILD_SIZE.dp)) } }
                 }
             },
-            arg3 = 80,
+            arg3 = CHILD_SIZE,
         ),
         case(
             arg1 = "рядом текст шириной 80",
@@ -85,12 +85,12 @@ class ComponentOverlaySpec : BehaviorSpec({
                     BasicText(text = "текст", modifier = fixed80)
                 }
             },
-            arg3 = 80,
+            arg3 = CHILD_SIZE,
         ),
     ) { name, contentAction, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             getUiResult({
-                Box(Modifier.size(size = 400.dp)) { contentAction() }
+                Box(Modifier.size(PLACE_SIZE.dp)) { contentAction() }
             }) {
                 onNodeWithTag(CHILD_TAG).fetchSemanticsNode()
                     .size
@@ -103,18 +103,18 @@ class ComponentOverlaySpec : BehaviorSpec({
         nameFn = { case -> "ребёнок 80 по центру: ${case.arg1}" },
         case(
             arg1 = "родитель 200",
-            arg2 = makeFixedModifier(size = 200),
+            arg2 = makeFixedModifier(FIXED_PARENT_SIZE),
             arg3 = fixed80,
         ),
         case(
             arg1 = "родитель hug с min 200, ребёнок fill",
-            arg2 = makeWideHugModifier(min = 200),
+            arg2 = makeWideHugModifier(min = FIXED_PARENT_SIZE),
             arg3 = makeFillModifier(),
         ),
     ) { name, parent, child ->
         shouldReturnTest(expected = Offset(x = 60f, y = 60f), options = TestOptions(name)) {
             getUiResult({
-                Box(Modifier.size(size = 400.dp)) {
+                Box(Modifier.size(PLACE_SIZE.dp)) {
                     ComponentOverlay(parent, Alignment.Center) {
                         Box(child) { Box(content) }
                     }

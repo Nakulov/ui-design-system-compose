@@ -18,13 +18,13 @@ class AxisSizeSpec : BehaviorSpec({
             arg1 = "hug — не больше родителя",
             arg2 = makeHug(),
             arg3 = makeLooseParent(),
-            arg4 = AxisBounds(min = 0, max = 400),
+            arg4 = AxisBounds(min = 0, max = PARENT_SIZE),
         ),
         case(
             arg1 = "hug не растягивается в точных границах",
             arg2 = makeHug(),
             arg3 = makeExactParent(),
-            arg4 = AxisBounds(min = 0, max = 400),
+            arg4 = AxisBounds(min = 0, max = PARENT_SIZE),
         ),
         case(
             arg1 = "hug с min и max",
@@ -81,7 +81,7 @@ class AxisSizeSpec : BehaviorSpec({
         case(
             arg1 = "сосед меньше min родителя",
             arg2 = makeFill(),
-            arg3 = AxisBounds(min = 200, max = 400),
+            arg3 = AxisBounds(min = 200, max = PARENT_SIZE),
             arg4 = listOf(SMALL_SIBLING),
             arg5 = 200,
         ),

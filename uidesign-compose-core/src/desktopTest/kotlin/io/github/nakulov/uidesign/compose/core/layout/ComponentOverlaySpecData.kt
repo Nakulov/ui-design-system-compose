@@ -5,6 +5,10 @@ import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.LayoutDimension
 import io.github.nakulov.uidesign.foundation.size.Size
 
+const val PLACE_SIZE = 400
+const val FIXED_PARENT_SIZE = 200
+const val CHILD_SIZE = 80
+
 fun makeHugModifier(): Modifier {
     return makeModelModifier(makeHug())
 }

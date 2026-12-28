@@ -26,7 +26,7 @@ internal data class OverlayMeasurePolicy(
                 val offset = alignment.align(
                     size = IntSize(placeable.width, placeable.height),
                     space = size,
-                    layoutDirection = layoutDirection,
+                    layoutDirection,
                 )
                 placeable.place(offset)
             }
