@@ -32,3 +32,6 @@ jobs:
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
       - name: Сборка и тесты
         run: ./gradlew build
+      # В сеть не уходит: проверяет, что POM и метаданные KMP собираются для каждого модуля.
+      - name: Публикация в локальный репозиторий
+        run: ./gradlew publishToMavenLocal

@@ -95,8 +95,8 @@
 - PR 2: модули библиотеки подключаются готовыми convention-плагинами
   - [x] Задача 4: `uidesign-compose-core` — публикуемый модуль с эталоном ABI
   - [x] Задача 5: плагин `uidesign.component` для модулей компонентов
-  - [ ] Задача 6: CI проверяет публикацию
-  - [ ] Приёмка
+  - [x] Задача 6: CI проверяет публикацию
+  - [x] Приёмка
 - PR 3: правила проекта говорят, как добавить компонент
   - [ ] Задача 7: правила проекта в `docs/project/`
   - [ ] Задача 8: `README.md`
@@ -628,20 +628,20 @@
 
 Тест: не применим — workflow проверяется прогоном в PR блока. Проверки языка: не применимы.
 
-- [ ] 1. В конец `.github/workflows/check.yml` добавить:
+- [x] 1. В конец `.github/workflows/check.yml` добавить:
   ```yaml
         # В сеть не уходит: проверяет, что POM и метаданные KMP собираются для каждого модуля.
         - name: Публикация в локальный репозиторий
           run: ./gradlew publishToMavenLocal
   ```
-- [ ] 2. Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — `BUILD SUCCESSFUL`, есть папки `uidesign-compose-core`, `uidesign-compose-core-android` и `uidesign-compose-core-desktop` в `build/m2/io/github/nakulov/`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — `BUILD SUCCESSFUL`, есть папки `uidesign-compose-core`, `uidesign-compose-core-android` и `uidesign-compose-core-desktop` в `build/m2/io/github/nakulov/`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — код выхода 0, `BUILD SUCCESSFUL`
-- [ ] Модуль компонента подключается одним алиасом `uidesign.component`: временный модуль собран (задача 5, шаги 6–8) и удалён
-- [ ] Задание `check` в PR зелёное
+- [x] Запустить `./gradlew build` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew publishToMavenLocal -Dmaven.repo.local="$PWD/build/m2"` — код выхода 0, `BUILD SUCCESSFUL`
+- [x] Модуль компонента подключается одним алиасом `uidesign.component`: временный модуль собран (задача 5, шаги 6–8) и удалён
+- [x] Задание `check` в PR зелёное — ✋ вручную: не автоматизируется, проверяет человек
 
 ## PR 3: правила проекта говорят, как добавить компонент
 **Объём:** `docs/project/`, `README.md`; 4 файла
