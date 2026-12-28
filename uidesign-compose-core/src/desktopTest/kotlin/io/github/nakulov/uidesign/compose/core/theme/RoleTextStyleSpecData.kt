@@ -11,7 +11,7 @@ const val TEXT_ROLE_NAME = "body"
 
 fun makeRoleStyle(): TypographyStyle {
     return TypographyStyle(
-        fontFamily = "Inter",
+        fontFamily = SampleTheme.FONT_NAME,
         fontWeight = 500,
         fontSize = 16f,
         lineHeight = 24f,

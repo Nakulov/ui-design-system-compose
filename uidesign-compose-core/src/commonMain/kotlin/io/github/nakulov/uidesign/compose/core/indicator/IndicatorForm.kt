@@ -27,10 +27,9 @@ internal fun ComponentIndicatorAnchor.getPoint(
     val isStart = this == ComponentIndicatorAnchor.TopStart || this == ComponentIndicatorAnchor.BottomStart
     val isTop = this == ComponentIndicatorAnchor.TopStart || this == ComponentIndicatorAnchor.TopEnd
     val isLeft = isStart == (layoutDirection == LayoutDirection.Ltr)
-    return Offset(
-        x = if (isLeft) inset else carrier.width - inset,
-        y = if (isTop) inset else carrier.height - inset,
-    )
+    val x = if (isLeft) inset else carrier.width - inset
+    val y = if (isTop) inset else carrier.height - inset
+    return Offset(x, y)
 }
 
 internal fun Offset.toTopLeft(size: IntSize): IntOffset {

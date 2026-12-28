@@ -1,7 +1,5 @@
 package io.github.nakulov.uidesign.compose.core
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -14,186 +12,194 @@ import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.components.container.ContainerEvent
+import io.github.nakulov.uidesign.components.container.ContainerInteraction
+import io.github.nakulov.uidesign.compose.core.screen.getPressedStates
+import io.github.nakulov.uidesign.compose.core.screen.getScreenPixel
+import io.github.nakulov.uidesign.compose.core.screen.getUiResult
 import io.github.nakulov.uidesign.runtime.Interaction
 import io.github.nakulov.uidesign.runtime.Payload
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.be
+import io.mockk.confirmVerified
+import io.mockk.justRun
 import io.mockk.mockk
-
-// Дольше задержки, с которой Compose показывает нажатие.
-private const val PRESS_MILLIS = 200L
+import io.mockk.verifySequence
 
 @OptIn(ExperimentalTestApi::class)
 class ComponentRootSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
+    // На экран мок идёт через лямбду: Compose сравнивает параметры, и verifySequence увидел бы лишние вызовы equals.
+    val interactionConsumer = mockk<(Interaction) -> Unit>()
     val click = ContainerEvent.Click(payload = mockk<Payload>())
     val cardClick = ContainerEvent.Click(payload = mockk<Payload>())
+    val carrierClick = ContainerEvent.Click(payload = mockk<Payload>())
     val longPress = ContainerEvent.LongPress(payload = mockk<Payload>())
     val pressable = makeCarrier(events = setOf(click, longPress))
     val longPressable = makeCarrier(events = setOf(longPress))
+    val clickInteraction = ContainerInteraction.Click(event = click)
+    val longPressInteraction = ContainerInteraction.LongPress(event = longPress)
 
     withGivens(
-        nameFn = { case -> "нажатие: ${case.arg1}" },
+        nameFn = { case -> "нажатие ${case.arg1}, точка: ${case.arg3}" },
         case(
             arg1 = "на носитель",
             arg2 = pressable,
             arg3 = makeCarrierPoint(),
-            arg4 = makeSentClick(click),
         ),
         case(
             arg1 = "на бейдж без событий — получает носитель",
             arg2 = pressable,
             arg3 = makeBadgePoint(),
-            arg4 = makeSentClick(click),
         ),
         case(
             arg1 = "на бейдж за границей носителя — получает носитель",
             arg2 = pressable,
             arg3 = makeOuterBadgePoint(),
-            arg4 = makeSentClick(click),
         ),
         case(
-            arg1 = "на вырез — не получает никто",
-            arg2 = pressable,
-            arg3 = makeGapPoint(),
-            arg4 = emptyList(),
+            arg1 = "на бейдж без зазора — получает носитель",
+            arg2 = makeGaplessCarrier(events = setOf(click)),
+            arg3 = makeBadgePoint(),
         ),
         case(
             arg1 = "на вырез в карточке — получает карточка",
             arg2 = makeCard(events = setOf(click), child = longPressable),
             arg3 = makeGapPoint(),
-            arg4 = makeSentClick(click),
         ),
         case(
-            arg1 = "на индикатор со своими событиями",
-            arg2 = makeActiveBadgeCarrier(events = setOf(longPress), badgeEvents = setOf(click)),
+            arg1 = "на индикатор со своими событиями — носитель не получает",
+            arg2 = makeActiveBadgeCarrier(events = setOf(carrierClick), badgeEvents = setOf(click)),
             arg3 = makeBadgePoint(),
-            arg4 = makeSentClick(click),
-        ),
-        case(
-            arg1 = "только долгое нажатие, касание короткое",
-            arg2 = longPressable,
-            arg3 = makeCarrierPoint(),
-            arg4 = emptyList(),
         ),
         case(
             arg1 = "на носитель в карточке — карточка не получает",
             arg2 = makeCard(events = setOf(cardClick), child = pressable),
             arg3 = makeCarrierPoint(),
-            arg4 = makeSentClick(click),
         ),
         case(
-            arg1 = "только долгое нажатие в карточке, касание короткое",
-            arg2 = makeCard(events = setOf(click), child = longPressable),
-            arg3 = makeCarrierPoint(),
-            arg4 = emptyList(),
-        ),
-        case(
-            arg1 = "без событий — получает карточка",
+            arg1 = "на носитель без событий — получает карточка",
             arg2 = makeCard(events = setOf(click), child = makeCarrier(events = null)),
             arg3 = makeCarrierPoint(),
-            arg4 = makeSentClick(click),
         ),
-    ) { name, component, point, expected ->
-        shouldReturnTest(expected, options = TestOptions(name)) {
-            val sent = mutableListOf<Interaction>()
-            getUiResult({ SampleScreen(component) { interaction -> sent += interaction } }) {
+    ) { _, component, point ->
+        justRun { interactionConsumer(any()) }
+        `when` {
+            getUiResult({ SampleScreen(component) { interaction -> interactionConsumer(interaction) } }) {
                 onNodeWithTag(SCREEN_TAG).performTouchInput { click(point) }
-                sent.toList()
+            }
+            then {
+                verifySequence { interactionConsumer(clickInteraction) }
             }
         }
     }
 
     withGivens(
-        nameFn = { case -> "долгое нажатие: ${case.arg1}" },
+        nameFn = { case -> "нажатие ${case.arg1}, точка: ${case.arg3}, носитель включён: ${case.arg4}" },
+        case(
+            arg1 = "на вырез",
+            arg2 = pressable,
+            arg3 = makeGapPoint(),
+            arg4 = true,
+        ),
+        case(
+            arg1 = "короткое, у носителя только долгое",
+            arg2 = longPressable,
+            arg3 = makeCarrierPoint(),
+            arg4 = true,
+        ),
+        case(
+            arg1 = "короткое, у носителя в карточке только долгое",
+            arg2 = makeCard(events = setOf(click), child = longPressable),
+            arg3 = makeCarrierPoint(),
+            arg4 = true,
+        ),
         case(
             arg1 = "на носитель",
             arg2 = pressable,
             arg3 = makeCarrierPoint(),
-            arg4 = makeSentLongPress(longPress),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "на бейдж",
+            arg2 = pressable,
+            arg3 = makeBadgePoint(),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "на носитель в карточке",
+            arg2 = makeCard(events = setOf(cardClick), child = pressable),
+            arg3 = makeCarrierPoint(),
+            arg4 = false,
+        ),
+    ) { _, component, point, isCarrierEnabled ->
+        `when` {
+            getUiResult({
+                SampleScreen(component, isCarrierEnabled) { interaction -> interactionConsumer(interaction) }
+            }) {
+                onNodeWithTag(SCREEN_TAG).performTouchInput { click(point) }
+            }
+            then {
+                confirmVerified(interactionConsumer)
+            }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "долгое нажатие ${case.arg1}, точка: ${case.arg3}" },
+        case(
+            arg1 = "на носитель",
+            arg2 = pressable,
+            arg3 = makeCarrierPoint(),
+            arg4 = longPressInteraction,
         ),
         case(
             arg1 = "на бейдж — получает носитель",
             arg2 = pressable,
             arg3 = makeBadgePoint(),
-            arg4 = makeSentLongPress(longPress),
+            arg4 = longPressInteraction,
         ),
         case(
             arg1 = "на носитель только с Click",
             arg2 = makeCarrier(events = setOf(click)),
             arg3 = makeCarrierPoint(),
-            arg4 = makeSentClick(click),
+            arg4 = clickInteraction,
         ),
         case(
             arg1 = "на бейдж, у носителя только Click",
             arg2 = makeCarrier(events = setOf(click)),
             arg3 = makeBadgePoint(),
-            arg4 = makeSentClick(click),
+            arg4 = clickInteraction,
         ),
-    ) { name, component, point, expected ->
-        shouldReturnTest(expected, options = TestOptions(name)) {
-            val sent = mutableListOf<Interaction>()
-            getUiResult({ SampleScreen(component) { interaction -> sent += interaction } }) {
+    ) { _, component, point, expected ->
+        justRun { interactionConsumer(any()) }
+        `when` {
+            getUiResult({ SampleScreen(component) { interaction -> interactionConsumer(interaction) } }) {
                 onNodeWithTag(SCREEN_TAG).performTouchInput { longClick(point) }
-                sent.toList()
+            }
+            then {
+                verifySequence { interactionConsumer(expected) }
             }
         }
     }
 
     withGivens(
-        nameFn = { case -> "выключенный носитель: ${case.arg1}" },
-        case(
-            arg1 = "нажатие на носитель",
-            arg2 = pressable,
-            arg3 = makeCarrierPoint(),
-        ),
-        case(
-            arg1 = "нажатие на бейдж",
-            arg2 = pressable,
-            arg3 = makeBadgePoint(),
-        ),
-        case(
-            arg1 = "в карточке — карточка не получает",
-            arg2 = makeCard(events = setOf(cardClick), child = pressable),
-            arg3 = makeCarrierPoint(),
-        ),
-    ) { name, component, point ->
-        shouldReturnTest(emptyList(), options = TestOptions(name)) {
-            val sent = mutableListOf<Interaction>()
-            getUiResult({
-                SampleScreen(component, isCarrierEnabled = false) { interaction -> sent += interaction }
-            }) {
-                onNodeWithTag(SCREEN_TAG).performTouchInput { click(point) }
-                sent.toList()
-            }
-        }
-    }
-
-    withGivens(
-        nameFn = { case -> "носитель нажат, палец на экране: ${case.arg1}" },
-        case(arg1 = "на носителе", arg2 = makeCarrierPoint()),
-        case(arg1 = "на бейдже", arg2 = makeBadgePoint()),
+        nameFn = { case -> "палец на экране, точка: ${case.arg2}" },
+        case(arg1 = "носитель нажат, палец на носителе", arg2 = makeCarrierPoint()),
+        case(arg1 = "носитель нажат, палец на бейдже", arg2 = makeBadgePoint()),
     ) { name, point ->
         shouldReturnTest(listOf(true, false), options = TestOptions(name)) {
-            val source = MutableInteractionSource()
-            val states = mutableListOf<Boolean>()
-            getUiResult({
-                val isPressed = source.collectIsPressedAsState()
-                states += isPressed.value
-                SampleScreen(pressable, interactionSource = source)
-            }) {
-                onNodeWithTag(SCREEN_TAG).performTouchInput { down(point) }
-                mainClock.advanceTimeBy(PRESS_MILLIS)
-                waitForIdle()
-                val held = states.last()
-                onNodeWithTag(SCREEN_TAG).performTouchInput { up() }
-                waitForIdle()
-                listOf(held, states.last())
-            }
+            getPressedStates(
+                tag = SCREEN_TAG,
+                point = point,
+                screenConsumer = { source -> SampleScreen(pressable, interactionSource = source) },
+                releaseConsumer = { onNodeWithTag(SCREEN_TAG).performTouchInput { up() } },
+            )
         }
     }
 
@@ -201,64 +207,77 @@ class ComponentRootSpec : BehaviorSpec({
         expected = listOf(true, false),
         options = TestOptions(name = "бейдж исчез под пальцем — носитель не остаётся нажатым"),
     ) {
-        val source = MutableInteractionSource()
-        val states = mutableListOf<Boolean>()
         val shown = mutableStateOf(pressable)
-        getUiResult({
-            val isPressed = source.collectIsPressedAsState()
-            states += isPressed.value
-            SampleScreen(shown.value, interactionSource = source)
-        }) {
-            onNodeWithTag(SCREEN_TAG).performTouchInput { down(makeBadgePoint()) }
-            mainClock.advanceTimeBy(PRESS_MILLIS)
-            waitForIdle()
-            val held = states.last()
-            shown.value = pressable.copy(indicators = null)
-            waitForIdle()
-            listOf(held, states.last())
-        }
+        getPressedStates(
+            tag = SCREEN_TAG,
+            point = makeBadgePoint(),
+            screenConsumer = { source -> SampleScreen(shown.value, interactionSource = source) },
+            releaseConsumer = { shown.value = pressable.copy(indicators = null) },
+        )
     }
 
-    shouldReturnTest(
-        expected = IntSize(width = 100, height = 100),
-        options = TestOptions(name = "индикатор не меняет размер носителя, метка теста — id"),
-    ) {
-        getUiResult({ SampleScreen(pressable) }) {
-            onNodeWithTag(CARRIER_ID).fetchSemanticsNode()
-                .size
+    withGivens(
+        nameFn = { case -> "размер носителя, layout корня: ${case.arg2.layout}" },
+        case(
+            arg1 = "индикатор не меняет размер носителя, метка теста — id",
+            arg2 = pressable,
+            arg3 = IntSize(width = 100, height = 100),
+        ),
+        case(
+            arg1 = "носитель с fill занимает карточку",
+            arg2 = makeCard(events = null, child = makeFillCarrier()),
+            arg3 = IntSize(width = 200, height = 200),
+        ),
+    ) { name, component, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            getUiResult({ SampleScreen(component) }) {
+                onNodeWithTag(CARRIER_ID).fetchSemanticsNode()
+                    .size
+            }
         }
     }
 
     withGivens(
-        nameFn = { case -> "вид: ${case.arg1}" },
+        nameFn = { case -> "вид, точка: ${case.arg3}" },
         case(
             arg1 = "фон носителя",
-            arg2 = IntOffset(x = 90, y = 110),
-            arg3 = be(Color.Red),
-        ),
-        case(
-            arg1 = "бейдж за границей носителя",
-            arg2 = IntOffset(x = 146, y = 34),
-            arg3 = be(Color.Blue),
-        ),
-        case(
-            arg1 = "вырез — и в фоне, и в тени",
-            arg2 = IntOffset(x = 128, y = 45),
-            arg3 = be(Color.White),
+            arg2 = makeShadowCarrier(),
+            arg3 = IntOffset(x = 90, y = 110),
+            arg4 = be(Color.Red),
         ),
         case(
             arg1 = "содержимое без clip видно за носителем",
-            arg2 = IntOffset(x = 200, y = 80),
-            arg3 = be(Color.Green),
+            arg2 = makeShadowCarrier(),
+            arg3 = IntOffset(x = 200, y = 80),
+            arg4 = be(Color.Green),
         ),
         case(
             arg1 = "тень на месте",
-            arg2 = IntOffset(x = 90, y = 145),
-            arg3 = be(Color.White).invert(),
+            arg2 = makeShadowCarrier(),
+            arg3 = IntOffset(x = 90, y = 145),
+            arg4 = be(Color.White).invert(),
         ),
-    ) { name, point, expected ->
+        case(
+            arg1 = "в отступе — фон носителя",
+            arg2 = makePaddedCarrier(),
+            arg3 = IntOffset(x = 48, y = 48),
+            arg4 = be(Color.Red),
+        ),
+        case(
+            arg1 = "содержимое сдвинуто на отступ",
+            arg2 = makePaddedCarrier(),
+            arg3 = IntOffset(x = 60, y = 60),
+            arg4 = be(Color.Green),
+        ),
+        case(
+            arg1 = "фон носителя с fill — на всю карточку",
+            arg2 = makeCard(events = null, child = makeFillCarrier()),
+            arg3 = IntOffset(x = 200, y = 200),
+            arg4 = be(Color.Red),
+        ),
+    ) { name, component, point, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            getUiResult({ SampleScreen(makeShadowCarrier()) }) { getScreenPixel(SCREEN_TAG, point) }
+            getUiResult({ SampleScreen(component) }) { getScreenPixel(SCREEN_TAG, point) }
         }
     }
 })

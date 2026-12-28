@@ -13,7 +13,7 @@ class AxisSizeSpec : BehaviorSpec({
     val density = Density(density = 2f)
 
     withGivens(
-        nameFn = { case -> "свои границы: ${case.arg1}" },
+        nameFn = { case -> "свои границы: ${case.arg2}, родитель: ${case.arg3}" },
         case(
             arg1 = "hug — не больше родителя",
             arg2 = makeHug(),
@@ -45,6 +45,18 @@ class AxisSizeSpec : BehaviorSpec({
             arg4 = AxisBounds(min = 100, max = 100),
         ),
         case(
+            arg1 = "fixed больше max",
+            arg2 = makeFixed(size = 50).copy(max = Size.Custom(value = 40)),
+            arg3 = makeLooseParent(),
+            arg4 = AxisBounds(min = 80, max = 80),
+        ),
+        case(
+            arg1 = "fixed меньше min",
+            arg2 = makeFixed(size = 50).copy(min = Size.Custom(value = 60)),
+            arg3 = makeLooseParent(),
+            arg4 = AxisBounds(min = 120, max = 120),
+        ),
+        case(
             arg1 = "fill в точных границах",
             arg2 = makeFill(),
             arg3 = makeExactParent(),
@@ -63,7 +75,7 @@ class AxisSizeSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "размер fill: ${case.arg1}" },
+        nameFn = { case -> "размер fill: ${case.arg2}, родитель: ${case.arg3}, соседи: ${case.arg4}" },
         case(
             arg1 = "родитель задан точно — всё место",
             arg2 = makeFill(),
@@ -93,6 +105,13 @@ class AxisSizeSpec : BehaviorSpec({
             arg5 = 200,
         ),
         case(
+            arg1 = "min ребёнка больше места",
+            arg2 = makeFill().copy(min = Size.Custom(value = 300)),
+            arg3 = makeExactParent(),
+            arg4 = emptyList(),
+            arg5 = 600,
+        ),
+        case(
             arg1 = "соседей нет — по содержимому",
             arg2 = makeFill(),
             arg3 = makeLooseParent(),
@@ -110,7 +129,7 @@ class AxisSizeSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "корень экрана: ${case.arg1}" },
+        nameFn = { case -> "корень экрана: ${case.arg2}, место: ${case.arg3}" },
         case(
             arg1 = "fill — всё место",
             arg2 = makeFill(),

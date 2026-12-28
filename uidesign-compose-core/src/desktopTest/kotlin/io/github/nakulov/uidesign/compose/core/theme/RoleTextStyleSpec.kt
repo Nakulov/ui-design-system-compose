@@ -5,7 +5,7 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
-import io.github.nakulov.uidesign.compose.core.getComposableValue
+import io.github.nakulov.uidesign.compose.core.screen.getComposableValue
 import io.github.nakulov.uidesign.foundation.typographyrole.TypographyRole
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec

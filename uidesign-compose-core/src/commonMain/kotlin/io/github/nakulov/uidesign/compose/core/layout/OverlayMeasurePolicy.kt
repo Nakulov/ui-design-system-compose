@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.constrain
 import io.github.nakulov.uidesign.core.layout.LayoutDimension
+import io.github.nakulov.uidesign.core.layout.LayoutSizing
 
 internal data class OverlayMeasurePolicy(
     private val alignment: Alignment,
@@ -38,10 +39,13 @@ private fun Density.measureChildren(
     measurables: List<Measurable>,
     constraints: Constraints,
 ): Map<Measurable, Placeable> {
-    val widths = mutableListOf<Int>()
-    val heights = mutableListOf<Int>()
-    // Сначала дети без fill: по их размеру растягиваются остальные.
-    return measurables.sortedBy { child -> child.getFillAxisCount() }
+    val layouts = measurables.map { child -> child.childLayout }
+    val widths = getFixedSizes(layouts.map { layout -> layout?.width }, constraints.widthBounds).toMutableList()
+    val heights = getFixedSizes(layouts.map { layout -> layout?.height }, constraints.heightBounds).toMutableList()
+    // Сначала дети без fill: по их размеру растягиваются остальные. Дальше — fill по одной оси: ребёнок с hug по другой
+    // раньше ребёнка с fixed, потому что fixed соседи уже знают, а размер hug — только после измерения.
+    val order = compareBy<Measurable>({ child -> child.getFillAxisCount() }, { child -> child.getFixedAxisCount() })
+    return measurables.sortedWith(order)
         .associateWith { child ->
             val width = child.childLayout
                 ?.width
@@ -82,10 +86,25 @@ private fun Density.getChildBounds(
     return size?.let { value -> makeExactBounds(value) } ?: contentBounds
 }
 
+// Размер fixed известен из модели ещё до измерения.
+private fun Density.getFixedSizes(dimensions: List<LayoutDimension?>, parent: AxisBounds): List<Int> {
+    return dimensions.filterNotNull()
+        .filter { dimension -> dimension.isFixed }
+        .map { dimension -> getOwnBounds(dimension, parent).max }
+}
+
 private fun Measurable.getFillAxisCount(): Int {
     val layout = childLayout
     return listOf(layout?.width, layout?.height).count { dimension -> dimension.isFill }
 }
+
+private fun Measurable.getFixedAxisCount(): Int {
+    val layout = childLayout
+    return listOf(layout?.width, layout?.height).count { dimension -> dimension.isFixed }
+}
+
+private val LayoutDimension?.isFixed: Boolean
+    get() = this?.sizing is LayoutSizing.Fixed
 
 private fun getMaxSize(placeables: Collection<Placeable>): IntSize {
     val width = placeables.maxOfOrNull { child -> child.width }

@@ -8,6 +8,14 @@ data class SampleTheme(
     override val isDark: Boolean = false,
 ) : ComponentTheme {
 
+    companion object {
+
+        const val FONT_NAME = "Inter"
+    }
+
+    // Другое имя даёт другой шрифт: иначе тест стиля не заметил бы, что в тему пришло не то имя.
     @Composable
-    override fun getFontFamily(name: String): FontFamily = FontFamily.Monospace
+    override fun getFontFamily(name: String): FontFamily {
+        return if (name == FONT_NAME) FontFamily.Monospace else FontFamily.Default
+    }
 }
