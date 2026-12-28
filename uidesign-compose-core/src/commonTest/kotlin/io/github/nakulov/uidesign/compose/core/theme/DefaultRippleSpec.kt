@@ -13,19 +13,19 @@ class DefaultRippleSpec : BehaviorSpec({
         nameFn = { case -> "вид: ${case.arg2}, isDark: ${case.arg3}" },
         case(
             arg1 = "светлый фон в тёмной теме — чёрный",
-            arg2 = makeFilledAppearance(hex = "#FFFFFF"),
+            arg2 = makeFilledAppearance(LIGHT_COLOR),
             arg3 = true,
             arg4 = Color.Black,
         ),
         case(
             arg1 = "тёмный фон в светлой теме — белый",
-            arg2 = makeFilledAppearance(hex = "#000080"),
+            arg2 = makeFilledAppearance(DARK_COLOR),
             arg3 = false,
             arg4 = Color.White,
         ),
         case(
             arg1 = "непрозрачное наложение важнее фона",
-            arg2 = makeOverlaidAppearance(hex = "#000080"),
+            arg2 = makeOverlaidAppearance(DARK_COLOR),
             arg3 = false,
             arg4 = Color.White,
         ),

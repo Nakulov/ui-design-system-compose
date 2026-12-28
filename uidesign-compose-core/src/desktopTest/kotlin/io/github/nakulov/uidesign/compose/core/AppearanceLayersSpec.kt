@@ -179,7 +179,7 @@ class AppearanceLayersSpec : BehaviorSpec({
     shouldReturnTest(expected = Color.Yellow, options = TestOptions(name = "тема получает вид компонента")) {
         val redOnlyTheme = spyk(SampleTheme()) {
             every { getRipple(any()) } returns null
-            every { getRipple(makeAppearance(hex = "#FF0000")) } returns makeRipple(Color.Yellow)
+            every { getRipple(makeAppearance(CARRIER_COLOR)) } returns makeRipple(Color.Yellow)
         }
         getUiResult({ SampleScreen(pressable, theme = redOnlyTheme) }) {
             onNodeWithTag(SCREEN_TAG).performTouchInput { down(makeCarrierPoint()) }

@@ -34,7 +34,7 @@ const val SCREEN_TAG = "screen"
 const val CARRIER_ID = "carrier"
 const val CARRIER_TAG = "carrierTag"
 const val BADGE_COLOR = "#0000FF"
-private const val CARRIER_COLOR = "#FF0000"
+const val CARRIER_COLOR = "#FF0000"
 private const val CONTENT_COLOR = "#00FF00"
 
 /** Носитель 100 с красным фоном; в правом верхнем углу — синий бейдж 20 с зазором 4. */

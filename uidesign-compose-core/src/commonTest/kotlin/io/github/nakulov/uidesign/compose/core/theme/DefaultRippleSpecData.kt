@@ -7,6 +7,9 @@ import io.github.nakulov.uidesign.foundation.colorrole.ColorRole
 import io.github.nakulov.uidesign.foundation.colorrole.ThemedColor
 import io.github.nakulov.uidesign.runtime.ColorValue
 
+const val LIGHT_COLOR = "#FFFFFF"
+const val DARK_COLOR = "#000080"
+
 fun makeDefaultRipple(color: Color): ComponentRipple {
     return ComponentRipple(color = color, pressAlpha = 0.1f, hoverAlpha = 0.08f)
 }
@@ -17,7 +20,7 @@ fun makeFilledAppearance(hex: String): Appearance.Plain {
 
 /** Наложение на белом фоне. */
 fun makeOverlaidAppearance(hex: String): Appearance.Plain {
-    return makeFilledAppearance(hex = "#FFFFFF").copy(overlay = makeSolidFill(hex))
+    return makeFilledAppearance(LIGHT_COLOR).copy(overlay = makeSolidFill(hex))
 }
 
 private fun makeSolidFill(hex: String): AppearanceFill {
