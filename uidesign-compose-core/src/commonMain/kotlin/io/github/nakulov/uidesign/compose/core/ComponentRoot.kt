@@ -6,7 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import io.github.nakulov.uidesign.compose.core.appearance.withComponentAppearance
+import io.github.nakulov.uidesign.compose.core.appearance.withComponentStroke
+import io.github.nakulov.uidesign.compose.core.appearance.withComponentSurface
 import io.github.nakulov.uidesign.compose.core.event.ComponentPress
 import io.github.nakulov.uidesign.compose.core.event.hasLongPress
 import io.github.nakulov.uidesign.compose.core.event.isPressable
@@ -51,9 +52,11 @@ public fun ComponentRoot(
         modifier = modifier.withTestTag(component.testId)
             .withComponentSize(component.layout),
     ) {
+        val theme = localComponentTheme.current
         Box(
             modifier = Modifier.withComponentPress(press, interactionConsumer)
-                .withComponentAppearance(appearance, localComponentTheme.current)
+                .withComponentStroke(appearance, theme)
+                .withComponentSurface(appearance, theme)
                 .withComponentPadding(component.padding),
             propagateMinConstraints = true,
         ) {

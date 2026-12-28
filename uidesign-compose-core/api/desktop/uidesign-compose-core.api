@@ -12,10 +12,6 @@ public final class io/github/nakulov/uidesign/compose/core/appearance/Appearance
 	public static final fun getPlain (Lio/github/nakulov/uidesign/core/appearance/Appearance$Selectable;ZZZ)Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;
 }
 
-public final class io/github/nakulov/uidesign/compose/core/appearance/ComponentAppearanceKt {
-	public static final fun withComponentAppearance (Landroidx/compose/ui/Modifier;Lio/github/nakulov/uidesign/core/appearance/Appearance$Plain;Lio/github/nakulov/uidesign/compose/core/theme/ComponentTheme;)Landroidx/compose/ui/Modifier;
-}
-
 public final class io/github/nakulov/uidesign/compose/core/event/ComponentPress {
 	public static final field $stable I
 	public fun <init> (Lkotlin/jvm/functions/Function1;ZLjava/util/Set;Landroidx/compose/foundation/interaction/MutableInteractionSource;)V

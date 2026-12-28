@@ -113,7 +113,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: нажимаемый компонент показывает нажатие и наведение
   - [x] Задача 1: Тема выбирает отклик по виду компонента
-  - [ ] Задача 2: Обводка рисуется отдельно от остального оформления
+  - [x] Задача 2: Обводка рисуется отдельно от остального оформления
   - [ ] Задача 3: Коробка рисует волну и подсветку
   - [ ] Приёмка
 - PR 2: индикатор без своих событий ведёт себя как часть компонента
@@ -328,12 +328,12 @@
 - Изменить: `uidesign-compose-core/api/android/uidesign-compose-core.api`, `uidesign-compose-core/api/desktop/uidesign-compose-core.api` — порождаются командой
 - Изменить: `<desktopTest>/appearance/ComponentAppearanceSpec.kt:96` — прежние случаи на новых функциях
 
-- [ ] 1. Тест: прежние случаи на новых функциях — в `ComponentAppearanceSpec.kt` вместо `.withComponentAppearance(appearance, SampleTheme())`
+- [x] 1. Тест: прежние случаи на новых функциях — в `ComponentAppearanceSpec.kt` вместо `.withComponentAppearance(appearance, SampleTheme())`
   ```kotlin
                   .withComponentStroke(appearance, SampleTheme())
                   .withComponentSurface(appearance, SampleTheme())
   ```
-- [ ] 2. Минимальный код: в `ComponentAppearance.kt` вместо `withComponentAppearance`, `makeShape` и `withStroke`; импорт `AppearanceStroke` удалить, остальные функции файла не меняются
+- [x] 2. Минимальный код: в `ComponentAppearance.kt` вместо `withComponentAppearance`, `makeShape` и `withStroke`; импорт `AppearanceStroke` удалить, остальные функции файла не меняются
   ```kotlin
   // Слои снизу вверх: тень, фон, содержимое, наложение. Наложение обрезается по скруглению всегда, содержимое — только с
   // clip. Обводка отдельно, в withComponentStroke: между ней и наложением встаёт отклик на нажатие.
@@ -386,10 +386,10 @@
               contentAction()
           }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; из файлов `api/` ушла `withComponentAppearance`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentAppearanceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и файлы `api/` вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; из файлов `api/` ушла `withComponentAppearance`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentAppearanceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и файлы `api/` вместе
 
 ### Задача 3: Коробка рисует волну и подсветку
 - Изменить: `gradle/libs.versions.toml:22`, `uidesign-compose-core/build.gradle.kts:4` — зависимость
