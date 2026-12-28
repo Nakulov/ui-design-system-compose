@@ -6,11 +6,14 @@ import io.github.nakulov.uidesign.components.container.Container
 import io.github.nakulov.uidesign.components.container.ContainerEvent
 import io.github.nakulov.uidesign.compose.core.BADGE_COLOR
 import io.github.nakulov.uidesign.compose.core.makeAppearance
+import io.github.nakulov.uidesign.compose.core.makeBadge
 import io.github.nakulov.uidesign.compose.core.makeCarrier
 import io.github.nakulov.uidesign.compose.core.makeEmptyCard
 import io.github.nakulov.uidesign.compose.core.makeLayout
 import io.github.nakulov.uidesign.compose.core.makeTopIndicator
+import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
+import io.github.nakulov.uidesign.core.component.ComponentIndicatorAnchor
 import io.github.nakulov.uidesign.foundation.elevation.Elevation
 
 /** Два соседа друг над другом: снизу — нажимаемая карточка 200, сверху — [upper]. */
@@ -31,11 +34,18 @@ fun makeGrownBadgeCarrier(events: Set<ContainerEvent>): Container {
 
 /** Тень — только у бейджа. */
 fun makeShadowBadgeCarrier(): Container {
-    val badge = Badge(
-        layout = makeLayout(size = 20),
-        appearance = makeAppearance(BADGE_COLOR).copy(shadow = Elevation.Xl),
-    )
+    val badge = makeBadge().copy(appearance = makeAppearance(BADGE_COLOR).copy(shadow = Elevation.Xl))
     return makeCarrier(events = null).copy(indicators = listOf(makeTopIndicator(badge)))
+}
+
+/** Справа сверху — бейдж с зазором, слева снизу — прозрачный бейдж без зазора: под ним виден носитель. */
+fun makePartialGapCarrier(): Container {
+    val plainBadge = makeBadge().copy(appearance = Appearance.Plain())
+    val gaplessIndicator = makeTopIndicator(plainBadge).copy(
+        anchor = ComponentIndicatorAnchor.BottomStart,
+        gap = null,
+    )
+    return makeCarrier(events = null).copy(indicators = listOf(makeTopIndicator(makeBadge()), gaplessIndicator))
 }
 
 /** Зазор бейджа у носителя 30. */

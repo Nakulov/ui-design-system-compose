@@ -97,6 +97,10 @@ fun makeEmptyCard(events: Set<ContainerEvent>?): Container {
     return makeContainer(size = 200).copy(appearance = Appearance.Plain(), events = events)
 }
 
+fun makeBadge(): Badge {
+    return Badge(layout = makeLayout(size = 20), appearance = makeAppearance(BADGE_COLOR))
+}
+
 fun makeTopIndicator(content: Component): ComponentIndicator {
     return ComponentIndicator(
         anchor = ComponentIndicatorAnchor.TopEnd,
@@ -140,10 +144,6 @@ private fun makeCarrierWith(events: Set<ContainerEvent>?, indicator: ComponentIn
         events = events,
         indicators = listOf(indicator),
     )
-}
-
-private fun makeBadge(): Badge {
-    return Badge(layout = makeLayout(size = 20), appearance = makeAppearance(BADGE_COLOR))
 }
 
 private fun makeWideChild(): Container {

@@ -1,11 +1,14 @@
 package io.github.nakulov.uidesign.compose.core.indicator
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
@@ -133,6 +136,36 @@ class IndicatorLayoutSpec : BehaviorSpec({
         }
     }
 
+    // 4 dp при плотности 2,625 — это 10,5 пикселя: носитель и бейдж должны округлить их одинаково.
+    // Левая граница зазора — между точками 330 и 331.
+    withGivens(
+        nameFn = { case -> "граница зазора при дробной плотности, точка: ${case.arg3}" },
+        case(
+            arg1 = "носитель виден до зазора",
+            arg2 = makeCarrier(events = null),
+            arg3 = IntOffset(x = 330, y = 120),
+            arg4 = be(Color.Red),
+        ),
+        case(
+            arg1 = "тень бейджа видна до зазора",
+            arg2 = makeShadowBadgeCarrier(),
+            arg3 = IntOffset(x = 330, y = 121),
+            arg4 = be(Color.Red).invert(),
+        ),
+        case(
+            arg1 = "в зазоре нет ни носителя, ни тени бейджа",
+            arg2 = makeShadowBadgeCarrier(),
+            arg3 = IntOffset(x = 331, y = 120),
+            arg4 = be(Color.White),
+        ),
+    ) { name, component, point, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            getUiResult({
+                CompositionLocalProvider(LocalDensity provides Density(density = 2.625f)) { SampleScreen(component) }
+            }) { getScreenPixel(SCREEN_TAG, point) }
+        }
+    }
+
     withGivens(
         nameFn = { case -> "вид индикаторов, точка: ${case.arg3}" },
         case(
@@ -151,6 +184,12 @@ class IndicatorLayoutSpec : BehaviorSpec({
             arg1 = "без зазора выреза нет — под бейджем фон носителя",
             arg2 = makeGaplessCarrier(events = null),
             arg3 = IntOffset(x = 136, y = 44),
+            arg4 = Color.Red,
+        ),
+        case(
+            arg1 = "зазор только у соседнего бейджа — под бейджем без зазора фон носителя",
+            arg2 = makePartialGapCarrier(),
+            arg3 = IntOffset(x = 45, y = 135),
             arg4 = Color.Red,
         ),
         case(
