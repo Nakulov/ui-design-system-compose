@@ -149,9 +149,9 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 2: Цвет и стиль текста из темы
   - [x] Приёмка
 - PR 2: Приложение показывает модель своими отрисовщиками
-  - [ ] Задача 3: Обёртка экрана
-  - [ ] Задача 4: Отрисовка модели
-  - [ ] Приёмка
+  - [x] Задача 3: Обёртка экрана
+  - [x] Задача 4: Отрисовка модели
+  - [x] Приёмка
 - PR 3: Компоненты получают размер по `layout` модели
   - [ ] Задача 5: Размер по одной оси
   - [ ] Задача 6: Внутренние отступы
@@ -576,7 +576,7 @@ public fun ComponentTheme.getTextStyle(role: TypographyRole): TextStyle {
 - Создать: `…/rendering/LocalComponentRenderers.kt` — текущий набор отрисовщиков
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/UiDesignSpec.kt` — вложенная тема, ошибки
 
-- [ ] 1. Тест: вложенная тема действует только внутри себя и сохраняет отрисовщики; без обёртки — понятная ошибка.
+- [x] 1. Тест: вложенная тема действует только внутри себя и сохраняет отрисовщики; без обёртки — понятная ошибка.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/UiDesignSpec.kt`:
 ```kotlin
@@ -644,7 +644,7 @@ class UiDesignSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: значения для части экрана и обёртка, которая их задаёт.
+- [x] 2. Минимальный код: значения для части экрана и обёртка, которая их задаёт.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/theme/LocalComponentTheme.kt`:
 ```kotlin
@@ -706,16 +706,16 @@ public fun UiDesign(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*UiDesignSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `UiDesign` и `getLocalComponentTheme`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить обёртку экрана UiDesign»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*UiDesignSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `UiDesign` и `getLocalComponentTheme`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить обёртку экрана UiDesign»
 
 ### Задача 4: Отрисовка модели
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/rendering/Render.kt` — вход экрана
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/ComponentRenderersBridge.kt`, `RenderSpec.kt` — модель доходит до отрисовщика
 
-- [ ] 1. Тест: `Render` вызывает отрисовщик из обёртки один раз, с моделью и обработчиком.
+- [x] 1. Тест: `Render` вызывает отрисовщик из обёртки один раз, с моделью и обработчиком.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/rendering/ComponentRenderersBridge.kt`:
 ```kotlin
@@ -890,7 +890,7 @@ class RenderSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `Render` берёт набор отрисовщиков из обёртки.
+- [x] 2. Минимальный код: `Render` берёт набор отрисовщиков из обёртки.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/rendering/Render.kt`:
 ```kotlin
@@ -920,15 +920,15 @@ public fun Render(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `Render`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Рисовать модель отрисовщиками приложения»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RenderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `Render`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Рисовать модель отрисовщиками приложения»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Модель внутри `UiDesign` доходит до отрисовщика приложения (`RenderSpec`)
-- [ ] Крайние случаи: вложенная тема, нет обёртки — есть в спеках
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Модель внутри `UiDesign` доходит до отрисовщика приложения (`RenderSpec`)
+- [x] Крайние случаи: вложенная тема, нет обёртки — есть в спеках
 
 ## PR 3: Компоненты получают размер по `layout` модели
 **Объём:** пакет `layout`, `RenderChild`, правка `Render`; 20 файлов
