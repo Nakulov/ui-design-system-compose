@@ -145,7 +145,7 @@ PR 5 — отвечает за коробку компонента одним в
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Цвет и стиль текста берутся из темы приложения
-  - [ ] Задача 1: Сборка общего модуля с Compose
+  - [x] Задача 1: Сборка общего модуля с Compose
   - [ ] Задача 2: Цвет и стиль текста из темы
   - [ ] Приёмка
 - PR 2: Приложение показывает модель своими отрисовщиками
@@ -182,7 +182,7 @@ PR 5 — отвечает за коробку компонента одним в
 
 Тест: не применим — логики нет, проверяет сборка.
 
-- [ ] 1. Создать плагин.
+- [x] 1. Создать плагин.
 
 `build-logic/convention/src/main/kotlin/uidesign.shared.gradle.kts`:
 ```kotlin
@@ -221,7 +221,7 @@ tasks.withType<KotlinJvmCompile>()
     }
 ```
 
-- [ ] 2. `gradle/libs.versions.toml`: в `[libraries]` перед строкой `detekt-gradle-plugin` добавить две строки, в конец `[plugins]` — одну:
+- [x] 2. `gradle/libs.versions.toml`: в `[libraries]` перед строкой `detekt-gradle-plugin` добавить две строки, в конец `[plugins]` — одну:
 ```toml
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
@@ -230,9 +230,9 @@ compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "
 uidesign-shared = { id = "uidesign.shared" }
 ```
 
-- [ ] 3. `uidesign-compose-core/build.gradle.kts`: `alias(libs.plugins.uidesign.library)` заменить на `alias(libs.plugins.uidesign.shared)`.
+- [x] 3. `uidesign-compose-core/build.gradle.kts`: `alias(libs.plugins.uidesign.library)` заменить на `alias(libs.plugins.uidesign.shared)`.
 
-- [ ] 4. `docs/project/modules.md`: таблица «Какой плагин выбрать» и фраза под ней — было:
+- [x] 4. `docs/project/modules.md`: таблица «Какой плагин выбрать» и фраза под ней — было:
 ```markdown
 | компонент | `uidesign.component` |
 | публикуемый модуль без Compose | `uidesign.library` |
@@ -256,9 +256,9 @@ uidesign-shared = { id = "uidesign.shared" }
 - `KT-KIT-3` — интерфейс с `@Composable`-функциями в тестах заменяет свой класс без логики, а не мок. Причина: `mockk` не умеет подменять `@Composable`-функции.
 ```
 
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; файлы `api/` не изменились
-- [ ] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — «Добавить плагин общего модуля с Compose»
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`; файлы `api/` не изменились
+- [x] 6. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — «Добавить плагин общего модуля с Compose»
 
 ### Задача 2: Цвет и стиль текста из темы
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/theme/ComponentTheme.kt` — интерфейс темы

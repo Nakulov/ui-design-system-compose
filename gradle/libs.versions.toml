@@ -18,6 +18,8 @@ mockk = "1.14.9"
 uidesign = "0.1.1-dev.165"
 
 [libraries]
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
@@ -33,3 +35,4 @@ standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
 uidesign-component = { id = "uidesign.component" }
 uidesign-library = { id = "uidesign.library" }
+uidesign-shared = { id = "uidesign.shared" }
