@@ -18,7 +18,7 @@ import io.github.nakulov.uidesign.compose.core.layout.withComponentSize
 import io.github.nakulov.uidesign.compose.core.theme.localComponentTheme
 import io.github.nakulov.uidesign.core.appearance.Appearance
 import io.github.nakulov.uidesign.core.component.Component
-import io.github.nakulov.uidesign.core.component.ComponentId
+import io.github.nakulov.uidesign.core.component.ComponentTestId
 import io.github.nakulov.uidesign.runtime.Interaction
 
 /**
@@ -48,7 +48,7 @@ public fun ComponentRoot(
             hasLongPress = press.hasLongPress,
         ),
         interactionConsumer = interactionConsumer,
-        modifier = modifier.withTestTag(component.id)
+        modifier = modifier.withTestTag(component.testId)
             .withComponentSize(component.layout),
     ) {
         Box(
@@ -62,7 +62,7 @@ public fun ComponentRoot(
     }
 }
 
-private fun Modifier.withTestTag(id: ComponentId?): Modifier {
-    if (id == null) return this
-    return testTag(id.value)
+private fun Modifier.withTestTag(testId: ComponentTestId?): Modifier {
+    if (testId == null) return this
+    return testTag(testId.value)
 }

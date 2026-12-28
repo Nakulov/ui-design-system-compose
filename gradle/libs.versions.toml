@@ -15,7 +15,7 @@ standards = "2.0.0"
 detekt = "2.0.0-alpha.6"
 kotestkit = "2.3.1"
 mockk = "1.14.9"
-uidesign = "0.1.1-dev.165"
+uidesign = "0.2.0"
 
 [libraries]
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
