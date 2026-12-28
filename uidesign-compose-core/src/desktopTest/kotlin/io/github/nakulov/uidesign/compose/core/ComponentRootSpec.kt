@@ -219,7 +219,7 @@ class ComponentRootSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "размер носителя, layout корня: ${case.arg2.layout}" },
         case(
-            arg1 = "индикатор не меняет размер носителя, метка теста — id",
+            arg1 = "индикатор не меняет размер носителя, метка теста — testId",
             arg2 = pressable,
             arg3 = IntSize(width = 100, height = 100),
         ),
@@ -231,7 +231,7 @@ class ComponentRootSpec : BehaviorSpec({
     ) { name, component, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             getUiResult({ SampleScreen(component) }) {
-                onNodeWithTag(CARRIER_ID).fetchSemanticsNode()
+                onNodeWithTag(CARRIER_TAG).fetchSemanticsNode()
                     .size
             }
         }

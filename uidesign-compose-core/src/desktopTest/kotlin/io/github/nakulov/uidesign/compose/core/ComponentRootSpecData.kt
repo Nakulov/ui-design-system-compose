@@ -15,6 +15,7 @@ import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
 import io.github.nakulov.uidesign.core.component.ComponentIndicator
 import io.github.nakulov.uidesign.core.component.ComponentIndicatorAnchor
+import io.github.nakulov.uidesign.core.component.ComponentTestId
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.colorrole.ColorRole
@@ -26,6 +27,7 @@ import io.github.nakulov.uidesign.runtime.ColorValue
 
 const val SCREEN_TAG = "screen"
 const val CARRIER_ID = "carrier"
+const val CARRIER_TAG = "carrierTag"
 private const val CARRIER_COLOR = "#FF0000"
 private const val BADGE_COLOR = "#0000FF"
 private const val CONTENT_COLOR = "#00FF00"
@@ -117,6 +119,7 @@ fun makeGapPoint(): Offset {
 private fun makeCarrierWith(events: Set<ContainerEvent>?, indicator: ComponentIndicator): Container {
     return makeContainer(size = 100).copy(
         id = ComponentId(value = CARRIER_ID),
+        testId = ComponentTestId(value = CARRIER_TAG),
         events = events,
         indicators = listOf(indicator),
     )
