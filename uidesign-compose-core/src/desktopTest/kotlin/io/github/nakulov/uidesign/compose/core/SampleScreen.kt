@@ -19,6 +19,7 @@ import io.github.nakulov.uidesign.compose.core.layout.ComponentOverlay
 import io.github.nakulov.uidesign.compose.core.rendering.ComponentRenderersBridge
 import io.github.nakulov.uidesign.compose.core.rendering.Render
 import io.github.nakulov.uidesign.compose.core.rendering.RenderChild
+import io.github.nakulov.uidesign.compose.core.theme.ComponentTheme
 import io.github.nakulov.uidesign.compose.core.theme.SampleTheme
 import io.github.nakulov.uidesign.core.component.Component
 import io.github.nakulov.uidesign.core.component.ComponentId
@@ -35,6 +36,7 @@ fun SampleScreen(
     component: Component,
     isCarrierEnabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
+    theme: ComponentTheme = SampleTheme(),
     interactionConsumer: (Interaction) -> Unit = {},
 ) {
     val renderers = ComponentRenderersBridge { model, modifier, consumer ->
@@ -63,7 +65,7 @@ fun SampleScreen(
         .background(Color.White)
         .size(size = 300.dp)
         .padding(all = 40.dp)
-    UiDesign(SampleTheme(), renderers) {
+    UiDesign(theme, renderers) {
         Box(screen) { Render(component, interactionConsumer = interactionConsumer) }
     }
 }

@@ -16,7 +16,7 @@ public fun Modifier.withComponentPress(
     if (press == null || !press.isPressable) return this
     return combinedClickable(
         interactionSource = press.interactionSource,
-        // Вид нажатия задаёт appearance модели, своей ряби нет.
+        // Отклик рисует AppearanceLayers: отсюда он лёг бы поверх обводки.
         indication = null,
         enabled = press.isEnabled,
         onLongClick = press.getAction(interactionConsumer) { event -> event is Event.LongPress },
