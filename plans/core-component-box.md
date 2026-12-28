@@ -154,7 +154,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Задача 4: Отрисовка модели
   - [x] Приёмка
 - PR 3: Компоненты получают размер по `layout` модели
-  - [ ] Задача 5: Размер по одной оси
+  - [x] Задача 5: Размер по одной оси
   - [ ] Задача 6: Внутренние отступы
   - [ ] Задача 7: Размер ребёнка внутри родителя
   - [ ] Задача 8: Место для `fill` у корня экрана
@@ -940,7 +940,7 @@ public fun Render(
 - Создать: `…/layout/AxisSize.kt` — размер по оси
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisSizeSpec.kt`, `AxisSizeSpecData.kt` — `hug`, `fill`, `fixed`, `min`, `max`, корень экрана
 
-- [ ] 1. Тест: свои границы компонента, размер `fill` от родителя, корень экрана.
+- [x] 1. Тест: свои границы компонента, размер `fill` от родителя, корень экрана.
 
 `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisSizeSpecData.kt`:
 ```kotlin
@@ -1116,7 +1116,7 @@ class AxisSizeSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: границы по оси и три правила размера.
+- [x] 2. Минимальный код: границы по оси и три правила размера.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/AxisBounds.kt`:
 ```kotlin
@@ -1205,10 +1205,10 @@ private fun Density.toPx(size: Size): Int {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AxisSizeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `getFillSize`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Считать размер компонента по оси»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AxisSizeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появился `getFillSize`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Считать размер компонента по оси»
 
 ### Задача 6: Внутренние отступы
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/ComponentPadding.kt` — отступы
