@@ -165,7 +165,7 @@ PR 5 — отвечает за коробку компонента одним в
   - [x] Приёмка
 - PR 5: Модуль компонента получает коробку одним вызовом
   - [x] Задача 11: Место индикатора и форма выреза
-  - [ ] Задача 12: Готовый корень компонента
+  - [x] Задача 12: Готовый корень компонента
   - [ ] Задача 13: Плагин компонента подключает `core`
   - [ ] ➕ Задача 14: Тесты из Claude не забирают фокус на маке
   - [ ] Приёмка
@@ -2707,7 +2707,7 @@ internal fun ComponentIndicator.getCutoutShape(): Shape {
 
 Нажатия и индикаторы — одной задачей: касание индикатора передаётся носителю, проверить их можно только вместе в корне.
 
-- [ ] 1. Тест: нажатия на носитель, бейдж, вырез и карточку под ним; долгое нажатие, в том числе без `LongPress`; выключенный; состояние «нажат» и его отмена, когда бейдж исчез под пальцем; размер; вид с вырезом и тенью.
+- [x] 1. Тест: нажатия на носитель, бейдж, вырез и карточку под ним; долгое нажатие, в том числе без `LongPress`; выключенный; состояние «нажат» и его отмена, когда бейдж исчез под пальцем; размер; вид с вырезом и тенью.
 
 `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/SampleScreen.kt`:
 ```kotlin
@@ -3195,7 +3195,7 @@ class ComponentRootSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: нажатия, индикаторы, корень.
+- [x] 2. Минимальный код: нажатия, индикаторы, корень.
 
 `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/event/ComponentPress.kt`:
 ```kotlin
@@ -3604,10 +3604,10 @@ private fun Modifier.withTestTag(id: ComponentId?): Modifier {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentRootSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `ComponentRoot`, `ComponentPress` и `withComponentPress`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и `api/` вместе: «Добавить готовый корень компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentRootSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:updateKotlinAbi` — `BUILD SUCCESSFUL`, в `api/` появились `ComponentRoot`, `ComponentPress` и `withComponentPress`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и `api/` вместе: «Добавить готовый корень компонента»
 
 ### Задача 13: Плагин компонента подключает `core`
 - Изменить: `build-logic/convention/src/main/kotlin/uidesign.component.gradle.kts` — `uidesign.shared` и `core`
