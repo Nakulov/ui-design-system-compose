@@ -90,8 +90,8 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "ui-design-system-compose"
 
-include(":design-system-sample-app:app-android")
-include(":design-system-sample-app:app-desktop")
-include(":design-system-sample-app:catalog")
-include(":design-system-sample-app:launch")
+include(":uidesign-compose-sample:app-android")
+include(":uidesign-compose-sample:app-desktop")
+include(":uidesign-compose-sample:catalog")
+include(":uidesign-compose-sample:launch")
 include(":uidesign-compose-core")
