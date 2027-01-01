@@ -123,7 +123,7 @@ Android (PR 3):
   - [x] Приёмка
 - PR 3: Android-приложение показывает каталог
   - [x] Задача 7: экран запуска
-  - [ ] Задача 8: Android-приложение
+  - [x] Задача 8: Android-приложение
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1215,7 +1215,7 @@ data object LaunchViewState : ViewState
 
 Ниже `<android>` — `design-system-sample-app/app-android/src/main/kotlin/io/github/nakulov/uidesign/sample/app/android`.
 
-- [ ] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.android.gradle.kts`:
+- [x] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.android.gradle.kts`:
 
 ```kotlin
 import io.github.nakulov.uidesign.buildlogic.SampleBuild
@@ -1255,13 +1255,13 @@ dependencies {
 }
 ```
 
-- [ ] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:app-desktop")`:
+- [x] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:app-desktop")`:
 
 ```kotlin
 include(":design-system-sample-app:app-android")
 ```
 
-- [ ] 3. `design-system-sample-app/app-android/build.gradle.kts`:
+- [x] 3. `design-system-sample-app/app-android/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -1280,7 +1280,7 @@ standards {
 }
 ```
 
-- [ ] 4. Манифест и код приложения.
+- [x] 4. Манифест и код приложения.
 
 `design-system-sample-app/app-android/src/main/AndroidManifest.xml`:
 
@@ -1378,9 +1378,9 @@ internal class LaunchActivity :
 }
 ```
 
-- [ ] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :design-system-sample-app:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Добавить Android-приложение сэмпла»
+- [x] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :design-system-sample-app:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Добавить Android-приложение сэмпла»
 
 ### Приёмка
 - [ ] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
