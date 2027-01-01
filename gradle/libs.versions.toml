@@ -19,7 +19,8 @@ detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref
 kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 
 # Library
-uidesign-models = { module = "io.github.nakulov:uidesign-models", version.ref = "uidesign" }
+compose-foundation-layout = { module = "org.jetbrains.compose.foundation:foundation-layout", version.ref = "compose-multiplatform" }
+uidesign-models ={ module = "io.github.nakulov:uidesign-models", version.ref = "uidesign" }
 
 # Sample
 strata-detekt = { module = "io.github.nakulov.strata:strata-detekt", version.ref = "strata" }
