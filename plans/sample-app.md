@@ -112,10 +112,10 @@ Android (PR 3):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка Gradle с проверками стандарта
-  - [ ] Задача 1: convention-плагины собираются
-  - [ ] Задача 2: корневая сборка настроена
-  - [ ] Задача 3: правила проекта записаны
-  - [ ] Приёмка
+  - [x] Задача 1: convention-плагины собираются
+  - [x] Задача 2: корневая сборка настроена
+  - [x] Задача 3: правила проекта записаны
+  - [x] Приёмка
 - PR 2: десктоп-приложение показывает каталог
   - [ ] Задача 4: экран каталога
   - [ ] Задача 5: десктоп-приложение
@@ -140,12 +140,12 @@ Android (PR 3):
 
 Тест: не пишем — на груминге (секция 5) решено, что unit-тест в сэмпле сейчас один, маршрут каталога. Логика здесь одна — `createNamespace()`, её результат проверяет сборка Android-модулей в задачах 4 и 8.
 
-- [ ] 1. Скопировать wrapper из android-arch, три команды:
+- [x] 1. Скопировать wrapper из android-arch, три команды:
   - `mkdir -p gradle/wrapper`
   - `cp /Users/nakulov/projects/android-arch/gradlew /Users/nakulov/projects/android-arch/gradlew.bat .`
   - `cp /Users/nakulov/projects/android-arch/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/android-arch/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
-- [ ] 2. Скопировать настройку JVM демона: `cp /Users/nakulov/projects/android-arch/gradle/gradle-daemon-jvm.properties gradle/`
-- [ ] 3. Каталог версий `gradle/libs.versions.toml`:
+- [x] 2. Скопировать настройку JVM демона: `cp /Users/nakulov/projects/android-arch/gradle/gradle-daemon-jvm.properties gradle/`
+- [x] 3. Каталог версий `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
@@ -198,7 +198,7 @@ uidesign-sample-desktop = { id = "uidesign.sample.desktop" }
 uidesign-sample-library = { id = "uidesign.sample.library" }
 ```
 
-- [ ] 4. `build-logic/settings.gradle.kts`:
+- [x] 4. `build-logic/settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
@@ -247,7 +247,7 @@ rootProject.name = "build-logic"
 include(":convention")
 ```
 
-- [ ] 5. `build-logic/convention/build.gradle.kts`:
+- [x] 5. `build-logic/convention/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -286,7 +286,7 @@ fun Provider<PluginDependency>.toMarker(): Provider<String> = map { plugin ->
 }
 ```
 
-- [ ] 6. Файлы пакета `io.github.nakulov.uidesign.buildlogic` в `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/`.
+- [x] 6. Файлы пакета `io.github.nakulov.uidesign.buildlogic` в `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/`.
 
 `Libs.kt`:
 
@@ -336,7 +336,7 @@ internal fun Project.createNamespace(): String {
 }
 ```
 
-- [ ] 7. `build-logic/convention/src/main/kotlin/uidesign.sample.checks.gradle.kts`:
+- [x] 7. `build-logic/convention/src/main/kotlin/uidesign.sample.checks.gradle.kts`:
 
 ```kotlin
 import dev.detekt.gradle.Detekt
@@ -413,7 +413,7 @@ extensions.configure<KoverProjectExtension> {
 }
 ```
 
-- [ ] 8. `build-logic/convention/src/main/kotlin/uidesign.sample.library.gradle.kts`:
+- [x] 8. `build-logic/convention/src/main/kotlin/uidesign.sample.library.gradle.kts`:
 
 ```kotlin
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
@@ -456,9 +456,9 @@ kotlin {
 }
 ```
 
-- [ ] 9. Запустить `./gradlew -p build-logic :convention:assemble` — `BUILD SUCCESSFUL`
-- [ ] 10. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит: «Добавить convention-плагины сэмпла»
+- [x] 9. Запустить `./gradlew -p build-logic :convention:assemble` — `BUILD SUCCESSFUL`
+- [x] 10. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит: «Добавить convention-плагины сэмпла»
 
 ### Задача 2: корневая сборка настроена
 - Создать: `gradle.properties` — параметры сборки
@@ -467,7 +467,7 @@ kotlin {
 
 Тест: не применим — логики нет; проверка — запуск Gradle.
 
-- [ ] 1. `gradle.properties`:
+- [x] 1. `gradle.properties`:
 
 ```properties
 # Android-сборке не хватает памяти демона по умолчанию.
@@ -476,7 +476,7 @@ org.gradle.caching=true
 org.gradle.configuration-cache=true
 ```
 
-- [ ] 2. `settings.gradle.kts`:
+- [x] 2. `settings.gradle.kts`:
 
 ```kotlin
 pluginManagement {
@@ -561,7 +561,7 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ui-design-system-compose"
 ```
 
-- [ ] 3. `build.gradle.kts`:
+- [x] 3. `build.gradle.kts`:
 
 ```kotlin
 // Плагины загружаются один раз на всю сборку. Без этого блока каждый модуль загрузил бы их заново, и Kotlin
@@ -571,8 +571,8 @@ plugins {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Настроить корневую сборку Gradle»
+- [x] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Настроить корневую сборку Gradle»
 
 ### Задача 3: правила проекта записаны
 - Создать: `detekt-project.yml` — правила detekt проекта
@@ -581,7 +581,7 @@ plugins {
 
 Тест: не применим — текст и настройка; `detekt-project.yml` проверит первый модуль в задаче 4.
 
-- [ ] 1. `detekt-project.yml`:
+- [x] 1. `detekt-project.yml`:
 
 ```yaml
 naming:
@@ -589,7 +589,7 @@ naming:
     ignoreAnnotated: ['Composable']
 ```
 
-- [ ] 2. `docs/project/README.md`:
+- [x] 2. `docs/project/README.md`:
 
 ```markdown
 # Правила проекта
@@ -602,7 +602,7 @@ naming:
 | пишешь, правишь или проверяешь код Kotlin в `build-logic` | [deviations.md](deviations.md) | `./gradlew -p build-logic :convention:check` — до коммита; detekt здесь не подключён, стиль проверяет ревью |
 ```
 
-- [ ] 3. `docs/project/deviations.md`:
+- [x] 3. `docs/project/deviations.md`:
 
 ```markdown
 # Отступления от банка знаний
@@ -616,12 +616,12 @@ naming:
 | `STRATA-SCREEN-2` | у экрана без своего кода нет класса `Screen`: его объявляет `createScreenEntry` в корне модуля | экран создаёт Strata, класс был бы пустым |
 ```
 
-- [ ] 4. Коммит: «Записать правила проекта»
+- [x] 4. Коммит: «Записать правила проекта»
 
 ### Приёмка
-- [ ] Запустить `./gradlew help` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: convention-плагины компилируются, корневая сборка их видит
-- [ ] Документация: `docs/project/` создана
+- [x] Запустить `./gradlew help` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: convention-плагины компилируются, корневая сборка их видит
+- [x] Документация: `docs/project/` создана
 
 ## PR 2: десктоп-приложение показывает каталог
 **Объём:** `catalog`, `app-desktop`, плагин десктопа, `settings.gradle.kts`, `.claude/settings.json`; 20 файлов
