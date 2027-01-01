@@ -122,9 +122,9 @@ Android (PR 3):
   - [x] Задача 6: сборки не забирают фокус
   - [x] Приёмка
 - PR 3: Android-приложение показывает каталог
-  - [ ] Задача 7: экран запуска
-  - [ ] Задача 8: Android-приложение
-  - [ ] Приёмка
+  - [x] Задача 7: экран запуска
+  - [x] Задача 8: Android-приложение
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка окна десктопа и поворота на Android
@@ -1052,13 +1052,13 @@ fun main() {
 
 Ниже `<launch>` — `design-system-sample-app/launch/src/commonMain/kotlin/io/github/nakulov/uidesign/sample/launch/main`.
 
-- [ ] 1. В конец `settings.gradle.kts`:
+- [x] 1. В конец `settings.gradle.kts`:
 
 ```kotlin
 include(":design-system-sample-app:launch")
 ```
 
-- [ ] 2. `design-system-sample-app/launch/build.gradle.kts`:
+- [x] 2. `design-system-sample-app/launch/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -1081,7 +1081,7 @@ standards {
 }
 ```
 
-- [ ] 3. Код экрана.
+- [x] 3. Код экрана.
 
 `<launch>/feature/launch/LaunchActor.kt`:
 
@@ -1203,8 +1203,8 @@ import io.github.nakulov.strata.screen.view.ViewState
 data object LaunchViewState : ViewState
 ```
 
-- [ ] 4. Запустить `./gradlew :design-system-sample-app:launch:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Добавить экран запуска»
+- [x] 4. Запустить `./gradlew :design-system-sample-app:launch:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Добавить экран запуска»
 
 ### Задача 8: Android-приложение
 - Изменить: `settings.gradle.kts` — подключить `app-android`
@@ -1215,7 +1215,7 @@ data object LaunchViewState : ViewState
 
 Ниже `<android>` — `design-system-sample-app/app-android/src/main/kotlin/io/github/nakulov/uidesign/sample/app/android`.
 
-- [ ] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.android.gradle.kts`:
+- [x] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.android.gradle.kts`:
 
 ```kotlin
 import io.github.nakulov.uidesign.buildlogic.SampleBuild
@@ -1255,13 +1255,13 @@ dependencies {
 }
 ```
 
-- [ ] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:app-desktop")`:
+- [x] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:app-desktop")`:
 
 ```kotlin
 include(":design-system-sample-app:app-android")
 ```
 
-- [ ] 3. `design-system-sample-app/app-android/build.gradle.kts`:
+- [x] 3. `design-system-sample-app/app-android/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -1280,7 +1280,7 @@ standards {
 }
 ```
 
-- [ ] 4. Манифест и код приложения.
+- [x] 4. Манифест и код приложения.
 
 `design-system-sample-app/app-android/src/main/AndroidManifest.xml`:
 
@@ -1378,15 +1378,15 @@ internal class LaunchActivity :
 }
 ```
 
-- [ ] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :design-system-sample-app:app-android:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Добавить Android-приложение сэмпла»
+- [x] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :design-system-sample-app:app-android:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Добавить Android-приложение сэмпла»
 
 ### Приёмка
-- [ ] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: на запущенном эмуляторе `./gradlew :design-system-sample-app:app-android:installDebug` пишет `Installed on 1 device.`, `adb shell am start -W -n io.github.nakulov.uidesign.sample.app.android/.LaunchActivity` пишет `Status: ok`; эмулятора нет — сообщить пользователю
-- [ ] Критерии цели из «Обзора» — по пунктам; окно десктопа и поворот на Android проверяет пользователь — «После завершения»
+- [x] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: на запущенном эмуляторе `./gradlew :design-system-sample-app:app-android:installDebug` пишет `Installed on 1 device.`, `adb shell am start -W -n io.github.nakulov.uidesign.sample.app.android/.LaunchActivity` пишет `Status: ok`; эмулятора нет — сообщить пользователю
+- [x] Критерии цели из «Обзора» — по пунктам; окно десктопа и поворот на Android проверяет пользователь — «После завершения»
 
 ## Открыто
 - Нет
