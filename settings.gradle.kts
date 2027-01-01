@@ -24,7 +24,7 @@ pluginManagement {
         }
         // Плагины Strata — тоже только в GitHub Packages. Группы маркеров — по id плагинов.
         maven {
-            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/android-arch")
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/strata")
             credentials {
                 username = gprUser
                 password = gprKey
@@ -74,7 +74,7 @@ dependencyResolutionManagement {
         }
         // Модули Strata — тоже только в GitHub Packages.
         maven {
-            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/android-arch")
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/strata")
             credentials {
                 username = gprUser
                 password = gprKey
