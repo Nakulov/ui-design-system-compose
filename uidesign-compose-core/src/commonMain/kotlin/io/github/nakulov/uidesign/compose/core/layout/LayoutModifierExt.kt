@@ -7,14 +7,9 @@ import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.coerceIn
-import androidx.compose.ui.unit.dp
-import io.github.nakulov.uidesign.compose.core.size.toDp
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
-import io.github.nakulov.uidesign.foundation.size.Size
 
 /**
  * Применяет ширину и высоту из [layout].
@@ -56,19 +51,4 @@ private fun Modifier.makeWidthBounds(width: LayoutDimension): Modifier {
 
 private fun Modifier.makeHeightBounds(height: LayoutDimension): Modifier {
     return heightIn(min = height.toMinDp(), max = height.toMaxDp())
-}
-
-private fun LayoutDimension.toMinDp(): Dp {
-    return min?.toDp() ?: 0.dp
-}
-
-private fun LayoutDimension.toMaxDp(): Dp {
-    return max?.toDp() ?: Dp.Infinity
-}
-
-// Fixed должен соблюдать min и max, а requiredWidth и requiredHeight ставят размер как есть: Fixed(200) при max = 64
-// остался бы 200.
-private fun LayoutDimension.toBoundedDp(size: Size): Dp {
-    return size.toDp()
-        .coerceIn(toMinDp(), toMaxDp())
 }
