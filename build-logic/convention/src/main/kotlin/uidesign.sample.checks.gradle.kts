@@ -1,28 +1,16 @@
 import dev.detekt.gradle.Detekt
-import dev.detekt.gradle.extensions.DetektExtension
 import io.github.nakulov.uidesign.buildlogic.libs
 import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
 
-// Проверки модуля сэмпла: detekt с правилами стандарта, Strata и проекта, тесты на JUnit Platform, покрытие.
-// Применяют uidesign.sample.library, uidesign.sample.android и uidesign.sample.desktop — после плагина Kotlin.
-// Порог покрытия задаёт модуль в `standards { coverageMinBound }`.
+// Проверки модуля сэмпла: общие проверки, правила Strata для detekt и исключения для созданного кода. Применяют
+// uidesign.sample.library, uidesign.sample.android и uidesign.sample.desktop — после плагина Kotlin.
 plugins {
-    id(/* id = */ "standards.kotlin")
+    id(/* id = */ "uidesign.checks")
 }
 
 dependencies {
     "detektPlugins"(libs.strata.detekt)
 }
-
-// Правила проекта поверх стандарта: имена @Composable с заглавной.
-extensions.configure<DetektExtension> {
-    config.from(rootProject.file(/* path = */ "detekt-project.yml"))
-}
-
-tasks.withType<Test>()
-    .configureEach {
-        useJUnitPlatform()
-    }
 
 // Код, созданный при сборке, никто не правит: стандарт проверяет только написанный.
 tasks.withType<Detekt>()

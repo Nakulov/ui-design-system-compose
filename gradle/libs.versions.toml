@@ -11,11 +11,16 @@ detekt = "2.0.0-alpha.6"
 kover = "0.9.11"
 kotestkit = "2.3.1"
 mockk = "1.14.13"
+# Модели и интерфейс отрисовки — выпуск репозитория ui-design-system.
+uidesign = "0.3.0"
 
 [libraries]
 # Build logic
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+
+# Library
+uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
 
 # Sample
 strata-detekt = { module = "io.github.nakulov.strata:strata-detekt", version.ref = "strata" }
@@ -43,6 +48,7 @@ strata-dagger-screens = { id = "io.github.nakulov.strata.dagger", version.ref = 
 strata-dagger-app = { id = "io.github.nakulov.strata.dagger.app", version.ref = "strata" }
 
 # Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+uidesign-compose-library = { id = "uidesign.compose.library" }
 uidesign-sample-android = { id = "uidesign.sample.android" }
 uidesign-sample-desktop = { id = "uidesign.sample.desktop" }
 uidesign-sample-library = { id = "uidesign.sample.library" }

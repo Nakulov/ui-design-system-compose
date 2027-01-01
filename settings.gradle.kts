@@ -61,6 +61,17 @@ dependencyResolutionManagement {
                 includeGroup(/* group = */ "io.github.nakulov")
             }
         }
+        // Модели дизайн-системы — тоже только в GitHub Packages. Группа общая с KotestKit, поэтому отбор по имени.
+        maven {
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/ui-design-system")
+            credentials {
+                username = gprUser
+                password = gprKey
+            }
+            content {
+                includeModuleByRegex(/* groupRegex = */ "io\\.github\\.nakulov", /* moduleNameRegex = */ "uidesign-.*")
+            }
+        }
         // Модули Strata — тоже только в GitHub Packages.
         maven {
             url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/android-arch")
@@ -83,3 +94,4 @@ include(":design-system-sample-app:app-android")
 include(":design-system-sample-app:app-desktop")
 include(":design-system-sample-app:catalog")
 include(":design-system-sample-app:launch")
+include(":uidesign-compose-core")

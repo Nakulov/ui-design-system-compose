@@ -1,4 +1,4 @@
-import io.github.nakulov.uidesign.buildlogic.SampleBuild
+import io.github.nakulov.uidesign.buildlogic.PlatformVersions
 import io.github.nakulov.uidesign.buildlogic.libs
 
 // Десктоп-приложение сэмпла: Kotlin JVM, Compose Desktop, граф Dagger со всеми экранами. Главный класс задаёт модуль
@@ -12,7 +12,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(SampleBuild.JVM_VERSION)
+    jvmToolchain(PlatformVersions.JVM)
 }
 
 dependencies {

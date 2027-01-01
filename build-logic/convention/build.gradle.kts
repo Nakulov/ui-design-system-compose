@@ -14,7 +14,7 @@ dependencies {
     implementation(libs.plugins.standards.kotlin.toMarker())
     implementation(libs.plugins.strata.dagger.screens.toMarker())
     implementation(libs.plugins.strata.dagger.app.toMarker())
-    // detekt и Kover применяет standards.kotlin; их классы нужны uidesign.sample.checks.
+    // detekt и Kover применяет standards.kotlin; их классы нужны плагинам проверок и библиотеки.
     implementation(libs.detekt.gradle.plugin)
     implementation(libs.kover.gradle.plugin)
     // Типизированный каталог в скриптах (`libs.kotestkit`): приём опирается на сгенерированный класс Gradle
