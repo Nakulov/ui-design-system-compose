@@ -34,7 +34,7 @@ private fun Modifier.makeWidth(width: LayoutDimension): Modifier {
         LayoutSizing.Fill -> makeWidthBounds(width)
             .fillMaxWidth()
 
-        is LayoutSizing.Fixed -> requiredWidth(width.toFixedDp(sizing.value))
+        is LayoutSizing.Fixed -> requiredWidth(width.toBoundedDp(sizing.value))
     }
 }
 
@@ -46,7 +46,7 @@ private fun Modifier.makeHeight(height: LayoutDimension): Modifier {
         LayoutSizing.Fill -> makeHeightBounds(height)
             .fillMaxHeight()
 
-        is LayoutSizing.Fixed -> requiredHeight(height.toFixedDp(sizing.value))
+        is LayoutSizing.Fixed -> requiredHeight(height.toBoundedDp(sizing.value))
     }
 }
 
@@ -67,7 +67,7 @@ private fun LayoutDimension.toMaxDp(): Dp {
 }
 
 // requiredWidth и requiredHeight не учитывают widthIn и heightIn, поэтому границы применяются к самому значению.
-private fun LayoutDimension.toFixedDp(size: Size): Dp {
+private fun LayoutDimension.toBoundedDp(size: Size): Dp {
     return size.toDp()
         .coerceIn(toMinDp(), toMaxDp())
 }
