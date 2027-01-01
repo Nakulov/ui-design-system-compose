@@ -117,10 +117,10 @@ Android (PR 3):
   - [x] Задача 3: правила проекта записаны
   - [x] Приёмка
 - PR 2: десктоп-приложение показывает каталог
-  - [ ] Задача 4: экран каталога
-  - [ ] Задача 5: десктоп-приложение
-  - [ ] Задача 6: сборки не забирают фокус
-  - [ ] Приёмка
+  - [x] Задача 4: экран каталога
+  - [x] Задача 5: десктоп-приложение
+  - [x] Задача 6: сборки не забирают фокус
+  - [x] Приёмка
 - PR 3: Android-приложение показывает каталог
   - [ ] Задача 7: экран запуска
   - [ ] Задача 8: Android-приложение
@@ -633,7 +633,7 @@ naming:
 
 Ниже `<catalog>` — `design-system-sample-app/catalog/src/commonMain/kotlin/io/github/nakulov/uidesign/sample/catalog`.
 
-- [ ] 1. Тест: маршрут каталога читается из сохранённого стека и пишется обратно под именем `catalog`.
+- [x] 1. Тест: маршрут каталога читается из сохранённого стека и пишется обратно под именем `catalog`.
 
 `design-system-sample-app/catalog/src/desktopTest/kotlin/io/github/nakulov/uidesign/sample/catalog/main/router/CatalogRouteSpec.kt`:
 
@@ -687,7 +687,7 @@ fun makeCatalogRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и экран.
+- [x] 2. Минимальный код: модуль и экран.
 
 В конец `settings.gradle.kts`, после пустой строки:
 
@@ -864,9 +864,9 @@ import io.github.nakulov.strata.screen.view.ViewState
 internal data object CatalogViewState : ViewState
 ```
 
-- [ ] 3. Запустить `./gradlew :design-system-sample-app:catalog:desktopTest --tests '*CatalogRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :design-system-sample-app:catalog:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Добавить экран каталога»
+- [x] 3. Запустить `./gradlew :design-system-sample-app:catalog:desktopTest --tests '*CatalogRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :design-system-sample-app:catalog:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Добавить экран каталога»
 
 ### Задача 5: десктоп-приложение
 - Изменить: `settings.gradle.kts` — подключить `app-desktop`
@@ -877,7 +877,7 @@ internal data object CatalogViewState : ViewState
 
 Ниже `<desktop>` — `design-system-sample-app/app-desktop/src/main/kotlin/io/github/nakulov/uidesign/sample/app/desktop`.
 
-- [ ] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.desktop.gradle.kts`:
+- [x] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.desktop.gradle.kts`:
 
 ```kotlin
 import io.github.nakulov.uidesign.buildlogic.SampleBuild
@@ -903,13 +903,13 @@ dependencies {
 }
 ```
 
-- [ ] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:catalog")`:
+- [x] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:catalog")`:
 
 ```kotlin
 include(":design-system-sample-app:app-desktop")
 ```
 
-- [ ] 3. `design-system-sample-app/app-desktop/build.gradle.kts`:
+- [x] 3. `design-system-sample-app/app-desktop/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -954,7 +954,7 @@ kover {
 }
 ```
 
-- [ ] 4. Код приложения.
+- [x] 4. Код приложения.
 
 `<desktop>/AppComponent.kt`:
 
@@ -1016,16 +1016,16 @@ fun main() {
 }
 ```
 
-- [ ] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :design-system-sample-app:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Добавить десктоп-приложение сэмпла»
+- [x] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :design-system-sample-app:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Добавить десктоп-приложение сэмпла»
 
 ### Задача 6: сборки не забирают фокус
 - Изменить: `.claude/settings.json:1` — `JAVA_TOOL_OPTIONS`, как в android-arch
 
 Тест: не применим — настройка Claude Code, логики нет.
 
-- [ ] 1. В `.claude/settings.json` первым ключом, перед `"enabledPlugins"`:
+- [x] 1. В `.claude/settings.json` первым ключом, перед `"enabledPlugins"`:
 
 ```json
   "env": {
@@ -1033,11 +1033,12 @@ fun main() {
   },
 ```
 
-- [ ] 2. Коммит: «Не забирать фокус при сборке»
+- [x] 2. Коммит: «Не забирать фокус при сборке»
 
 ### Приёмка
-- [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `./gradlew :design-system-sample-app:app-desktop:run` в фоне (сама команда не завершится, пока окно открыто) через 30 секунд работает без исключений в выводе; затем остановить её
+- [x] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `./gradlew :design-system-sample-app:app-desktop:run` в фоне (сама команда не завершится, пока окно открыто) через 30 секунд работает без исключений в выводе; затем остановить её
 - Окно, текст и закрытие проверяет пользователь — «После завершения»
 
 ## PR 3: Android-приложение показывает каталог
@@ -1382,6 +1383,7 @@ internal class LaunchActivity :
 - [ ] 7. Коммит: «Добавить Android-приложение сэмпла»
 
 ### Приёмка
+- [ ] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
 - [ ] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
 - [ ] Что даёт этот PR — проверено: на запущенном эмуляторе `./gradlew :design-system-sample-app:app-android:installDebug` пишет `Installed on 1 device.`, `adb shell am start -W -n io.github.nakulov.uidesign.sample.app.android/.LaunchActivity` пишет `Status: ok`; эмулятора нет — сообщить пользователю
 - [ ] Критерии цели из «Обзора» — по пунктам; окно десктопа и поворот на Android проверяет пользователь — «После завершения»
