@@ -2,8 +2,6 @@ import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import io.github.nakulov.uidesign.buildlogic.PlatformVersions
 import io.github.nakulov.uidesign.buildlogic.libs
 
-// Основа KMP-модуля сэмпла и библиотеки: цели Android и десктоп, Compose, библиотеки тестов. Пакет модуля задаёт плагин,
-// который её применяет.
 plugins {
     id(/* id = */ "org.jetbrains.kotlin.multiplatform")
     id(/* id = */ "com.android.kotlin.multiplatform.library")

@@ -5,8 +5,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // Модели и ComponentRenderers — часть API: модули компонентов получают их вместе с core.
-            api(libs.uidesign.renderers)
+            api(libs.uidesign.models)
+            api(libs.compose.ui)
         }
     }
 }

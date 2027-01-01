@@ -11,7 +11,6 @@ detekt = "2.0.0-alpha.6"
 kover = "0.9.11"
 kotestkit = "2.3.1"
 mockk = "1.14.13"
-# Модели и интерфейс отрисовки — выпуск репозитория ui-design-system.
 uidesign = "0.3.0"
 
 [libraries]
@@ -20,7 +19,7 @@ detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref
 kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 
 # Library
-uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
+uidesign-models = { module = "io.github.nakulov:uidesign-models", version.ref = "uidesign" }
 
 # Sample
 strata-detekt = { module = "io.github.nakulov.strata:strata-detekt", version.ref = "strata" }
