@@ -7,7 +7,7 @@ import io.github.nakulov.strata.navigation.host.StrataNavHost
 import io.github.nakulov.strata.navigation.host.rememberNavigationHolder
 import io.github.nakulov.uidesign.sample.catalog.main.router.CatalogRoute
 
-// Содержимое окна. Стек хранит окно.
+// Стек — здесь, а не в main() рядом с компонентом: rememberStack хранит его в окне и вне Window падает.
 @Composable
 internal fun SampleApp(component: AppComponent) {
     val stack = rememberStack(component.getMainStack())
