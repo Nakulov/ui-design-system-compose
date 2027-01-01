@@ -112,7 +112,7 @@ Android (PR 3):
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка Gradle с проверками стандарта
-  - [ ] Задача 1: convention-плагины собираются
+  - [x] Задача 1: convention-плагины собираются
   - [ ] Задача 2: корневая сборка настроена
   - [ ] Задача 3: правила проекта записаны
   - [ ] Приёмка
@@ -140,12 +140,12 @@ Android (PR 3):
 
 Тест: не пишем — на груминге (секция 5) решено, что unit-тест в сэмпле сейчас один, маршрут каталога. Логика здесь одна — `createNamespace()`, её результат проверяет сборка Android-модулей в задачах 4 и 8.
 
-- [ ] 1. Скопировать wrapper из android-arch, три команды:
+- [x] 1. Скопировать wrapper из android-arch, три команды:
   - `mkdir -p gradle/wrapper`
   - `cp /Users/nakulov/projects/android-arch/gradlew /Users/nakulov/projects/android-arch/gradlew.bat .`
   - `cp /Users/nakulov/projects/android-arch/gradle/wrapper/gradle-wrapper.jar /Users/nakulov/projects/android-arch/gradle/wrapper/gradle-wrapper.properties gradle/wrapper/`
-- [ ] 2. Скопировать настройку JVM демона: `cp /Users/nakulov/projects/android-arch/gradle/gradle-daemon-jvm.properties gradle/`
-- [ ] 3. Каталог версий `gradle/libs.versions.toml`:
+- [x] 2. Скопировать настройку JVM демона: `cp /Users/nakulov/projects/android-arch/gradle/gradle-daemon-jvm.properties gradle/`
+- [x] 3. Каталог версий `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
@@ -198,7 +198,7 @@ uidesign-sample-desktop = { id = "uidesign.sample.desktop" }
 uidesign-sample-library = { id = "uidesign.sample.library" }
 ```
 
-- [ ] 4. `build-logic/settings.gradle.kts`:
+- [x] 4. `build-logic/settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
@@ -247,7 +247,7 @@ rootProject.name = "build-logic"
 include(":convention")
 ```
 
-- [ ] 5. `build-logic/convention/build.gradle.kts`:
+- [x] 5. `build-logic/convention/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -286,7 +286,7 @@ fun Provider<PluginDependency>.toMarker(): Provider<String> = map { plugin ->
 }
 ```
 
-- [ ] 6. Файлы пакета `io.github.nakulov.uidesign.buildlogic` в `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/`.
+- [x] 6. Файлы пакета `io.github.nakulov.uidesign.buildlogic` в `build-logic/convention/src/main/kotlin/io/github/nakulov/uidesign/buildlogic/`.
 
 `Libs.kt`:
 
@@ -336,7 +336,7 @@ internal fun Project.createNamespace(): String {
 }
 ```
 
-- [ ] 7. `build-logic/convention/src/main/kotlin/uidesign.sample.checks.gradle.kts`:
+- [x] 7. `build-logic/convention/src/main/kotlin/uidesign.sample.checks.gradle.kts`:
 
 ```kotlin
 import dev.detekt.gradle.Detekt
@@ -413,7 +413,7 @@ extensions.configure<KoverProjectExtension> {
 }
 ```
 
-- [ ] 8. `build-logic/convention/src/main/kotlin/uidesign.sample.library.gradle.kts`:
+- [x] 8. `build-logic/convention/src/main/kotlin/uidesign.sample.library.gradle.kts`:
 
 ```kotlin
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
@@ -456,9 +456,9 @@ kotlin {
 }
 ```
 
-- [ ] 9. Запустить `./gradlew -p build-logic :convention:assemble` — `BUILD SUCCESSFUL`
-- [ ] 10. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 11. Коммит: «Добавить convention-плагины сэмпла»
+- [x] 9. Запустить `./gradlew -p build-logic :convention:assemble` — `BUILD SUCCESSFUL`
+- [x] 10. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 11. Коммит: «Добавить convention-плагины сэмпла»
 
 ### Задача 2: корневая сборка настроена
 - Создать: `gradle.properties` — параметры сборки
