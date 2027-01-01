@@ -7,7 +7,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.uidesign.models)
             api(libs.compose.ui)
-            implementation(libs.compose.foundation.layout)
+            api(libs.compose.foundation.layout)
         }
     }
 }
