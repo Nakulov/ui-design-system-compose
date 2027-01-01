@@ -1,0 +1,48 @@
+[versions]
+# Kotlin, AGP и Compose — те, на которых собрана Strata 0.1.0: обновляются вместе с ней.
+strata = "0.1.0"
+kotlin = "2.5.0"
+agp = "9.5.3"
+compose-multiplatform = "1.13.0"
+kotlinx-coroutines = "1.11.0"
+standards = "2.0.0"
+# Версии detekt и kover — как в зависимостях standards: `io.github.nakulov.standards:conventions:2.0.0`.
+detekt = "2.0.0-alpha.6"
+kover = "0.9.11"
+kotestkit = "2.3.1"
+mockk = "1.14.13"
+
+[libraries]
+# Build logic
+detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+
+# Sample
+strata-detekt = { module = "io.github.nakulov.strata:strata-detekt", version.ref = "strata" }
+strata-navigation-adaptive = { module = "io.github.nakulov.strata:strata-navigation-adaptive", version.ref = "strata" }
+strata-screen = { module = "io.github.nakulov.strata:strata-screen", version.ref = "strata" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+
+# Tests
+kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }
+kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
+strata-dagger-screens = { id = "io.github.nakulov.strata.dagger", version.ref = "strata" }
+strata-dagger-app = { id = "io.github.nakulov.strata.dagger.app", version.ref = "strata" }
+
+# Плагины build-logic: версии нет — их даёт includeBuild("build-logic").
+uidesign-sample-android = { id = "uidesign.sample.android" }
+uidesign-sample-desktop = { id = "uidesign.sample.desktop" }
+uidesign-sample-library = { id = "uidesign.sample.library" }
