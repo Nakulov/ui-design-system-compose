@@ -124,7 +124,7 @@ Android (PR 3):
 - PR 3: Android-приложение показывает каталог
   - [x] Задача 7: экран запуска
   - [x] Задача 8: Android-приложение
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка окна десктопа и поворота на Android
@@ -1385,8 +1385,8 @@ internal class LaunchActivity :
 ### Приёмка
 - [x] Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
 - [x] Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: на запущенном эмуляторе `./gradlew :design-system-sample-app:app-android:installDebug` пишет `Installed on 1 device.`, `adb shell am start -W -n io.github.nakulov.uidesign.sample.app.android/.LaunchActivity` пишет `Status: ok`; эмулятора нет — сообщить пользователю
-- [ ] Критерии цели из «Обзора» — по пунктам; окно десктопа и поворот на Android проверяет пользователь — «После завершения»
+- [x] Что даёт этот PR — проверено: на запущенном эмуляторе `./gradlew :design-system-sample-app:app-android:installDebug` пишет `Installed on 1 device.`, `adb shell am start -W -n io.github.nakulov.uidesign.sample.app.android/.LaunchActivity` пишет `Status: ok`; эмулятора нет — сообщить пользователю
+- [x] Критерии цели из «Обзора» — по пунктам; окно десктопа и поворот на Android проверяет пользователь — «После завершения»
 
 ## Открыто
 - Нет
