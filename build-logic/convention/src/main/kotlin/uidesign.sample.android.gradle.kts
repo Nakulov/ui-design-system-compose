@@ -1,3 +1,4 @@
+import io.github.nakulov.uidesign.buildlogic.PlatformVersions
 import io.github.nakulov.uidesign.buildlogic.SampleBuild
 import io.github.nakulov.uidesign.buildlogic.createNamespace
 import io.github.nakulov.uidesign.buildlogic.libs
@@ -12,21 +13,21 @@ plugins {
 }
 
 android {
-    namespace = createNamespace()
+    namespace = createNamespace(SampleBuild.GROUP)
     compileSdk {
-        version = release(SampleBuild.ANDROID_COMPILE_SDK) {
-            minorApiLevel = SampleBuild.ANDROID_COMPILE_SDK_MINOR
+        version = release(PlatformVersions.ANDROID_COMPILE_SDK) {
+            minorApiLevel = PlatformVersions.ANDROID_COMPILE_SDK_MINOR
         }
     }
     defaultConfig {
-        applicationId = createNamespace()
-        minSdk = SampleBuild.ANDROID_MIN_SDK
+        applicationId = createNamespace(SampleBuild.GROUP)
+        minSdk = PlatformVersions.ANDROID_MIN_SDK
         targetSdk = SampleBuild.ANDROID_TARGET_SDK
     }
 }
 
 kotlin {
-    jvmToolchain(SampleBuild.JVM_VERSION)
+    jvmToolchain(PlatformVersions.JVM)
 }
 
 dependencies {
