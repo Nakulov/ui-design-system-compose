@@ -117,7 +117,7 @@ Android (PR 3):
   - [x] Задача 3: правила проекта записаны
   - [x] Приёмка
 - PR 2: десктоп-приложение показывает каталог
-  - [ ] Задача 4: экран каталога
+  - [x] Задача 4: экран каталога
   - [ ] Задача 5: десктоп-приложение
   - [ ] Задача 6: сборки не забирают фокус
   - [ ] Приёмка
@@ -633,7 +633,7 @@ naming:
 
 Ниже `<catalog>` — `design-system-sample-app/catalog/src/commonMain/kotlin/io/github/nakulov/uidesign/sample/catalog`.
 
-- [ ] 1. Тест: маршрут каталога читается из сохранённого стека и пишется обратно под именем `catalog`.
+- [x] 1. Тест: маршрут каталога читается из сохранённого стека и пишется обратно под именем `catalog`.
 
 `design-system-sample-app/catalog/src/desktopTest/kotlin/io/github/nakulov/uidesign/sample/catalog/main/router/CatalogRouteSpec.kt`:
 
@@ -687,7 +687,7 @@ fun makeCatalogRouteJson(): Json {
 }
 ```
 
-- [ ] 2. Минимальный код: модуль и экран.
+- [x] 2. Минимальный код: модуль и экран.
 
 В конец `settings.gradle.kts`, после пустой строки:
 
@@ -864,9 +864,9 @@ import io.github.nakulov.strata.screen.view.ViewState
 internal data object CatalogViewState : ViewState
 ```
 
-- [ ] 3. Запустить `./gradlew :design-system-sample-app:catalog:desktopTest --tests '*CatalogRouteSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :design-system-sample-app:catalog:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Добавить экран каталога»
+- [x] 3. Запустить `./gradlew :design-system-sample-app:catalog:desktopTest --tests '*CatalogRouteSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :design-system-sample-app:catalog:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Добавить экран каталога»
 
 ### Задача 5: десктоп-приложение
 - Изменить: `settings.gradle.kts` — подключить `app-desktop`
