@@ -1,0 +1,3 @@
+naming:
+  FunctionNaming: # KT-NAME-6; функции @Composable — с заглавной по соглашению Compose, docs/project/deviations.md
+    ignoreAnnotated: ['Composable']

@@ -114,8 +114,8 @@ Android (PR 3):
 - PR 1: сборка Gradle с проверками стандарта
   - [x] Задача 1: convention-плагины собираются
   - [x] Задача 2: корневая сборка настроена
-  - [ ] Задача 3: правила проекта записаны
-  - [ ] Приёмка
+  - [x] Задача 3: правила проекта записаны
+  - [x] Приёмка
 - PR 2: десктоп-приложение показывает каталог
   - [ ] Задача 4: экран каталога
   - [ ] Задача 5: десктоп-приложение
@@ -581,7 +581,7 @@ plugins {
 
 Тест: не применим — текст и настройка; `detekt-project.yml` проверит первый модуль в задаче 4.
 
-- [ ] 1. `detekt-project.yml`:
+- [x] 1. `detekt-project.yml`:
 
 ```yaml
 naming:
@@ -589,7 +589,7 @@ naming:
     ignoreAnnotated: ['Composable']
 ```
 
-- [ ] 2. `docs/project/README.md`:
+- [x] 2. `docs/project/README.md`:
 
 ```markdown
 # Правила проекта
@@ -602,7 +602,7 @@ naming:
 | пишешь, правишь или проверяешь код Kotlin в `build-logic` | [deviations.md](deviations.md) | `./gradlew -p build-logic :convention:check` — до коммита; detekt здесь не подключён, стиль проверяет ревью |
 ```
 
-- [ ] 3. `docs/project/deviations.md`:
+- [x] 3. `docs/project/deviations.md`:
 
 ```markdown
 # Отступления от банка знаний
@@ -616,12 +616,12 @@ naming:
 | `STRATA-SCREEN-2` | у экрана без своего кода нет класса `Screen`: его объявляет `createScreenEntry` в корне модуля | экран создаёт Strata, класс был бы пустым |
 ```
 
-- [ ] 4. Коммит: «Записать правила проекта»
+- [x] 4. Коммит: «Записать правила проекта»
 
 ### Приёмка
-- [ ] Запустить `./gradlew help` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: convention-плагины компилируются, корневая сборка их видит
-- [ ] Документация: `docs/project/` создана
+- [x] Запустить `./gradlew help` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: convention-плагины компилируются, корневая сборка их видит
+- [x] Документация: `docs/project/` создана
 
 ## PR 2: десктоп-приложение показывает каталог
 **Объём:** `catalog`, `app-desktop`, плагин десктопа, `settings.gradle.kts`, `.claude/settings.json`; 20 файлов
