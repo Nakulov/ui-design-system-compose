@@ -122,7 +122,7 @@ Android (PR 3):
   - [x] Задача 6: сборки не забирают фокус
   - [x] Приёмка
 - PR 3: Android-приложение показывает каталог
-  - [ ] Задача 7: экран запуска
+  - [x] Задача 7: экран запуска
   - [ ] Задача 8: Android-приложение
   - [ ] Приёмка
 
@@ -1052,13 +1052,13 @@ fun main() {
 
 Ниже `<launch>` — `design-system-sample-app/launch/src/commonMain/kotlin/io/github/nakulov/uidesign/sample/launch/main`.
 
-- [ ] 1. В конец `settings.gradle.kts`:
+- [x] 1. В конец `settings.gradle.kts`:
 
 ```kotlin
 include(":design-system-sample-app:launch")
 ```
 
-- [ ] 2. `design-system-sample-app/launch/build.gradle.kts`:
+- [x] 2. `design-system-sample-app/launch/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -1081,7 +1081,7 @@ standards {
 }
 ```
 
-- [ ] 3. Код экрана.
+- [x] 3. Код экрана.
 
 `<launch>/feature/launch/LaunchActor.kt`:
 
@@ -1203,8 +1203,8 @@ import io.github.nakulov.strata.screen.view.ViewState
 data object LaunchViewState : ViewState
 ```
 
-- [ ] 4. Запустить `./gradlew :design-system-sample-app:launch:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Добавить экран запуска»
+- [x] 4. Запустить `./gradlew :design-system-sample-app:launch:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Добавить экран запуска»
 
 ### Задача 8: Android-приложение
 - Изменить: `settings.gradle.kts` — подключить `app-android`

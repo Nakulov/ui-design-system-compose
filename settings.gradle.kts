@@ -81,3 +81,4 @@ rootProject.name = "ui-design-system-compose"
 
 include(":design-system-sample-app:app-desktop")
 include(":design-system-sample-app:catalog")
+include(":design-system-sample-app:launch")
