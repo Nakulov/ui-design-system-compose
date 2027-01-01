@@ -113,7 +113,7 @@ Android (PR 3):
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: сборка Gradle с проверками стандарта
   - [x] Задача 1: convention-плагины собираются
-  - [ ] Задача 2: корневая сборка настроена
+  - [x] Задача 2: корневая сборка настроена
   - [ ] Задача 3: правила проекта записаны
   - [ ] Приёмка
 - PR 2: десктоп-приложение показывает каталог
@@ -467,7 +467,7 @@ kotlin {
 
 Тест: не применим — логики нет; проверка — запуск Gradle.
 
-- [ ] 1. `gradle.properties`:
+- [x] 1. `gradle.properties`:
 
 ```properties
 # Android-сборке не хватает памяти демона по умолчанию.
@@ -476,7 +476,7 @@ org.gradle.caching=true
 org.gradle.configuration-cache=true
 ```
 
-- [ ] 2. `settings.gradle.kts`:
+- [x] 2. `settings.gradle.kts`:
 
 ```kotlin
 pluginManagement {
@@ -561,7 +561,7 @@ enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ui-design-system-compose"
 ```
 
-- [ ] 3. `build.gradle.kts`:
+- [x] 3. `build.gradle.kts`:
 
 ```kotlin
 // Плагины загружаются один раз на всю сборку. Без этого блока каждый модуль загрузил бы их заново, и Kotlin
@@ -571,8 +571,8 @@ plugins {
 }
 ```
 
-- [ ] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Настроить корневую сборку Gradle»
+- [x] 4. Запустить `./gradlew help` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Настроить корневую сборку Gradle»
 
 ### Задача 3: правила проекта записаны
 - Создать: `detekt-project.yml` — правила detekt проекта
