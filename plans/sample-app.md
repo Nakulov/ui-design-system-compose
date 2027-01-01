@@ -118,7 +118,7 @@ Android (PR 3):
   - [x] Приёмка
 - PR 2: десктоп-приложение показывает каталог
   - [x] Задача 4: экран каталога
-  - [ ] Задача 5: десктоп-приложение
+  - [x] Задача 5: десктоп-приложение
   - [ ] Задача 6: сборки не забирают фокус
   - [ ] Приёмка
 - PR 3: Android-приложение показывает каталог
@@ -877,7 +877,7 @@ internal data object CatalogViewState : ViewState
 
 Ниже `<desktop>` — `design-system-sample-app/app-desktop/src/main/kotlin/io/github/nakulov/uidesign/sample/app/desktop`.
 
-- [ ] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.desktop.gradle.kts`:
+- [x] 1. `build-logic/convention/src/main/kotlin/uidesign.sample.desktop.gradle.kts`:
 
 ```kotlin
 import io.github.nakulov.uidesign.buildlogic.SampleBuild
@@ -903,13 +903,13 @@ dependencies {
 }
 ```
 
-- [ ] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:catalog")`:
+- [x] 2. В `settings.gradle.kts` перед строкой `include(":design-system-sample-app:catalog")`:
 
 ```kotlin
 include(":design-system-sample-app:app-desktop")
 ```
 
-- [ ] 3. `design-system-sample-app/app-desktop/build.gradle.kts`:
+- [x] 3. `design-system-sample-app/app-desktop/build.gradle.kts`:
 
 ```kotlin
 plugins {
@@ -954,7 +954,7 @@ kover {
 }
 ```
 
-- [ ] 4. Код приложения.
+- [x] 4. Код приложения.
 
 `<desktop>/AppComponent.kt`:
 
@@ -1016,9 +1016,9 @@ fun main() {
 }
 ```
 
-- [ ] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :design-system-sample-app:app-desktop:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит: «Добавить десктоп-приложение сэмпла»
+- [x] 5. Запустить `./gradlew -p build-logic :convention:check` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :design-system-sample-app:app-desktop:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит: «Добавить десктоп-приложение сэмпла»
 
 ### Задача 6: сборки не забирают фокус
 - Изменить: `.claude/settings.json:1` — `JAVA_TOOL_OPTIONS`, как в android-arch
