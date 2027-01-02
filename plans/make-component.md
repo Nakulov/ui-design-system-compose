@@ -88,8 +88,8 @@
 - PR 1: основа для сборки компонентов готова
   - [x] Задача 1: метка компонента из `testId`
   - [x] Задача 2: общая часть компонента одним вызовом
-  - [ ] Задача 3: готовые размеры `Layout`
-  - [ ] Приёмка
+  - [x] Задача 3: готовые размеры `Layout`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Порядок модификаторов посмотреть на экране с первым компонентом
@@ -278,7 +278,7 @@
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/LayoutExt.kt` — заготовки `Layout`
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/layout/LayoutExtSpec.kt` — размеры каждой заготовки
 
-- [ ] 1. Тест: каждая заготовка равна `Layout`, записанному полностью
+- [x] 1. Тест: каждая заготовка равна `Layout`, записанному полностью
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.layout
 
@@ -342,7 +342,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: четыре свойства и `makeSquare`
+- [x] 2. Минимальный код: четыре свойства и `makeSquare`
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.layout
 
@@ -382,16 +382,16 @@
       return Layout(width = side, height = side)
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*LayoutExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Частые размеры есть готовыми в Layout»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*LayoutExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Частые размеры есть готовыми в Layout»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: обе `makeComponent` публичные и собираются, порядок вызовов — как в «Потоке обработки»; `LayoutExtSpec` зелёная
-- [ ] Крайние случаи обработаны: `testId` не задан; `events` `null` или пустой — нажатие получает внешний компонент (`makeEvents`)
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `ARCH-4` в `docs/project/architecture.md` называет `makeComponent`
+- [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: обе `makeComponent` публичные и собираются, порядок вызовов — как в «Потоке обработки»; `LayoutExtSpec` зелёная
+- [x] Крайние случаи обработаны: `testId` не задан; `events` `null` или пустой — нажатие получает внешний компонент (`makeEvents`)
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `ARCH-4` в `docs/project/architecture.md` называет `makeComponent`
 
 ## Открыто
 - Нет
