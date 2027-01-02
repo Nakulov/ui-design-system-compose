@@ -83,7 +83,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: вид тени и фокуса совпадает с контрактом
   - [x] Задача 1: Радиусы скруглённой формы меняются вместе со spread
-  - [ ] Задача 2: Произвольный контур растягивается до размера тени
+  - [x] Задача 2: Произвольный контур растягивается до размера тени
   - [ ] Задача 3: Форма тени строится по форме компонента
   - [ ] Задача 4: makeShadow рисует увеличенную форму
   - [ ] Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
@@ -224,7 +224,7 @@
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/PathExtSpec.kt` — границы растянутого и исходного контура
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/PathExtSpecData.kt` — треугольник
 
-- [ ] 1. Тест: контур растянут, исходный не изменился. `desktopTest` — нужен настоящий `Path`, на Android JVM его нет
+- [x] 1. Тест: контур растянут, исходный не изменился. `desktopTest` — нужен настоящий `Path`, на Android JVM его нет
 
   `PathExtSpecData.kt`:
   ```kotlin
@@ -275,7 +275,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `Path.toStretched`
+- [x] 2. Минимальный код: `Path.toStretched`
 
   `PathExt.kt`:
   ```kotlin
@@ -295,9 +295,9 @@
       return stretched
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PathExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Произвольный контур растягивается до размера тени»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PathExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Произвольный контур растягивается до размера тени»
 
 ### Задача 3: Форма тени строится по форме компонента
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/SpreadShape.kt` — форма тени
