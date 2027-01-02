@@ -31,7 +31,11 @@ internal class LinearLine(
         val (filling, others) = children.partition { child -> child.isMainFill }
         if (maxMain != Constraints.Infinity) {
             val occupied = others.sumOf { child ->
-                if (child.isWaitingForCross) child.reservedMain else child.mainSize
+                if (child.isWaitingForCross) {
+                    child.reservedMain
+                } else {
+                    child.mainSize
+                }
             }
             createFillSizes(maxMain - gaps - occupied, filling.map { child -> child.mainBounds })
                 .forEachIndexed { index, size -> filling[index].maxMain = size }

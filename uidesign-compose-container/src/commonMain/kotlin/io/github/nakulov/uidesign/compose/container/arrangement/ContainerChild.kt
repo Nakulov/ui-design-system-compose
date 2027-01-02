@@ -42,10 +42,10 @@ internal class ContainerChild(
     val baseline: Int
         get() = findTextBaseline() ?: placeable.height
 
-    var offset: IntOffset = IntOffset.Zero
-
     val placeable: Placeable
         get() = measured
+
+    var offset: IntOffset = IntOffset.Zero
 
     private lateinit var measured: Placeable
 

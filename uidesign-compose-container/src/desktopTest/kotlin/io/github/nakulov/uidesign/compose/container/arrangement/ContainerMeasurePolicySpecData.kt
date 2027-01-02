@@ -137,7 +137,7 @@ private fun makeTitle(): SceneChild {
     return makeText(IntSize(width = 40, height = 20), baseline = 15)
 }
 
-private fun makeBadgeCard(contentConsumer: @Composable () -> Unit): SceneChild {
+private fun makeBadgeCard(contentAction: @Composable () -> Unit): SceneChild {
     val badge = makeText(IntSize(width = 10, height = 8), baseline = 5)
     val closeBlock = makeCloseBlock()
     val imageModifier = Modifier.layoutId(Layout.hug)
@@ -145,7 +145,7 @@ private fun makeBadgeCard(contentConsumer: @Composable () -> Unit): SceneChild {
         ComposeLayout(
             content = {
                 Box(imageModifier.size(width = 40.dp, height = 30.dp))
-                contentConsumer()
+                contentAction()
                 badge.contentConsumer(Modifier.layoutId(closeBlock.layout))
             },
             modifier,
