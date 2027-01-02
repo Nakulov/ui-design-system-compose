@@ -95,10 +95,10 @@
   - [x] Задача 1: `makeEvents` вызывает `eventConsumer` по нажатию
   - [x] Приёмка
 - PR 2: нажатие на компонент видно откликом
-  - [ ] Задача 2: волна рисуется по форме компонента
-  - [ ] Задача 3: нажатый вид не содержит `overlay`
-  - [ ] Задача 4: `makeAppearance` показывает отклик по `Appearance`
-  - [ ] Приёмка
+  - [x] Задача 2: волна рисуется по форме компонента
+  - [x] Задача 3: нажатый вид не содержит `overlay`
+  - [x] Задача 4: `makeAppearance` показывает отклик по `Appearance`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - посмотреть волну на Android с первым компонентом
@@ -389,7 +389,7 @@ public fun <E : Event> Modifier.makeEvents(
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressRippleSpecData.kt` — сцена с кругом
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressRippleSpec.kt` — точки до и после нажатия
 
-- [ ] 1. Тест: волна закрашивает круг до края, содержимое в срезанном углу и пустой угол не меняются
+- [x] 1. Тест: волна закрашивает круг до края, содержимое в срезанном углу и пустой угол не меняются
 
 `ImageExt.kt`:
 ```kotlin
@@ -522,7 +522,7 @@ class PressRippleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: зависимость и волна
+- [x] 2. Минимальный код: зависимость и волна
 
 `gradle/libs.versions.toml` — строка перед `uidesign-models`:
 ```toml
@@ -638,15 +638,15 @@ internal data class PressRipple(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PressRippleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Волна нажатия рисуется по форме компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PressRippleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Волна нажатия рисуется по форме компонента»
 
 ### Задача 3: нажатый вид не содержит `overlay`
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExt.kt:25` — нажатое состояние `Control`
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExtSpecData.kt` — `overlay` у нажатых состояний
 
-- [ ] 1. Падающий тест: в данных у `pressed` появляется `overlay`, ожидаемый вид `makePressedPlain()` и `makeSelectedPressedPlain()` остаётся без него. Сама спека не меняется.
+- [x] 1. Падающий тест: в данных у `pressed` появляется `overlay`, ожидаемый вид `makePressedPlain()` и `makeSelectedPressedPlain()` остаётся без него. Сама спека не меняется.
 
 `AppearanceExtSpecData.kt` — импорты:
 ```kotlin
@@ -699,8 +699,8 @@ private fun makeFill(hex: String): AppearanceFill {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — падает: `overlay: Expected null but actual was Solid(…)` у «control: нажат», «selectable: не выбран и нажат», «selectable: выбран и нажат»
-- [ ] 3. Минимальный код: нажатое состояние отдаётся без `overlay`
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — падает: `overlay: Expected null but actual was Solid(…)` у «control: нажат», «selectable: не выбран и нажат», «selectable: выбран и нажат»
+- [x] 3. Минимальный код: нажатое состояние отдаётся без `overlay`
 
 `AppearanceExt.kt` — заменить приватную `Appearance.Control.toPlain`:
 ```kotlin
@@ -716,9 +716,9 @@ private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): 
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Нажатый вид не содержит наложения: его рисует волна»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Нажатый вид не содержит наложения: его рисует волна»
 
 ### Задача 4: `makeAppearance` показывает отклик по `Appearance`
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressFeedback.kt` — вид отклика
@@ -728,7 +728,7 @@ private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): 
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExtSpec.kt:183`, `AppearanceExtSpecData.kt` — выбор отклика
 - Изменить: `docs/project/architecture.md:33` — отклик в списке частей
 
-- [ ] 1. Тест: отклик для каждого вида `Appearance`
+- [x] 1. Тест: отклик для каждого вида `Appearance`
 
 `AppearanceExtSpecData.kt` — после `makeControl`:
 ```kotlin
@@ -791,7 +791,7 @@ fun makeControlWithoutOverlay(): Appearance.Control {
     }
 ```
 
-- [ ] 2. Минимальный код: выбор отклика и его слой
+- [x] 2. Минимальный код: выбор отклика и его слой
 
 `PressFeedback.kt`:
 ```kotlin
@@ -923,17 +923,17 @@ public fun Modifier.makeAppearance(
 - Составная модель собирается из расширений своих частей: `makeAppearance` вызывает расширения тени, обводки, наложения, фона, скругления и отклика на нажатие.
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «makeAppearance показывает отклик на нажатие»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «makeAppearance показывает отклик на нажатие»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: волна обрезана по форме (`PressRippleSpec`), отклик выбран по `Appearance` (`AppearanceExtSpec`)
-- [ ] Слои `makeAppearance`: автотестов нет (`docs/project/deviations.md`), порядок проверен картинкой при плане — волна над фоном и содержимым, под обводкой. Код `makeAppearance` разошёлся с планом — проверить картинкой снова
-- [ ] Крайние случаи обработаны: `pressed` без `overlay`, `Plain`, `Focusable`, содержимое в срезанном углу
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `ARCH-3` в `docs/project/architecture.md` называет отклик
+- [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: волна обрезана по форме (`PressRippleSpec`), отклик выбран по `Appearance` (`AppearanceExtSpec`)
+- [x] Слои `makeAppearance`: автотестов нет (`docs/project/deviations.md`), порядок проверен картинкой при плане — волна над фоном и содержимым, под обводкой. Код `makeAppearance` разошёлся с планом — проверить картинкой снова
+- [x] Крайние случаи обработаны: `pressed` без `overlay`, `Plain`, `Focusable`, содержимое в срезанном углу
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `ARCH-3` в `docs/project/architecture.md` называет отклик
 
 ## Открыто
 - Нет

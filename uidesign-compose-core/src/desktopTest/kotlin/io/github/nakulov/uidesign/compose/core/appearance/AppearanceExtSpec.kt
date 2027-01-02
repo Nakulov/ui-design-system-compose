@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.uidesign.foundation.corners.CornerRadius
 import io.kotest.core.spec.style.BehaviorSpec
 
 class AppearanceExtSpec : BehaviorSpec({
@@ -179,6 +180,53 @@ class AppearanceExtSpec : BehaviorSpec({
                 isPressed = isPressed,
                 isFocused = isFocused,
             )
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "отклик на нажатие: ${case.arg1}" },
+        case(
+            arg1 = "plain",
+            arg2 = PressFeedback.Default,
+            arg3 = makeDefaultPlain(),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "control",
+            arg2 = PressFeedback.Ripple(fill = makePressedOverlay(), cornerRadius = CornerRadius.Custom(value = 2)),
+            arg3 = makeControl(),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "control: pressed без overlay",
+            arg2 = PressFeedback.Default,
+            arg3 = makeControlWithoutOverlay(),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "selectable: не выбран",
+            arg2 = PressFeedback.Ripple(fill = makePressedOverlay(), cornerRadius = CornerRadius.Custom(value = 2)),
+            arg3 = makeSelectable(),
+            arg4 = false,
+        ),
+        case(
+            arg1 = "selectable: выбран",
+            arg2 = PressFeedback.Ripple(
+                fill = makeSelectedPressedOverlay(),
+                cornerRadius = CornerRadius.Custom(value = 6),
+            ),
+            arg3 = makeSelectable(),
+            arg4 = true,
+        ),
+        case(
+            arg1 = "focusable",
+            arg2 = PressFeedback.None,
+            arg3 = makeFocusable(),
+            arg4 = false,
+        ),
+    ) { name, expected, appearance, isSelected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            appearance.toPressFeedback(isSelected)
         }
     }
 })

@@ -9,6 +9,7 @@ kotlin {
             api(libs.compose.ui)
             api(libs.compose.foundation.layout)
             api(libs.compose.foundation)
+            implementation(libs.compose.material.ripple)
         }
     }
 }
