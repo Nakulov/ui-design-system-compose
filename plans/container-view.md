@@ -2382,7 +2382,7 @@ PR 7, компонент:
   import io.github.nakulov.uidesign.core.layout.Layout
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
 
-  internal fun makeStretchedColumn(): List<ContainerChild> {
+  internal fun makeStretchedColumnChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 300, maxHeight = 299), IntSize(width = 80, height = 20)),
           makeChild(
@@ -2401,7 +2401,7 @@ PR 7, компонент:
   }
 
   // Ребёнок 80, fill с min 100 и ещё один fill.
-  internal fun makeMinColumn(): List<ContainerChild> {
+  internal fun makeMinColumnChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 20)),
           makeMinFillChild(),
@@ -2421,7 +2421,7 @@ PR 7, компонент:
   }
 
   // Те же дети в колонке шириной 90: fill с min 100 всё равно получает 100.
-  internal fun makeNarrowMinColumn(): List<ContainerChild> {
+  internal fun makeNarrowMinColumnChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 90, maxHeight = 300), IntSize(width = 80, height = 20)),
           makeMinFillChild(),
@@ -2440,7 +2440,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeFixedColumn(): List<ContainerChild> {
+  internal fun makeFixedColumnChildren(): List<ContainerChild> {
       return listOf(
           makeChild(
               Layout(width = makeFixed(size = 200), height = makeHug()),
@@ -2451,16 +2451,11 @@ PR 7, компонент:
   }
 
   internal fun makeFixedColumnPlacement(): ContainerPlacement {
-      return ContainerPlacement(
-          size = IntSize(width = 64, height = 10),
-          offsets = listOf(IntOffset(x = -136, y = 0)),
-      )
+      return ContainerPlacement(size = IntSize(width = 64, height = 10), offsets = listOf(IntOffset(x = -136, y = 0)))
   }
 
-  internal fun makeFillColumn(): List<ContainerChild> {
-      return listOf(
-          makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)),
-      )
+  internal fun makeFillColumnChildren(): List<ContainerChild> {
+      return listOf(makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)))
   }
 
   internal fun makeFillColumnPlacement(): ContainerPlacement {
@@ -2468,7 +2463,7 @@ PR 7, компонент:
   }
 
   // Фото во всю высоту и кнопка во всю ширину.
-  internal fun makePhotoColumn(): List<ContainerChild> {
+  internal fun makePhotoColumnChildren(): List<ContainerChild> {
       return listOf(
           makeAskedChild(
               layout = Layout.fillHeight,
@@ -2488,7 +2483,7 @@ PR 7, компонент:
   }
 
   // У прокрутки нет границы по высоте.
-  internal fun makeScrollColumn(): List<ContainerChild> {
+  internal fun makeScrollColumnChildren(): List<ContainerChild> {
       return listOf(
           makeChild(
               Layout.fillHeight,
@@ -2502,7 +2497,7 @@ PR 7, компонент:
       return ContainerPlacement(size = IntSize(width = 20, height = 15), offsets = listOf(IntOffset.Zero))
   }
 
-  internal fun makeScrollRow(): List<ContainerChild> {
+  internal fun makeScrollRowChildren(): List<ContainerChild> {
       return listOf(
           makeChild(
               Layout(width = makeFixed(size = 20), height = makeFill()),
@@ -2517,7 +2512,7 @@ PR 7, компонент:
   }
 
   // Текст высотой 40 и разделитель fill с min 60.
-  internal fun makeMinDividerRow(): List<ContainerChild> {
+  internal fun makeMinDividerRowChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 50, height = 40)),
           makeChild(
@@ -2536,7 +2531,7 @@ PR 7, компонент:
   }
 
   // Второму ребёнку нужно 100, но осталось 50.
-  internal fun makeShrunkRow(): List<ContainerChild> {
+  internal fun makeShrunkRowChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 250, height = 10)),
           makeHugChild(Constraints(maxWidth = 50, maxHeight = 300), IntSize(width = 50, height = 10)),
@@ -2550,7 +2545,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeMaxRow(): List<ContainerChild> {
+  internal fun makeMaxRowChildren(): List<ContainerChild> {
       return listOf(
           makeChild(
               Layout(width = makeMaxFill(max = 64), height = makeHug()),
@@ -2568,7 +2563,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeDividerRow(): List<ContainerChild> {
+  internal fun makeDividerRowChildren(): List<ContainerChild> {
       return listOf(
           makeFillWidthChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 299, height = 40)),
           makeDivider(height = 40),
@@ -2583,7 +2578,7 @@ PR 7, компонент:
   }
 
   // Текст во всю ширину и кнопка во всю высоту.
-  internal fun makeButtonRow(): List<ContainerChild> {
+  internal fun makeButtonRowChildren(): List<ContainerChild> {
       return listOf(
           makeFillWidthChild(Constraints(maxWidth = 240, maxHeight = 300), IntSize(width = 240, height = 40)),
           makeSmallButton(),
@@ -2597,7 +2592,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeIconButtonRow(): List<ContainerChild> {
+  internal fun makeIconButtonRowChildren(): List<ContainerChild> {
       return listOf(
           makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 24, height = 24)),
           makeFillWidthChild(Constraints(maxWidth = 216, maxHeight = 300), IntSize(width = 216, height = 40)),
@@ -2617,7 +2612,7 @@ PR 7, компонент:
   }
 
   // Обеим кнопкам нужно по 200.
-  internal fun makeTwoButtonRow(): List<ContainerChild> {
+  internal fun makeTwoButtonRowChildren(): List<ContainerChild> {
       return listOf(
           makeFillWidthChild(Constraints(maxWidth = 0, maxHeight = 300), IntSize(width = 0, height = 40)),
           makeLargeButton(width = 200),
@@ -2744,7 +2739,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeWrapButtonRow(): List<ContainerChild> {
+  internal fun makeWrapButtonRowChildren(): List<ContainerChild> {
       return listOf(
           makeFillWidthChild(Constraints(maxWidth = 232, maxHeight = 300), IntSize(width = 232, height = 40)),
           makeSmallButton(),
@@ -2758,7 +2753,7 @@ PR 7, компонент:
       )
   }
 
-  internal fun makeWrapPhotoColumn(): List<ContainerChild> {
+  internal fun makeWrapPhotoColumnChildren(): List<ContainerChild> {
       return listOf(
           makeAskedChild(
               layout = Layout.fillHeight,
@@ -2943,14 +2938,14 @@ PR 7, компонент:
               arg1 = "колонка hug: fill — по ширине остальных",
               arg2 = column,
               arg3 = hug,
-              arg4 = makeStretchedColumn(),
+              arg4 = makeStretchedColumnChildren(),
               arg5 = makeStretchedColumnPlacement(),
           ),
           case(
               arg1 = "колонка hug: min у fill больше остальных — по min",
               arg2 = column,
               arg3 = hug,
-              arg4 = makeMinColumn(),
+              arg4 = makeMinColumnChildren(),
               arg5 = makeMinColumnPlacement(),
           ),
           case(
@@ -2961,7 +2956,7 @@ PR 7, компонент:
                   maxWidth = 90,
                   maxHeight = 300,
               ),
-              arg4 = makeNarrowMinColumn(),
+              arg4 = makeNarrowMinColumnChildren(),
               arg5 = makeNarrowMinColumnPlacement(),
           ),
           case(
@@ -2972,84 +2967,84 @@ PR 7, компонент:
                   maxWidth = 64,
                   maxHeight = 300,
               ),
-              arg4 = makeFixedColumn(),
+              arg4 = makeFixedColumnChildren(),
               arg5 = makeFixedColumnPlacement(),
           ),
           case(
               arg1 = "колонка hug: только fill — всё доступное место",
               arg2 = column,
               arg3 = hug,
-              arg4 = makeFillColumn(),
+              arg4 = makeFillColumnChildren(),
               arg5 = makeFillColumnPlacement(),
           ),
           case(
               arg1 = "фото во всю высоту и кнопка fill: колонка hug — по ширине фото",
               arg2 = column,
               arg3 = hug,
-              arg4 = makePhotoColumn(),
+              arg4 = makePhotoColumnChildren(),
               arg5 = makePhotoColumnPlacement(),
           ),
           case(
               arg1 = "внутри прокрутки: fill вдоль оси — по содержимому",
               arg2 = column,
               arg3 = Constraints(maxWidth = 300),
-              arg4 = makeScrollColumn(),
+              arg4 = makeScrollColumnChildren(),
               arg5 = makeScrollColumnPlacement(),
           ),
           case(
               arg1 = "внутри прокрутки: fill поперёк оси — по содержимому",
               arg2 = row,
               arg3 = Constraints(maxWidth = 300),
-              arg4 = makeScrollRow(),
+              arg4 = makeScrollRowChildren(),
               arg5 = makeScrollRowPlacement(),
           ),
           case(
               arg1 = "строка hug: min у разделителя больше остальных — по min",
               arg2 = row,
               arg3 = hug,
-              arg4 = makeMinDividerRow(),
+              arg4 = makeMinDividerRowChildren(),
               arg5 = makeMinDividerRowPlacement(),
           ),
           case(
               arg1 = "строка: hug сжимается до остатка",
               arg2 = row,
               arg3 = hug,
-              arg4 = makeShrunkRow(),
+              arg4 = makeShrunkRowChildren(),
               arg5 = makeShrunkRowPlacement(),
           ),
           case(
               arg1 = "строка: max первого fill — остальное второму",
               arg2 = row,
               arg3 = fixedWidth,
-              arg4 = makeMaxRow(),
+              arg4 = makeMaxRowChildren(),
               arg5 = makeMaxRowPlacement(),
           ),
           case(
               arg1 = "строка: разделитель fill рядом с fill вдоль строки",
               arg2 = row,
               arg3 = fixedWidth,
-              arg4 = makeDividerRow(),
+              arg4 = makeDividerRowChildren(),
               arg5 = makeDividerRowPlacement(),
           ),
           case(
               arg1 = "текст fill и кнопка hug: кнопка — во всю высоту текста",
               arg2 = row,
               arg3 = fixedWidth,
-              arg4 = makeButtonRow(),
+              arg4 = makeButtonRowChildren(),
               arg5 = makeButtonRowPlacement(),
           ),
           case(
               arg1 = "текст fill и кнопка hug: иконка ниже текста высоту кнопки не меняет",
               arg2 = row,
               arg3 = fixedWidth,
-              arg4 = makeIconButtonRow(),
+              arg4 = makeIconButtonRowChildren(),
               arg5 = makeIconButtonRowPlacement(),
           ),
           case(
               arg1 = "текст fill и две кнопки hug: не хватает места — вторая сжимается",
               arg2 = row,
               arg3 = fixedWidth,
-              arg4 = makeTwoButtonRow(),
+              arg4 = makeTwoButtonRowChildren(),
               arg5 = makeTwoButtonRowPlacement(),
           ),
           case(
@@ -3091,34 +3086,28 @@ PR 7, компонент:
               arg1 = "перенос: текст fill и кнопка hug — кнопка во всю высоту текста",
               arg2 = packedWrapRow,
               arg3 = hug,
-              arg4 = makeWrapButtonRow(),
+              arg4 = makeWrapButtonRowChildren(),
               arg5 = makeWrapButtonRowPlacement(),
           ),
           case(
               arg1 = "перенос: фото во всю высоту и кнопка fill — кнопка по ширине фото",
               arg2 = makeWrapColumn(),
               arg3 = fixedHeight,
-              arg4 = makeWrapPhotoColumn(),
+              arg4 = makeWrapPhotoColumnChildren(),
               arg5 = makeWrapPhotoColumnPlacement(),
           ),
           case(
               arg1 = "перенос: строки без своей высоты делят место поровну",
               arg2 = spacedWrapRow,
               arg3 = fixedHeight,
-              arg4 = listOf(
-                  makeFillLine(makeFill(), height = 50),
-                  makeFillLine(makeFill(), height = 50),
-              ),
+              arg4 = listOf(makeFillLine(makeFill(), height = 50), makeFillLine(makeFill(), height = 50)),
               arg5 = makeFillLinePlacement(secondLine = 50),
           ),
           case(
               arg1 = "перенос: строка без своей высоты не меньше min",
               arg2 = spacedWrapRow,
               arg3 = fixedHeight,
-              arg4 = listOf(
-                  makeFillLine(makeMinFill(min = 80), height = 80),
-                  makeFillLine(makeFill(), height = 20),
-              ),
+              arg4 = listOf(makeFillLine(makeMinFill(min = 80), height = 80), makeFillLine(makeFill(), height = 20)),
               arg5 = makeFillLinePlacement(secondLine = 80),
           ),
           case(
@@ -3450,7 +3439,7 @@ PR 7, компонент:
           val mainRange = if (isHorizontal) widthRange else heightRange
           val crossRange = if (isHorizontal) heightRange else widthRange
           val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
-          measureByContent(
+          determineContentMain(
               linearChildren,
               mainRange.last,
               crossRange,
@@ -3467,7 +3456,7 @@ PR 7, компонент:
           )
       }
 
-      private fun measureByContent(
+      private fun determineContentMain(
           children: List<LinearChild>,
           maxMain: Int,
           crossRange: IntRange,
@@ -3482,28 +3471,20 @@ PR 7, компонент:
               crossRange.last,
           )
           val free = getReducedSpace(ownSpace, own.sumOf { child -> child.mainSize })
-          // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
-          // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
-          // Размер контейнера поперёк строкам переноса не подходит: их высота — по детям без fill, если такие есть.
-          val isCrossKnown = if (arrangement.isWrap) {
-              isHorizontal && own.isNotEmpty()
-          } else {
-              crossRange.first == crossRange.last
-          }
-          val mutual = if (isCrossKnown || stretched.isEmpty()) {
-              emptyList()
-          } else {
-              reserved.filterNot { child -> child.isCrossFill }
-          }
+          val mutual = findMutual(
+              reserved,
+              stretched,
+              isCrossKnown(own, crossRange),
+          )
           if (isHorizontal && mutual.isNotEmpty()) {
               reserveInOrder(stretched, free)
           } else {
               // Размер вдоль оси нужен до деления места, поэтому точного размера строки такие дети не ждут.
-              val ownCross = if (own.isEmpty()) emptyList() else listOf(LinearLine(own, arrangement).getContentCross())
-              val stretchedCross = getStretchedSize(
-                  ownCross + mutual.map { child -> child.getContentWidth() },
-                  children.maxOfOrNull { child -> child.minCross } ?: 0,
-                  getLineCrossRange(crossRange),
+              val stretchedCross = getStretchedCross(
+                  own = own,
+                  mutual = mutual,
+                  minCross = children.maxOfOrNull { child -> child.minCross } ?: 0,
+                  crossRange = crossRange,
               )
               measureInOrder(
                   stretched,
@@ -3511,6 +3492,43 @@ PR 7, компонент:
                   stretchedCross,
               )
           }
+      }
+
+      // Размер контейнера поперёк строкам переноса не подходит: их высота — по детям без fill, если такие есть.
+      private fun isCrossKnown(own: List<LinearChild>, crossRange: IntRange): Boolean {
+          return if (arrangement.isWrap) {
+              isHorizontal && own.isNotEmpty()
+          } else {
+              crossRange.first == crossRange.last
+          }
+      }
+
+      // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
+      // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
+      private fun findMutual(
+          reserved: List<LinearChild>,
+          stretched: List<LinearChild>,
+          isCrossKnown: Boolean,
+      ): List<LinearChild> {
+          return if (isCrossKnown || stretched.isEmpty()) {
+              emptyList()
+          } else {
+              reserved.filterNot { child -> child.isCrossFill }
+          }
+      }
+
+      private fun getStretchedCross(
+          own: List<LinearChild>,
+          mutual: List<LinearChild>,
+          minCross: Int,
+          crossRange: IntRange,
+      ): Int {
+          val ownCross = if (own.isEmpty()) emptyList() else listOf(LinearLine(own, arrangement).getContentCross())
+          return getStretchedSize(
+              ownCross + mutual.map { child -> child.getContentWidth() },
+              minCross,
+              getLineCrossRange(crossRange),
+          )
       }
 
       // Дети с известной шириной измеряются последними — по точной высоте строки.

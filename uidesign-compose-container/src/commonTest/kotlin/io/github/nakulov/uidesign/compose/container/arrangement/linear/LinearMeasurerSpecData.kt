@@ -22,7 +22,7 @@ import io.github.nakulov.uidesign.compose.core.layout.fillHeight
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
 
-internal fun makeStretchedColumn(): List<ContainerChild> {
+internal fun makeStretchedColumnChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 300, maxHeight = 299), IntSize(width = 80, height = 20)),
         makeChild(
@@ -41,7 +41,7 @@ internal fun makeStretchedColumnPlacement(): ContainerPlacement {
 }
 
 // Ребёнок 80, fill с min 100 и ещё один fill.
-internal fun makeMinColumn(): List<ContainerChild> {
+internal fun makeMinColumnChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 20)),
         makeMinFillChild(),
@@ -61,7 +61,7 @@ internal fun makeMinColumnPlacement(): ContainerPlacement {
 }
 
 // Те же дети в колонке шириной 90: fill с min 100 всё равно получает 100.
-internal fun makeNarrowMinColumn(): List<ContainerChild> {
+internal fun makeNarrowMinColumnChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 90, maxHeight = 300), IntSize(width = 80, height = 20)),
         makeMinFillChild(),
@@ -80,7 +80,7 @@ internal fun makeNarrowMinColumnPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeFixedColumn(): List<ContainerChild> {
+internal fun makeFixedColumnChildren(): List<ContainerChild> {
     return listOf(
         makeChild(
             Layout(width = makeFixed(size = 200), height = makeHug()),
@@ -91,16 +91,11 @@ internal fun makeFixedColumn(): List<ContainerChild> {
 }
 
 internal fun makeFixedColumnPlacement(): ContainerPlacement {
-    return ContainerPlacement(
-        size = IntSize(width = 64, height = 10),
-        offsets = listOf(IntOffset(x = -136, y = 0)),
-    )
+    return ContainerPlacement(size = IntSize(width = 64, height = 10), offsets = listOf(IntOffset(x = -136, y = 0)))
 }
 
-internal fun makeFillColumn(): List<ContainerChild> {
-    return listOf(
-        makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)),
-    )
+internal fun makeFillColumnChildren(): List<ContainerChild> {
+    return listOf(makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)))
 }
 
 internal fun makeFillColumnPlacement(): ContainerPlacement {
@@ -108,7 +103,7 @@ internal fun makeFillColumnPlacement(): ContainerPlacement {
 }
 
 // Фото во всю высоту и кнопка во всю ширину.
-internal fun makePhotoColumn(): List<ContainerChild> {
+internal fun makePhotoColumnChildren(): List<ContainerChild> {
     return listOf(
         makeAskedChild(
             layout = Layout.fillHeight,
@@ -128,7 +123,7 @@ internal fun makePhotoColumnPlacement(): ContainerPlacement {
 }
 
 // У прокрутки нет границы по высоте.
-internal fun makeScrollColumn(): List<ContainerChild> {
+internal fun makeScrollColumnChildren(): List<ContainerChild> {
     return listOf(
         makeChild(
             Layout.fillHeight,
@@ -142,7 +137,7 @@ internal fun makeScrollColumnPlacement(): ContainerPlacement {
     return ContainerPlacement(size = IntSize(width = 20, height = 15), offsets = listOf(IntOffset.Zero))
 }
 
-internal fun makeScrollRow(): List<ContainerChild> {
+internal fun makeScrollRowChildren(): List<ContainerChild> {
     return listOf(
         makeChild(
             Layout(width = makeFixed(size = 20), height = makeFill()),
@@ -157,7 +152,7 @@ internal fun makeScrollRowPlacement(): ContainerPlacement {
 }
 
 // Текст высотой 40 и разделитель fill с min 60.
-internal fun makeMinDividerRow(): List<ContainerChild> {
+internal fun makeMinDividerRowChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 50, height = 40)),
         makeChild(
@@ -176,7 +171,7 @@ internal fun makeMinDividerRowPlacement(): ContainerPlacement {
 }
 
 // Второму ребёнку нужно 100, но осталось 50.
-internal fun makeShrunkRow(): List<ContainerChild> {
+internal fun makeShrunkRowChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 250, height = 10)),
         makeHugChild(Constraints(maxWidth = 50, maxHeight = 300), IntSize(width = 50, height = 10)),
@@ -190,7 +185,7 @@ internal fun makeShrunkRowPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeMaxRow(): List<ContainerChild> {
+internal fun makeMaxRowChildren(): List<ContainerChild> {
     return listOf(
         makeChild(
             Layout(width = makeMaxFill(max = 64), height = makeHug()),
@@ -208,7 +203,7 @@ internal fun makeMaxRowPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeDividerRow(): List<ContainerChild> {
+internal fun makeDividerRowChildren(): List<ContainerChild> {
     return listOf(
         makeFillWidthChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 299, height = 40)),
         makeDivider(height = 40),
@@ -223,7 +218,7 @@ internal fun makeDividerRowPlacement(): ContainerPlacement {
 }
 
 // Текст во всю ширину и кнопка во всю высоту.
-internal fun makeButtonRow(): List<ContainerChild> {
+internal fun makeButtonRowChildren(): List<ContainerChild> {
     return listOf(
         makeFillWidthChild(Constraints(maxWidth = 240, maxHeight = 300), IntSize(width = 240, height = 40)),
         makeSmallButton(),
@@ -237,7 +232,7 @@ internal fun makeButtonRowPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeIconButtonRow(): List<ContainerChild> {
+internal fun makeIconButtonRowChildren(): List<ContainerChild> {
     return listOf(
         makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 24, height = 24)),
         makeFillWidthChild(Constraints(maxWidth = 216, maxHeight = 300), IntSize(width = 216, height = 40)),
@@ -257,7 +252,7 @@ internal fun makeIconButtonRowPlacement(): ContainerPlacement {
 }
 
 // Обеим кнопкам нужно по 200.
-internal fun makeTwoButtonRow(): List<ContainerChild> {
+internal fun makeTwoButtonRowChildren(): List<ContainerChild> {
     return listOf(
         makeFillWidthChild(Constraints(maxWidth = 0, maxHeight = 300), IntSize(width = 0, height = 40)),
         makeLargeButton(width = 200),
@@ -384,7 +379,7 @@ internal fun makeWrapCrossFillPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeWrapButtonRow(): List<ContainerChild> {
+internal fun makeWrapButtonRowChildren(): List<ContainerChild> {
     return listOf(
         makeFillWidthChild(Constraints(maxWidth = 232, maxHeight = 300), IntSize(width = 232, height = 40)),
         makeSmallButton(),
@@ -398,7 +393,7 @@ internal fun makeWrapButtonRowPlacement(): ContainerPlacement {
     )
 }
 
-internal fun makeWrapPhotoColumn(): List<ContainerChild> {
+internal fun makeWrapPhotoColumnChildren(): List<ContainerChild> {
     return listOf(
         makeAskedChild(
             layout = Layout.fillHeight,

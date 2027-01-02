@@ -23,7 +23,7 @@ internal class LinearMeasurer(
         val mainRange = if (isHorizontal) widthRange else heightRange
         val crossRange = if (isHorizontal) heightRange else widthRange
         val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
-        measureByContent(
+        determineContentMain(
             linearChildren,
             mainRange.last,
             crossRange,
@@ -40,7 +40,7 @@ internal class LinearMeasurer(
         )
     }
 
-    private fun measureByContent(
+    private fun determineContentMain(
         children: List<LinearChild>,
         maxMain: Int,
         crossRange: IntRange,
@@ -55,28 +55,20 @@ internal class LinearMeasurer(
             crossRange.last,
         )
         val free = getReducedSpace(ownSpace, own.sumOf { child -> child.mainSize })
-        // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
-        // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
-        // Размер контейнера поперёк строкам переноса не подходит: их высота — по детям без fill, если такие есть.
-        val isCrossKnown = if (arrangement.isWrap) {
-            isHorizontal && own.isNotEmpty()
-        } else {
-            crossRange.first == crossRange.last
-        }
-        val mutual = if (isCrossKnown || stretched.isEmpty()) {
-            emptyList()
-        } else {
-            reserved.filterNot { child -> child.isCrossFill }
-        }
+        val mutual = findMutual(
+            reserved,
+            stretched,
+            isCrossKnown(own, crossRange),
+        )
         if (isHorizontal && mutual.isNotEmpty()) {
             reserveInOrder(stretched, free)
         } else {
             // Размер вдоль оси нужен до деления места, поэтому точного размера строки такие дети не ждут.
-            val ownCross = if (own.isEmpty()) emptyList() else listOf(LinearLine(own, arrangement).getContentCross())
-            val stretchedCross = getStretchedSize(
-                ownCross + mutual.map { child -> child.getContentWidth() },
-                children.maxOfOrNull { child -> child.minCross } ?: 0,
-                getLineCrossRange(crossRange),
+            val stretchedCross = getStretchedCross(
+                own = own,
+                mutual = mutual,
+                minCross = children.maxOfOrNull { child -> child.minCross } ?: 0,
+                crossRange = crossRange,
             )
             measureInOrder(
                 stretched,
@@ -84,6 +76,43 @@ internal class LinearMeasurer(
                 stretchedCross,
             )
         }
+    }
+
+    // Размер контейнера поперёк строкам переноса не подходит: их высота — по детям без fill, если такие есть.
+    private fun isCrossKnown(own: List<LinearChild>, crossRange: IntRange): Boolean {
+        return if (arrangement.isWrap) {
+            isHorizontal && own.isNotEmpty()
+        } else {
+            crossRange.first == crossRange.last
+        }
+    }
+
+    // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
+    // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
+    private fun findMutual(
+        reserved: List<LinearChild>,
+        stretched: List<LinearChild>,
+        isCrossKnown: Boolean,
+    ): List<LinearChild> {
+        return if (isCrossKnown || stretched.isEmpty()) {
+            emptyList()
+        } else {
+            reserved.filterNot { child -> child.isCrossFill }
+        }
+    }
+
+    private fun getStretchedCross(
+        own: List<LinearChild>,
+        mutual: List<LinearChild>,
+        minCross: Int,
+        crossRange: IntRange,
+    ): Int {
+        val ownCross = if (own.isEmpty()) emptyList() else listOf(LinearLine(own, arrangement).getContentCross())
+        return getStretchedSize(
+            ownCross + mutual.map { child -> child.getContentWidth() },
+            minCross,
+            getLineCrossRange(crossRange),
+        )
     }
 
     // Дети с известной шириной измеряются последними — по точной высоте строки.
