@@ -15,6 +15,14 @@ fun makeControl(): Appearance.Control {
     )
 }
 
+fun makeControlWithoutOverlay(): Appearance.Control {
+    return Appearance.Control(
+        default = makeDefaultPlain(),
+        pressed = makePressedPlain(),
+        disabled = makeDisabledPlain(),
+    )
+}
+
 fun makeFocusable(): Appearance.Focusable {
     return Appearance.Focusable(
         default = makeDefaultPlain(),

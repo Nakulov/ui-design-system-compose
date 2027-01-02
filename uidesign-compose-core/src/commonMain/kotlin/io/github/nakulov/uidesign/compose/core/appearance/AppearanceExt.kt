@@ -22,6 +22,22 @@ internal fun Appearance.toPlain(
     }
 }
 
+internal fun Appearance.toPressFeedback(isSelected: Boolean): PressFeedback {
+    return when (this) {
+        is Appearance.Plain -> PressFeedback.Default
+
+        is Appearance.Control -> toPressFeedback()
+
+        is Appearance.Selectable -> {
+            val control = if (isSelected) selected else unselected
+            control.toPressFeedback()
+        }
+
+        // Поле ввода тоже сообщает о нажатиях, но отвечает на них видом focused.
+        is Appearance.Focusable -> PressFeedback.None
+    }
+}
+
 private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): Appearance.Plain {
     return when {
         !isEnabled -> disabled
@@ -31,6 +47,12 @@ private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): 
 
         else -> default
     }
+}
+
+// Цвет и форма — всегда из pressed: сменись они в момент нажатия, волна создалась бы заново и пропала.
+private fun Appearance.Control.toPressFeedback(): PressFeedback {
+    val fill = pressed.overlay ?: return PressFeedback.Default
+    return PressFeedback.Ripple(fill = fill, cornerRadius = pressed.cornerRadius)
 }
 
 private fun Appearance.Focusable.toPlain(isEnabled: Boolean, isFocused: Boolean): Appearance.Plain {
