@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
 import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
 

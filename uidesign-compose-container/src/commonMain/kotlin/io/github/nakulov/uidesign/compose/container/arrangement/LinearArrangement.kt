@@ -1,6 +1,8 @@
 package io.github.nakulov.uidesign.compose.container.arrangement
 
 import androidx.compose.foundation.gestures.Orientation
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 
 internal data class LinearArrangement(
     val orientation: Orientation,

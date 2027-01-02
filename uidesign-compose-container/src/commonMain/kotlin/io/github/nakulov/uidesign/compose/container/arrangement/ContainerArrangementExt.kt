@@ -4,6 +4,10 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.ui.unit.Density
 import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
 import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
+import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.distribution.toAxisDistribution
 
 internal fun ContainerArrangement.Horizontal.toLinearArrangement(density: Density): LinearArrangement {
     return createSingleLineArrangement(

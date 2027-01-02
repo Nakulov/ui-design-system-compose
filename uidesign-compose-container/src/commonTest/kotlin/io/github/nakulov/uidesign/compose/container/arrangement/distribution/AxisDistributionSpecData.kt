@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
 private const val SMALL_CHILD = 20
 private const val LARGE_CHILD = 30

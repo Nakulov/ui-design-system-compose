@@ -1,4 +1,6 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.distribution
+
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 
 internal sealed interface AxisDistribution {
 

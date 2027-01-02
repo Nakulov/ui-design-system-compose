@@ -13,6 +13,8 @@ import io.github.nakulov.uidesign.components.container.definitions.arrangement.C
 import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
 import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
 import io.github.nakulov.uidesign.components.container.definitions.distribution.vertical.ContainerVerticalDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 import io.kotest.core.spec.style.BehaviorSpec
 

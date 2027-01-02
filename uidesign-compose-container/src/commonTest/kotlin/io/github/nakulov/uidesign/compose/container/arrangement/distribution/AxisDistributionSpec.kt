@@ -1,8 +1,9 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 import io.kotest.core.spec.style.BehaviorSpec
 
 class AxisDistributionSpec : BehaviorSpec({

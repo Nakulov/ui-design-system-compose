@@ -47,6 +47,8 @@
 Карта пакетов `uidesign-compose-container`:
 - `io.github.nakulov.uidesign.compose.container` — компонент `ContainerView`
 - `….container.arrangement` — раскладка детей
+- `….container.arrangement.alignment` — выравнивание: положение вдоль оси и по базовой линии
+- `….container.arrangement.distribution` — распределение детей и строк вдоль оси
 - `….container.position` — место закреплённого ребёнка
 - `….container.event` — события контейнера
 - Источник структуры: `docs/project/layout.md` (`LAYOUT-4`)
@@ -70,15 +72,15 @@ PR 1, размер ребёнка по его `layout`:
 PR 2, модель `arrangement` в числах:
 - Изменить: `settings.gradle.kts:97` — подключение модуля
 - Создать: `uidesign-compose-container/build.gradle.kts` — сборка модуля
-- Создать: `container/arrangement/AxisAlignment.kt` — положение вдоль оси
-- Создать: `containerTest/arrangement/AxisAlignmentSpec.kt` — начало, центр, конец
-- Создать: `container/arrangement/AxisDistribution.kt` — распределение вдоль оси
-- Создать: `containerTest/arrangement/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
+- Создать: `container/arrangement/alignment/AxisAlignment.kt` — положение вдоль оси
+- Создать: `containerTest/arrangement/alignment/AxisAlignmentSpec.kt` — начало, центр, конец
+- Создать: `container/arrangement/distribution/AxisDistribution.kt` — распределение вдоль оси
+- Создать: `containerTest/arrangement/distribution/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
 - Создать: `container/arrangement/CreateFillSizes.kt` — деление места между `fill`
 - Создать: `containerTest/arrangement/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt` — `min`, `max`, остаток
 - Создать: `container/arrangement/LinearArrangement.kt` — раскладка строками, одинаковая для обеих осей
-- Создать: `container/arrangement/ContainerHorizontalAlignmentExt.kt`, `ContainerVerticalAlignmentExt.kt`, `ContainerRowAlignmentExt.kt` — перевод выравнивания
-- Создать: `container/arrangement/ContainerHorizontalDistributionExt.kt`, `ContainerVerticalDistributionExt.kt`, `ContainerLineDistributionExt.kt` — перевод распределения
+- Создать: `container/arrangement/alignment/ContainerHorizontalAlignmentExt.kt`, `ContainerVerticalAlignmentExt.kt`, `ContainerRowAlignmentExt.kt` — перевод выравнивания
+- Создать: `container/arrangement/distribution/ContainerHorizontalDistributionExt.kt`, `ContainerVerticalDistributionExt.kt`, `ContainerLineDistributionExt.kt` — перевод распределения
 - Создать: `container/arrangement/ContainerArrangementExt.kt` — перевод `arrangement`; вход: `toLinearArrangement(density): LinearArrangement`, `getContentWidth(widths, density): Int`
 - Создать: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — перевод моделей, ширина по детям
 
@@ -87,8 +89,8 @@ PR 3, место ребёнка на числах:
 - Создать: `containerTest/arrangement/CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` — перенос
 - Создать: `container/arrangement/GetStretchedSize.kt` — размер `fill` по остальным детям
 - Создать: `containerTest/arrangement/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` — `min`, границы контейнера
-- Создать: `container/arrangement/BaselineAlignment.kt` — общая базовая линия
-- Создать: `containerTest/arrangement/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
+- Создать: `container/arrangement/alignment/BaselineAlignment.kt` — общая базовая линия
+- Создать: `containerTest/arrangement/alignment/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
 - Создать: `container/position/AxisPin.kt` — закрепление по одной оси
 - Создать: `container/position/LayoutPinHorizontalExt.kt`, `LayoutPinVerticalExt.kt` — перевод закрепления
 - Создать: `container/position/PinnedArea.kt` — область закрепления; вход: `getConstraints(layout, pinned): Constraints`, `getOffset(pinned, size): IntOffset`
@@ -101,7 +103,7 @@ PR 4, раскладка детей:
 - Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки; вход: `produceSize(children, constraints): IntSize`
 - Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
 - Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
-- Изменить: `container/arrangement/ContainerArrangementExt.kt:8` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком
 - Создать: `containerDesktopTest/arrangement/SceneChild.kt` — ребёнок сцены
@@ -433,10 +435,10 @@ PR 5, компонент:
 ### Задача 3: модуль и распределение вдоль оси
 - Изменить: `settings.gradle.kts:97` — подключение модуля
 - Создать: `uidesign-compose-container/build.gradle.kts` — сборка модуля
-- Создать: `container/arrangement/AxisAlignment.kt` — положение вдоль оси
-- Создать: `containerTest/arrangement/AxisAlignmentSpec.kt` — начало, центр, конец
-- Создать: `container/arrangement/AxisDistribution.kt` — места детей вдоль оси
-- Создать: `containerTest/arrangement/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
+- Создать: `container/arrangement/alignment/AxisAlignment.kt` — положение вдоль оси
+- Создать: `containerTest/arrangement/alignment/AxisAlignmentSpec.kt` — начало, центр, конец
+- Создать: `container/arrangement/distribution/AxisDistribution.kt` — места детей вдоль оси
+- Создать: `containerTest/arrangement/distribution/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
 
 - [x] 1. Тест: модуль, положение, `packed` и `spaceBetween`.
   В `settings.gradle.kts` после `include(":uidesign-compose-core")` добавить:
@@ -462,9 +464,9 @@ PR 5, компонент:
       coverageMinBound = 100
   }
   ```
-  Файл `containerTest/arrangement/AxisAlignmentSpec.kt`:
+  Файл `containerTest/arrangement/alignment/AxisAlignmentSpec.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldReturnTest
@@ -506,9 +508,9 @@ PR 5, компонент:
       }
   })
   ```
-  Файл `containerTest/arrangement/AxisDistributionSpecData.kt`:
+  Файл `containerTest/arrangement/distribution/AxisDistributionSpecData.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
   private const val SMALL_CHILD = 20
   private const val LARGE_CHILD = 30
@@ -552,13 +554,14 @@ PR 5, компонент:
       )
   }
   ```
-  Файл `containerTest/arrangement/AxisDistributionSpec.kt`:
+  Файл `containerTest/arrangement/distribution/AxisDistributionSpec.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
   import io.kotest.core.spec.style.BehaviorSpec
 
   class AxisDistributionSpec : BehaviorSpec({
@@ -652,9 +655,9 @@ PR 5, компонент:
   })
   ```
 - [x] 2. Минимальный код: положение и распределение.
-  Файл `container/arrangement/AxisAlignment.kt`:
+  Файл `container/arrangement/alignment/AxisAlignment.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   internal enum class AxisAlignment {
       Start,
@@ -671,9 +674,11 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/AxisDistribution.kt`:
+  Файл `container/arrangement/distribution/AxisDistribution.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
+
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 
   internal sealed interface AxisDistribution {
 
@@ -868,8 +873,8 @@ PR 5, компонент:
 
 ### Задача 5: модели `arrangement` переводятся в `LinearArrangement`
 - Создать: `container/arrangement/LinearArrangement.kt` — раскладка строками
-- Создать: `container/arrangement/ContainerHorizontalAlignmentExt.kt`, `ContainerVerticalAlignmentExt.kt`, `ContainerRowAlignmentExt.kt` — выравнивание
-- Создать: `container/arrangement/ContainerHorizontalDistributionExt.kt`, `ContainerVerticalDistributionExt.kt`, `ContainerLineDistributionExt.kt` — распределение
+- Создать: `container/arrangement/alignment/ContainerHorizontalAlignmentExt.kt`, `ContainerVerticalAlignmentExt.kt`, `ContainerRowAlignmentExt.kt` — выравнивание
+- Создать: `container/arrangement/distribution/ContainerHorizontalDistributionExt.kt`, `ContainerVerticalDistributionExt.kt`, `ContainerLineDistributionExt.kt` — распределение
 - Создать: `container/arrangement/ContainerArrangementExt.kt` — четыре раскладки, ширина по детям
 - Создать: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — перевод моделей, ширина по детям
 
@@ -953,6 +958,8 @@ PR 5, компонент:
   import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
   import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
   import io.github.nakulov.uidesign.components.container.definitions.distribution.vertical.ContainerVerticalDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
   import io.github.nakulov.uidesign.foundation.spacing.Spacing
   import io.kotest.core.spec.style.BehaviorSpec
 
@@ -1111,6 +1118,8 @@ PR 5, компонент:
   package io.github.nakulov.uidesign.compose.container.arrangement
 
   import androidx.compose.foundation.gestures.Orientation
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 
   internal data class LinearArrangement(
       val orientation: Orientation,
@@ -1121,9 +1130,9 @@ PR 5, компонент:
       val lineDistribution: AxisDistribution,
   )
   ```
-  Файл `container/arrangement/ContainerHorizontalAlignmentExt.kt`:
+  Файл `container/arrangement/alignment/ContainerHorizontalAlignmentExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
 
@@ -1135,9 +1144,9 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerVerticalAlignmentExt.kt`:
+  Файл `container/arrangement/alignment/ContainerVerticalAlignmentExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerVerticalAlignment
 
@@ -1149,9 +1158,9 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerRowAlignmentExt.kt`:
+  Файл `container/arrangement/alignment/ContainerRowAlignmentExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
 
@@ -1166,12 +1175,13 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerHorizontalDistributionExt.kt`:
+  Файл `container/arrangement/distribution/ContainerHorizontalDistributionExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
   import androidx.compose.ui.unit.Density
   import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
   import io.github.nakulov.uidesign.compose.core.spacing.toPx
 
   internal fun ContainerHorizontalDistribution.toAxisDistribution(density: Density): AxisDistribution {
@@ -1185,12 +1195,13 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerVerticalDistributionExt.kt`:
+  Файл `container/arrangement/distribution/ContainerVerticalDistributionExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
   import androidx.compose.ui.unit.Density
   import io.github.nakulov.uidesign.components.container.definitions.distribution.vertical.ContainerVerticalDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
   import io.github.nakulov.uidesign.compose.core.spacing.toPx
 
   internal fun ContainerVerticalDistribution.toAxisDistribution(density: Density): AxisDistribution {
@@ -1204,12 +1215,13 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerLineDistributionExt.kt`:
+  Файл `container/arrangement/distribution/ContainerLineDistributionExt.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.distribution
 
   import androidx.compose.ui.unit.Density
   import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
   import io.github.nakulov.uidesign.compose.core.spacing.toPx
 
   // Положение группы строк задаёт alignment контейнера: своего у распределения строк нет.
@@ -1231,6 +1243,10 @@ PR 5, компонент:
   import androidx.compose.ui.unit.Density
   import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
   import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.toAxisDistribution
 
   internal fun ContainerArrangement.Horizontal.toLinearArrangement(density: Density): LinearArrangement {
       return createSingleLineArrangement(
@@ -1529,13 +1545,13 @@ PR 5, компонент:
 - [ ] 5. Коммит — тест и код вместе
 
 ### Задача 8: общая базовая линия
-- Создать: `container/arrangement/BaselineAlignment.kt` — высота строки и место ребёнка по линии
-- Создать: `containerTest/arrangement/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
+- Создать: `container/arrangement/alignment/BaselineAlignment.kt` — высота строки и место ребёнка по линии
+- Создать: `containerTest/arrangement/alignment/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
 
 - [ ] 1. Тест: текст с заголовком, текст с картинкой, детей нет.
-  Файл `containerTest/arrangement/BaselineAlignmentSpecData.kt`:
+  Файл `containerTest/arrangement/alignment/BaselineAlignmentSpecData.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   private const val TEXT_SIZE = 20
   private const val TEXT_BASELINE = 15
@@ -1555,9 +1571,9 @@ PR 5, компонент:
       return BaselineAlignment(sizes = emptyList(), baselines = emptyList())
   }
   ```
-  Файл `containerTest/arrangement/BaselineAlignmentSpec.kt`:
+  Файл `containerTest/arrangement/alignment/BaselineAlignmentSpec.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldReturnTest
@@ -1607,9 +1623,9 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: линия по самой высокой части над ней. Файл `container/arrangement/BaselineAlignment.kt`:
+- [ ] 2. Минимальный код: линия по самой высокой части над ней. Файл `container/arrangement/alignment/BaselineAlignment.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
   internal class BaselineAlignment(
       private val sizes: List<Int>,
@@ -2016,7 +2032,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки
 - Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
 - Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
-- Изменить: `container/arrangement/ContainerArrangementExt.kt:8` — `createMeasurer`
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — `createMeasurer`
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком, ответ о ширине
 - Создать: `containerDesktopTest/arrangement/SceneChild.kt`, `ContainerScene.kt` — сцена
@@ -3336,6 +3352,9 @@ PR 5, компонент:
   package io.github.nakulov.uidesign.compose.container.arrangement
 
   import androidx.compose.ui.unit.Constraints
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.BaselineAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 
   internal class LinearLine(
       private val children: List<LinearChild>,
@@ -3434,6 +3453,7 @@ PR 5, компонент:
   import androidx.compose.foundation.gestures.Orientation
   import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 
   internal class LinearMeasurer(
       private val arrangement: LinearArrangement,
@@ -3601,6 +3621,7 @@ PR 5, компонент:
   import androidx.compose.ui.unit.IntOffset
   import androidx.compose.ui.unit.IntSize
   import androidx.compose.ui.unit.constrain
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
   import io.github.nakulov.uidesign.compose.core.layout.isFill
   import io.github.nakulov.uidesign.core.layout.Layout
 
