@@ -12,13 +12,18 @@ import io.github.nakulov.uidesign.compose.core.elevation.makeShadow
 import io.github.nakulov.uidesign.core.appearance.Appearance
 
 /**
- * Применяет вид [appearance] для текущего состояния компонента: тень, фон, наложение, обводку и обрезку.
+ * Применяет вид [appearance] для текущего состояния компонента: тень, фон, отклик на нажатие, наложение, обводку
+ * и обрезку.
  *
  * Отступы добавляются после него: фон и обрезка идут по границе компонента, а не по отступам.
  *
- * [interactionSource] — источник нажатия и фокуса, тот же, что у `clickable` или поля ввода; `null` — компонент
- * не нажимается и не получает фокус. Источник создаётся один раз: после подмены во время нажатия компонент
- * может остаться нажатым до следующего касания.
+ * [interactionSource] — источник нажатия и фокуса, тот же, что у `makeEvents` или поля ввода; `null` — компонент
+ * не нажимается и не получает фокус, отклика на нажатие нет. Источник создаётся один раз: после подмены во время
+ * нажатия компонент может остаться нажатым до следующего касания.
+ *
+ * Отклик на нажатие у `Control` и `Selectable` — волна цвета `pressed.overlay`, у `Focusable` его нет. У `Plain`
+ * и там, где `pressed.overlay` не задан, — `LocalIndication`: его задаёт приложение, иначе Compose рисует серый
+ * прямоугольник. По скруглению `LocalIndication` обрезается, только если включён `isClip`.
  */
 @Composable
 public fun Modifier.makeAppearance(
@@ -37,7 +42,11 @@ public fun Modifier.makeAppearance(
         isPressed = isPressed,
         isFocused = isFocused,
     )
-    return makePlain(plain)
+    val plainModifier = makePlain(plain)
+    // Отклик — после clip: рисуется поверх содержимого, под наложением и обводкой, и обрезается вместе с содержимым.
+    return interactionSource?.let { source ->
+        plainModifier.makePressFeedback(appearance.toPressFeedback(isSelected), source)
+    } ?: plainModifier
 }
 
 @Composable

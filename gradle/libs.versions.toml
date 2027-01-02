@@ -20,6 +20,7 @@ kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", ve
 
 # Library
 compose-foundation-layout = { module = "org.jetbrains.compose.foundation:foundation-layout", version.ref = "compose-multiplatform" }
+compose-material-ripple = { module = "org.jetbrains.compose.material:material-ripple", version.ref = "compose-multiplatform" }
 uidesign-models ={ module = "io.github.nakulov:uidesign-models", version.ref = "uidesign" }
 
 # Sample
