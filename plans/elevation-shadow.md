@@ -74,8 +74,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компонент получает тень вызовом `makeShadow`
   - [x] Задача 1: Расчёт параметров тени
-  - [ ] Задача 2: Отрисовка тени снаружи компонента
-  - [ ] Приёмка
+  - [x] Задача 2: Отрисовка тени снаружи компонента
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - посмотреть тень на Android и десктопе с первым компонентом
@@ -211,8 +211,8 @@ private fun ElevationStyle.getShadowRadius(density: Density): Dp {
 ### Задача 2: Отрисовка тени снаружи компонента
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationModifierExt.kt` — отрисовка тени снаружи формы
 
-- [ ] 1. Тест: не применим — функция `@Composable`, Compose не тестируем (`KT-TEST-7`, `docs/project/deviations.md`); условия и расчёт проверены в задаче 1
-- [ ] 2. Минимальный код: `makeShadow`
+- [x] 1. Тест: не применим — функция `@Composable`, Compose не тестируем (`KT-TEST-7`, `docs/project/deviations.md`); условия и расчёт проверены в задаче 1
+- [x] 2. Минимальный код: `makeShadow`
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.elevation
@@ -271,14 +271,14 @@ public fun Modifier.makeShadow(elevation: Elevation, shape: Shape): Modifier {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: `task commit --message-file <файл>`, первая строка — «Тень рисуется снаружи компонента вызовом makeShadow»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: `task commit --message-file <файл>`, первая строка — «Тень рисуется снаружи компонента вызовом makeShadow»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `Modifier.makeShadow(elevation, shape)` доступен компонентам
-- [ ] Крайние случаи обработаны: прозрачный цвет, `spread` больше компонента, `blur` меньше 1 px — случаи `ElevationStyleExtSpec`
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `Modifier.makeShadow(elevation, shape)` доступен компонентам
+- [x] Крайние случаи обработаны: прозрачный цвет, `spread` больше компонента, `blur` меньше 1 px — случаи `ElevationStyleExtSpec`
+- [x] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - Совпадает ли размытие с самой Figma: формула опирается на данные Bjango — пользователь, если пришлёт PNG тени `xl` — не блокирует работу
