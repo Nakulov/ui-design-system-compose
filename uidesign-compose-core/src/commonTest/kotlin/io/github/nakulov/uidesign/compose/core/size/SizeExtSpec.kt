@@ -2,7 +2,6 @@ package io.github.nakulov.uidesign.compose.core.size
 
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -20,7 +19,23 @@ class SizeExtSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(expected = 64, options = TestOptions(name = "размер в пикселях")) {
-        Size.M.toPx(Density(density = 2f))
+    withGivens(
+        nameFn = { case -> "размер в пикселях: ${case.arg1}" },
+        case(
+            arg1 = "целое число пикселей",
+            arg2 = Size.M,
+            arg3 = 2f,
+            arg4 = 64,
+        ),
+        case(
+            arg1 = "7,875 — округление вверх",
+            arg2 = Size.Custom(value = 3),
+            arg3 = 2.625f,
+            arg4 = 8,
+        ),
+    ) { _, size, density, expected ->
+        shouldReturnTest(expected) {
+            size.toPx(Density(density))
+        }
     }
 })

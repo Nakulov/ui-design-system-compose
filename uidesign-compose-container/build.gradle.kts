@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.uidesignComposeCore)
+            api(libs.uidesign.renderers)
         }
     }
 }

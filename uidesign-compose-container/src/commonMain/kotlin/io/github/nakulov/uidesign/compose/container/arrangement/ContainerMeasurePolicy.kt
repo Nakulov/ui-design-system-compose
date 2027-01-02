@@ -124,11 +124,12 @@ internal class ContainerMeasurePolicy(
     }
 
     private fun createTextLines(offsets: List<Pair<ContainerChild, IntOffset>>): Map<AlignmentLine, Int> {
-        val lines = offsets.mapNotNull { (child, offset) ->
+        // Контракт: «по базовой линии своего первого текста» — первого по порядку детей, а не самого верхнего.
+        val line = offsets.firstNotNullOfOrNull { (child, offset) ->
             child.findTextBaseline()
                 ?.let { baseline -> offset.y + baseline }
         }
-        return mapOf(FirstBaseline to (lines.minOrNull() ?: AlignmentLine.Unspecified))
+        return mapOf(FirstBaseline to (line ?: AlignmentLine.Unspecified))
     }
 
     private fun isPinned(measurable: IntrinsicMeasurable): Boolean {

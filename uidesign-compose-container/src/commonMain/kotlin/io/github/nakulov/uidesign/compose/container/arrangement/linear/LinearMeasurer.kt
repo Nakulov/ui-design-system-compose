@@ -23,7 +23,7 @@ internal class LinearMeasurer(
         val mainRange = if (isHorizontal) widthRange else heightRange
         val crossRange = if (isHorizontal) heightRange else widthRange
         val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
-        determineContentMain(
+        measureBeforeLines(
             linearChildren,
             mainRange.last,
             crossRange,
@@ -40,7 +40,9 @@ internal class LinearMeasurer(
         )
     }
 
-    private fun determineContentMain(
+    // Разбить детей на строки можно, только когда известен их размер вдоль оси. Кого измерить ещё рано, тому место
+    // резервируется: второй раз измерить ребёнка Compose не даёт.
+    private fun measureBeforeLines(
         children: List<LinearChild>,
         maxMain: Int,
         crossRange: IntRange,

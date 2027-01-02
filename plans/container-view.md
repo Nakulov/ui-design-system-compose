@@ -141,6 +141,8 @@ PR 7, компонент:
 - Изменить: `gradle/libs.versions.toml:24` — библиотека `uidesign-renderers`
 - Изменить: `uidesign-compose-container/build.gradle.kts:8` — зависимость от `uidesign-renderers`
 - Создать: `container/ContainerView.kt` — компонент; вход: `ContainerView(component, renderers, modifier, interactionConsumer)`
+- Удалить: `container/arrangement/distribution/ContainerLineDistributionExt.kt` — расширение знало о контейнере (`ARCH-3`)
+- Изменить: `container/arrangement/ContainerArrangementExt.kt` — распределение строк собирает `createLineDistribution`: здесь известны и `lineDistribution`, и `alignment` (код задачи 5 ниже — прежний)
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -155,7 +157,7 @@ PR 7, компонент:
   - контейнер заранее спрашивает ширину ребёнка, когда один ребёнок `fill` по ширине, другой `fill` по высоте с шириной `hug`, а размер контейнера не задан. Таким детям для измерения нужен размер друг друга, а второй раз измерить ребёнка Compose не даёт. Остальные случаи идут без вопроса. В груминге: «intrinsic-размеры не используем»; изменено при плане, согласовано 2027-01-02
   - на вопрос о ширине контейнер отвечает коротко: сумма ширин детей с промежутками или самая большая. Ответ Compose по умолчанию раскладывает всех детей заново, и работа удваивается с каждым уровнем вложенности (опыт, 4 уровня: 4 обращения к самому глубокому ребёнку вместо 14)
   - `min` сильнее места: контейнер `hug` растёт до `min`, а если его размер задан и меньше, ребёнок выходит за край, как `fixed`. Так же ведёт себя `min` вдоль оси; согласовано 2027-01-02
-  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже, а «текста нет» у вложенного контейнера принимает за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам — по детям в потоке. Опыт: текст под фото с закреплённой меткой, заголовок рядом вставал на 43 вместо 38
+  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже, а «текста нет» у вложенного контейнера принимает за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам — по первому по порядку ребёнку в потоке, у которого есть текст: контракт говорит «по базовой линии своего первого текста». Опыт: текст под фото с закреплённой меткой, заголовок рядом вставал на 43 вместо 38
   - граница: ленивый список и `BoxWithConstraints` о ширине не отвечают, Compose завершается ошибкой. Им задают ширину; написано в KDoc `ContainerView`, проверяется вручную
   - граница: при переносе ребёнок `hug` × `fill` поперёк берёт размер самого большого ребёнка из всех строк, а не из своей. Строки известны только после его измерения. В `horizontalWrap` высота соседей `fill` по ширине при этом не в счёт. Детей без `fill` нет — спрашивается ширина, как в строке без переноса, и ребёнок получает высоту своей строки
   - порядок измерения уточнён при плане. В груминге: «без `fill` → `fill` вдоль → `fill` поперёк». В нём разделитель `fixed` × `fill` рядом с `fill` вдоль строки не учитывался бы при делении места, и строка вышла бы за край. Теперь известный размер вдоль оси (`fixed`, `min`, спрошенная ширина) резервируется заранее
@@ -214,9 +216,9 @@ PR 7, компонент:
   - [x] Задача 14: раскладка целиком
   - [x] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
-  - [ ] Задача 15: событие контейнера становится `ContainerInteraction`
-  - [ ] Задача 16: `ContainerView`
-  - [ ] Приёмка
+  - [x] Задача 15: событие контейнера становится `ContainerInteraction`
+  - [x] Задача 16: `ContainerView`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов): нет
 
@@ -3440,7 +3442,7 @@ PR 7, компонент:
           val mainRange = if (isHorizontal) widthRange else heightRange
           val crossRange = if (isHorizontal) heightRange else widthRange
           val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
-          determineContentMain(
+          measureBeforeLines(
               linearChildren,
               mainRange.last,
               crossRange,
@@ -3457,7 +3459,9 @@ PR 7, компонент:
           )
       }
 
-      private fun determineContentMain(
+      // Разбить детей на строки можно, только когда известен их размер вдоль оси. Кого измерить ещё рано, тому место
+      // резервируется: второй раз измерить ребёнка Compose не даёт.
+      private fun measureBeforeLines(
           children: List<LinearChild>,
           maxMain: Int,
           crossRange: IntRange,
@@ -4392,11 +4396,12 @@ PR 7, компонент:
       }
 
       private fun createTextLines(offsets: List<Pair<ContainerChild, IntOffset>>): Map<AlignmentLine, Int> {
-          val lines = offsets.mapNotNull { (child, offset) ->
+          // Контракт: «по базовой линии своего первого текста» — первого по порядку детей, а не самого верхнего.
+          val line = offsets.firstNotNullOfOrNull { (child, offset) ->
               child.findTextBaseline()
                   ?.let { baseline -> offset.y + baseline }
           }
-          return mapOf(FirstBaseline to (lines.minOrNull() ?: AlignmentLine.Unspecified))
+          return mapOf(FirstBaseline to (line ?: AlignmentLine.Unspecified))
       }
 
       private fun isPinned(measurable: IntrinsicMeasurable): Boolean {
@@ -4422,7 +4427,7 @@ PR 7, компонент:
 - Создать: `container/event/CreateContainerEventConsumer.kt` — получатель событий контейнера
 - Создать: `containerTest/event/CreateContainerEventConsumerSpec.kt` — `Click`, `LongPress`
 
-- [ ] 1. Тест: оба события. Файл `containerTest/event/CreateContainerEventConsumerSpec.kt`:
+- [x] 1. Тест: оба события. Файл `containerTest/event/CreateContainerEventConsumerSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.event
 
@@ -4464,7 +4469,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: перевод события.
+- [x] 2. Минимальный код: перевод события.
   Файл `container/event/ContainerEventExt.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.event
@@ -4491,9 +4496,9 @@ PR 7, компонент:
       return { event -> interactionConsumer(event.toInteraction()) }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateContainerEventConsumerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateContainerEventConsumerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 16: `ContainerView`
 - Изменить: `gradle/libs.versions.toml:24` — библиотека `uidesign-renderers`
@@ -4502,7 +4507,7 @@ PR 7, компонент:
 
 Тест: не применим — `@Composable` не входит в покрытие (`docs/project/deviations.md`, `KT-TEST-7`), расчёты и события проверены в задачах 3–15. Вид и нажатия — ручная проверка в приёмке.
 
-- [ ] 1. Код: зависимость и компонент.
+- [x] 1. Код: зависимость и компонент.
   В `gradle/libs.versions.toml` после строки `uidesign-models` раздела `[libraries]` добавить:
   ```toml
   uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
@@ -4579,25 +4584,25 @@ PR 7, компонент:
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check :uidesign-compose-container:check --parallel` — `BUILD SUCCESSFUL`, порог покрытия 100 в обоих модулях
-- [ ] Тестов на Compose в модуле нет: `git grep -nE 'ImageComposeScene|runComposeUiTest' -- uidesign-compose-container` ничего не выводит, папки `uidesign-compose-container/src/desktopTest` нет
-- [ ] Крайние случаи обработаны: у модели нет детей, у ребёнка нет `id`
-- [ ] Ручная проверка до PR, временный код в репозиторий не попадает. Собрать `Container` по образцу `ContainerProductCardSample.json` из `ui-design-system`: фото, название и цена — вложенные `Container` с разным фоном, крестик — `Container` с `click` и `pinned` справа сверху. `ComponentRenderers` — временный, его `Container` вызывает `ContainerView`
+- [x] Запустить `./gradlew :uidesign-compose-core:check :uidesign-compose-container:check --parallel` — `BUILD SUCCESSFUL`, порог покрытия 100 в обоих модулях
+- [x] Тестов на Compose в модуле нет: `git grep -nE 'ImageComposeScene|runComposeUiTest' -- uidesign-compose-container` ничего не выводит, папки `uidesign-compose-container/src/desktopTest` нет
+- [x] Крайние случаи обработаны: у модели нет детей, у ребёнка нет `id`
+- [x] Ручная проверка до PR, временный код в репозиторий не попадает. Собрать `Container` по образцу `ContainerProductCardSample.json` из `ui-design-system`: фото, название и цена — вложенные `Container` с разным фоном, крестик — `Container` с `click` и `pinned` справа сверху. `ComponentRenderers` — временный, его `Container` вызывает `ContainerView` — ✋ вручную: не автоматизируется, проверяет человек
   - на десктопе и на Android фото, название и цена стоят в колонке, крестик — в правом верхнем углу
   - нажатие на крестик — приходит только его событие, нажатие на карточку — событие карточки
   - на Android волна от нажатия расходится от пальца и не выходит за скруглённые углы (осталось от #50)
-- [ ] Ручная проверка на десктопе — то, что зависит от самого Compose. `ComponentRenderers` — тот же временный
+- [x] Ручная проверка на десктопе — то, что зависит от самого Compose. `ComponentRenderers` — тот же временный — ✋ вручную: не автоматизируется, проверяет человек
   - письмо справа налево (`LocalLayoutDirection provides LayoutDirection.Rtl`): строка начинается справа, крестик с `pinned` у конца — слева
   - контейнер внутри `verticalScroll`: ребёнок с высотой `fill` занимает высоту по содержимому, ошибки нет
   - колонка `hug` с `LazyColumn` по содержимому рисуется. `LazyRow` с высотой `fill` и шириной `fixed` рядом с текстом `fill` по ширине рисуется, с шириной `hug` — Compose завершается ошибкой, как написано в KDoc
   - строка с `baseline`, текст и карточка: картинка, под ней такой же текст, в углу метка с `pinned`. Тексты стоят на одной линии, метка её не сбивает. Карточка без текста под картинкой стоит на линии нижним краем
   - то же, но картинка с меткой — отдельный контейнер внутри карточки: тексты по-прежнему на одной линии
   - строка: текст `fill` по ширине и вложенная строка `fill` по высоте с двумя детьми и крестиком `pinned`. Вложенная строка шириной по детям, крестик её не расширяет
-- [ ] Критерии цели из «Обзора» — по пунктам
+- [x] Критерии цели из «Обзора» — по пунктам — ✋ вручную: проверка глазами и нажатие на ребёнка не автоматизируются, проверяет человек; остальные пункты подтверждены спеками и `check`
 
 ## Открыто
 Нет.

@@ -185,6 +185,21 @@ internal fun makeShrunkRowPlacement(): ContainerPlacement {
     )
 }
 
+// Промежуток 8: второму ребёнку нужно 100, но осталось 92.
+internal fun makeSpacedRowChildren(): List<ContainerChild> {
+    return listOf(
+        makeHugChild(Constraints(maxWidth = 292, maxHeight = 300), IntSize(width = 200, height = 10)),
+        makeHugChild(Constraints(maxWidth = 92, maxHeight = 300), IntSize(width = 92, height = 10)),
+    )
+}
+
+internal fun makeSpacedRowPlacement(): ContainerPlacement {
+    return ContainerPlacement(
+        size = IntSize(width = 300, height = 10),
+        offsets = listOf(IntOffset.Zero, IntOffset(x = 208, y = 0)),
+    )
+}
+
 internal fun makeMaxRowChildren(): List<ContainerChild> {
     return listOf(
         makeChild(
@@ -268,6 +283,25 @@ internal fun makeTwoButtonRowPlacement(): ContainerPlacement {
             IntOffset.Zero,
             IntOffset(x = 200, y = 0),
         ),
+    )
+}
+
+// Высота строки — 100. Кнопка на вопрос о ширине не отвечает.
+internal fun makeFixedHeightRowChildren(): List<ContainerChild> {
+    return listOf(
+        makeFillWidthChild(Constraints(maxWidth = 240, maxHeight = 100), IntSize(width = 240, height = 40)),
+        makeChild(
+            Layout.fillHeight,
+            Constraints(maxWidth = 300, maxHeight = 100),
+            IntSize(width = 60, height = 100),
+        ),
+    )
+}
+
+internal fun makeFixedHeightRowPlacement(): ContainerPlacement {
+    return ContainerPlacement(
+        size = IntSize(width = 300, height = 100),
+        offsets = listOf(IntOffset.Zero, IntOffset(x = 240, y = 0)),
     )
 }
 
@@ -393,6 +427,64 @@ internal fun makeWrapButtonRowPlacement(): ContainerPlacement {
     )
 }
 
+// Иконка, текст fill и кнопка во всю высоту, которая на вопрос о ширине не отвечает.
+internal fun makeWrapIconButtonRowChildren(): List<ContainerChild> {
+    return listOf(
+        makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 40, height = 30)),
+        makeFillWidthChild(Constraints(maxWidth = 184, maxHeight = 300), IntSize(width = 184, height = 20)),
+        makeChild(
+            Layout.fillHeight,
+            Constraints(maxWidth = 300, maxHeight = 30),
+            IntSize(width = 60, height = 30),
+        ),
+    )
+}
+
+internal fun makeWrapIconButtonRowPlacement(): ContainerPlacement {
+    return ContainerPlacement(
+        size = IntSize(width = 300, height = 30),
+        offsets = listOf(
+            IntOffset.Zero,
+            IntOffset(x = 48, y = 0),
+            IntOffset(x = 240, y = 0),
+        ),
+    )
+}
+
+// Две строки: в первой линия текста на 15, во второй — на 30.
+internal fun makeWrapBaselineChildren(): List<ContainerChild> {
+    return listOf(
+        makeTextChild(
+            Constraints(maxWidth = 300, maxHeight = 300),
+            IntSize(width = 200, height = 20),
+            baseline = 15,
+        ),
+        makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 10)),
+        makeTextChild(
+            Constraints(maxWidth = 300, maxHeight = 300),
+            IntSize(width = 200, height = 20),
+            baseline = 10,
+        ),
+        makeTextChild(
+            Constraints(maxWidth = 300, maxHeight = 300),
+            IntSize(width = 60, height = 40),
+            baseline = 30,
+        ),
+    )
+}
+
+internal fun makeWrapBaselinePlacement(): ContainerPlacement {
+    return ContainerPlacement(
+        size = IntSize(width = 288, height = 60),
+        offsets = listOf(
+            IntOffset.Zero,
+            IntOffset(x = 208, y = 5),
+            IntOffset(x = 0, y = 40),
+            IntOffset(x = 208, y = 20),
+        ),
+    )
+}
+
 internal fun makeWrapPhotoColumnChildren(): List<ContainerChild> {
     return listOf(
         makeAskedChild(
@@ -448,11 +540,15 @@ internal fun makeWrapColumnPlacement(): ContainerPlacement {
 }
 
 internal fun makeRow(): LinearArrangement {
-    return makeSingleRow(isBaseline = false)
+    return makeSingleRow(isBaseline = false, gap = 0)
+}
+
+internal fun makeSpacedRow(): LinearArrangement {
+    return makeSingleRow(isBaseline = false, gap = 8)
 }
 
 internal fun makeBaselineRow(): LinearArrangement {
-    return makeSingleRow(isBaseline = true)
+    return makeSingleRow(isBaseline = true, gap = 0)
 }
 
 internal fun makeColumn(alignment: AxisAlignment): LinearArrangement {
@@ -467,14 +563,11 @@ internal fun makeColumn(alignment: AxisAlignment): LinearArrangement {
 }
 
 internal fun makeWrapRow(lineDistribution: AxisDistribution): LinearArrangement {
-    return LinearArrangement(
-        orientation = Orientation.Horizontal,
-        isWrap = true,
-        isBaseline = false,
-        alignment = AxisAlignment.Start,
-        distribution = makeStartDistribution(gap = 8),
-        lineDistribution = lineDistribution,
-    )
+    return makeMultilineRow(isBaseline = false, lineDistribution = lineDistribution)
+}
+
+internal fun makeBaselineWrapRow(): LinearArrangement {
+    return makeMultilineRow(isBaseline = true, lineDistribution = makeStartDistribution(gap = 0))
 }
 
 internal fun makeWrapColumn(): LinearArrangement {
@@ -488,14 +581,25 @@ internal fun makeWrapColumn(): LinearArrangement {
     )
 }
 
-private fun makeSingleRow(isBaseline: Boolean): LinearArrangement {
+private fun makeSingleRow(isBaseline: Boolean, gap: Int): LinearArrangement {
     return LinearArrangement(
         orientation = Orientation.Horizontal,
         isWrap = false,
         isBaseline = isBaseline,
         alignment = AxisAlignment.Start,
-        distribution = makeStartDistribution(gap = 0),
+        distribution = makeStartDistribution(gap),
         lineDistribution = makeStartDistribution(gap = 0),
+    )
+}
+
+private fun makeMultilineRow(isBaseline: Boolean, lineDistribution: AxisDistribution): LinearArrangement {
+    return LinearArrangement(
+        orientation = Orientation.Horizontal,
+        isWrap = true,
+        isBaseline = isBaseline,
+        alignment = AxisAlignment.Start,
+        distribution = makeStartDistribution(gap = 8),
+        lineDistribution = lineDistribution,
     )
 }
 

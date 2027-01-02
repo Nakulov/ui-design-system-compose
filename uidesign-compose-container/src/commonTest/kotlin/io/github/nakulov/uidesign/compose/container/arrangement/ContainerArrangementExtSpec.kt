@@ -126,25 +126,38 @@ class ContainerArrangementExtSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(
-        expected = LinearArrangement(
-            orientation = Orientation.Horizontal,
-            isWrap = true,
-            isBaseline = false,
-            alignment = AxisAlignment.End,
-            distribution = AxisDistribution.Packed(gap = 16, position = AxisAlignment.Start),
-            lineDistribution = AxisDistribution.Packed(gap = 8, position = AxisAlignment.End),
+    withGivens(
+        nameFn = { case -> "horizontalWrap, положение строк — из alignment: ${case.arg1}" },
+        case(
+            arg1 = ContainerRowAlignment.Bottom,
+            arg2 = AxisAlignment.End,
+            arg3 = false,
         ),
-        options = TestOptions(name = "horizontalWrap: положение строк — из alignment"),
-    ) {
-        ContainerArrangement.HorizontalWrap(
-            alignment = ContainerRowAlignment.Bottom,
-            distribution = ContainerHorizontalDistribution.Packed(
-                gap = Spacing.S,
-                position = ContainerHorizontalAlignment.Start,
+        case(
+            arg1 = ContainerRowAlignment.Baseline,
+            arg2 = AxisAlignment.Start,
+            arg3 = true,
+        ),
+    ) { rowAlignment, alignment, isBaseline ->
+        shouldReturnTest(
+            expected = LinearArrangement(
+                orientation = Orientation.Horizontal,
+                isWrap = true,
+                isBaseline = isBaseline,
+                alignment = alignment,
+                distribution = AxisDistribution.Packed(gap = 16, position = AxisAlignment.Start),
+                lineDistribution = AxisDistribution.Packed(gap = 8, position = alignment),
             ),
-            lineDistribution = ContainerLineDistribution.Packed(gap = Spacing.Xs),
-        ).toLinearArrangement(density)
+        ) {
+            ContainerArrangement.HorizontalWrap(
+                alignment = rowAlignment,
+                distribution = ContainerHorizontalDistribution.Packed(
+                    gap = Spacing.S,
+                    position = ContainerHorizontalAlignment.Start,
+                ),
+                lineDistribution = ContainerLineDistribution.Packed(gap = Spacing.Xs),
+            ).toLinearArrangement(density)
+        }
     }
 
     shouldReturnTest(

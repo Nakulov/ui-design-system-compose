@@ -1,11 +1,13 @@
 package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
 import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFill
 import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMinFill
 import io.kotest.core.spec.IsolationMode
@@ -112,6 +114,13 @@ class LinearMeasurerSpec : BehaviorSpec({
             arg5 = makeShrunkRowPlacement(),
         ),
         case(
+            arg1 = "строка с промежутком: hug сжимается до остатка без промежутка",
+            arg2 = makeSpacedRow(),
+            arg3 = hug,
+            arg4 = makeSpacedRowChildren(),
+            arg5 = makeSpacedRowPlacement(),
+        ),
+        case(
             arg1 = "строка: max первого fill — остальное второму",
             arg2 = row,
             arg3 = fixedWidth,
@@ -145,6 +154,13 @@ class LinearMeasurerSpec : BehaviorSpec({
             arg3 = fixedWidth,
             arg4 = makeTwoButtonRowChildren(),
             arg5 = makeTwoButtonRowPlacement(),
+        ),
+        case(
+            arg1 = "текст fill и кнопка hug: высота строки задана — ширина кнопки не спрашивается",
+            arg2 = row,
+            arg3 = fixedHeight,
+            arg4 = makeFixedHeightRowChildren(),
+            arg5 = makeFixedHeightRowPlacement(),
         ),
         case(
             arg1 = "baseline: ребёнок без текста нижним краем на линии",
@@ -187,6 +203,27 @@ class LinearMeasurerSpec : BehaviorSpec({
             arg3 = hug,
             arg4 = makeWrapButtonRowChildren(),
             arg5 = makeWrapButtonRowPlacement(),
+        ),
+        case(
+            arg1 = "перенос: высоту задаёт иконка — ширина кнопки не спрашивается",
+            arg2 = packedWrapRow,
+            arg3 = hug,
+            arg4 = makeWrapIconButtonRowChildren(),
+            arg5 = makeWrapIconButtonRowPlacement(),
+        ),
+        case(
+            arg1 = "перенос и baseline: у каждой строки своя линия",
+            arg2 = makeBaselineWrapRow(),
+            arg3 = hug,
+            arg4 = makeWrapBaselineChildren(),
+            arg5 = makeWrapBaselinePlacement(),
+        ),
+        case(
+            arg1 = "перенос: детей нет — промежуток между строками не в счёт",
+            arg2 = makeWrapRow(AxisDistribution.Packed(gap = 4, position = AxisAlignment.Start)),
+            arg3 = hug,
+            arg4 = emptyList(),
+            arg5 = ContainerPlacement(size = IntSize.Zero, offsets = emptyList()),
         ),
         case(
             arg1 = "перенос: фото во всю высоту и кнопка fill — кнопка по ширине фото",
