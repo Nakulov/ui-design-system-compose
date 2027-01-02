@@ -33,7 +33,7 @@ class ElevationStyleExtSpec : BehaviorSpec({
             arg1 = Shadow(
                 radius = 0.dp,
                 color = Color.Red,
-                spread = (-4).dp,
+                spread = 0.dp,
                 offset = DpOffset(x = 3.dp, y = 5.dp),
             ),
             arg2 = style.copy(
@@ -46,6 +46,18 @@ class ElevationStyleExtSpec : BehaviorSpec({
     ) { expected, elevationStyle ->
         shouldReturnTest(expected) {
             elevationStyle.toShadow(color = Color.Red, density = density)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "размер тени, spread: ${case.arg2}" },
+        case(arg1 = Size(width = 320f, height = 160f), arg2 = 30f),
+        case(arg1 = Size(width = 160f, height = 0f), arg2 = -10f),
+        case(arg1 = wideSize, arg2 = 0f),
+    ) { expected, spread ->
+        shouldReturnTest(expected) {
+            style.copy(spread = spread)
+                .getShadowSize(wideSize, density)
         }
     }
 

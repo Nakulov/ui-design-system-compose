@@ -85,7 +85,7 @@
   - [x] Задача 1: Радиусы скруглённой формы меняются вместе со spread
   - [x] Задача 2: Произвольный контур растягивается до размера тени
   - [x] Задача 3: Форма тени строится по форме компонента
-  - [ ] Задача 4: makeShadow рисует увеличенную форму
+  - [x] Задача 4: makeShadow рисует увеличенную форму
   - [ ] Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
   - [ ] Приёмка
 
@@ -454,12 +454,12 @@
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationStyleExt.kt:14` — `toShadow`, `isVisible`, новая `getShadowSize`
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationModifierExt.kt:24` — отрисовка
 
-- [ ] 1. Падающий тест: `toShadow` не передаёт `spread`. В `ElevationStyleExtSpec.kt:36` заменить `spread = (-4).dp,` на:
+- [x] 1. Падающий тест: `toShadow` не передаёт `spread`. В `ElevationStyleExtSpec.kt:36` заменить `spread = (-4).dp,` на:
   ```kotlin
                   spread = 0.dp,
   ```
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*' -i` — падает случай «тень, blur: 0.25»: ожидается `Shadow(radius=0.0.dp, spread=0.0.dp, …)`, получен `spread=-4.0.dp`
-- [ ] 3. Минимальный код и случаи размера тени
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*' -i` — падает случай «тень, blur: 0.25»: ожидается `Shadow(radius=0.0.dp, spread=0.0.dp, …)`, получен `spread=-4.0.dp`
+- [x] 3. Минимальный код и случаи размера тени
 
   В `ElevationStyleExtSpec.kt` — новый набор перед набором «видимость…»:
   ```kotlin
@@ -568,9 +568,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*ElevationStyleExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Радиус углов тени меняется вместе со spread»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*ElevationStyleExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Радиус углов тени меняется вместе со spread»
 
 ### Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressFeedbackModifierExt.kt:14` — слой фокуса

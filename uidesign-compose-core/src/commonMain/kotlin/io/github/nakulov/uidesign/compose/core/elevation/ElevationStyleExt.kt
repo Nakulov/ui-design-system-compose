@@ -11,11 +11,11 @@ import io.github.nakulov.uidesign.foundation.elevation.definitions.ElevationStyl
 import kotlin.math.round
 import kotlin.math.sqrt
 
+// Spread не передаётся: его рисует SpreadShape, иначе тень увеличилась бы дважды.
 internal fun ElevationStyle.toShadow(color: Color, density: Density): Shadow {
     return Shadow(
         radius = getShadowRadius(density),
         color = color,
-        spread = spread.dp,
         offset = DpOffset(x = offsetX.dp, y = offsetY.dp),
     )
 }
@@ -26,8 +26,13 @@ internal fun ElevationStyle.isVisible(
     density: Density,
 ): Boolean {
     // Отрицательный spread может быть больше компонента: Compose на тени без размера падает.
+    val shadowSize = getShadowSize(size, density)
+    return color.alpha > 0f && shadowSize.width > 0f && shadowSize.height > 0f
+}
+
+internal fun ElevationStyle.getShadowSize(size: Size, density: Density): Size {
     val growth = spread * density.density * 2
-    return color.alpha > 0f && size.width + growth > 0f && size.height + growth > 0f
+    return Size(width = size.width + growth, height = size.height + growth)
 }
 
 private fun ElevationStyle.getShadowRadius(density: Density): Dp {
