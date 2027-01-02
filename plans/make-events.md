@@ -92,8 +92,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: нажатия из `events` обрабатываются одним вызовом `makeEvents`
-  - [ ] Задача 1: `makeEvents` вызывает `eventConsumer` по нажатию
-  - [ ] Приёмка
+  - [x] Задача 1: `makeEvents` вызывает `eventConsumer` по нажатию
+  - [x] Приёмка
 - PR 2: нажатие на компонент видно откликом
   - [ ] Задача 2: волна рисуется по форме компонента
   - [ ] Задача 3: нажатый вид не содержит `overlay`
@@ -111,7 +111,7 @@
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/event/EventModifierExtSpec.kt` — кто получает нажатие
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/event/EventModifierExtSpecData.kt` — события и сцены
 
-- [ ] 1. Тест: компонент внутри внешнего нажимаемого, девять случаев — кто получил нажатие
+- [x] 1. Тест: компонент внутри внешнего нажимаемого, девять случаев — кто получил нажатие
 
 `EventModifierExtSpecData.kt`:
 ```kotlin
@@ -320,7 +320,7 @@ class EventModifierExtSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `makeEvents`
+- [x] 2. Минимальный код: `makeEvents`
 
 `EventModifierExt.kt`:
 ```kotlin
@@ -367,14 +367,14 @@ public fun <E : Event> Modifier.makeEvents(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*EventModifierExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Нажатия из events обрабатываются одним вызовом makeEvents»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*EventModifierExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Нажатия из events обрабатываются одним вызовом makeEvents»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: нажатие доходит до `eventConsumer`
-- [ ] Крайние случаи обработаны: выключен, без событий, только `longPress`, два `click`, событие не про нажатие
+- [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: нажатие доходит до `eventConsumer`
+- [x] Крайние случаи обработаны: выключен, без событий, только `longPress`, два `click`, событие не про нажатие
 
 ## PR 2: нажатие на компонент видно откликом
 **Объём:** пакет `appearance/` — волна и её выбор; зависимость `material-ripple`; `ARCH-3`; ≈ 15 файлов
