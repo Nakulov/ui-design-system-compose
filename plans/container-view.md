@@ -127,6 +127,7 @@ PR 6, раскладка по модели `arrangement`:
 - Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
 - Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — наложение
 - Изменить: `container/arrangement/measuring/ContainerChild.kt` — закрепление ребёнка; вход: `pinned: LayoutPosition.Pinned?`
+- Создать: `container/arrangement/measuring/IntrinsicMeasurableExt.kt` — чтение `Layout` ребёнка; вход: `getLayout(): Layout`
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Изменить: `container/arrangement/ContainerArrangementExt.kt:13` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
 - Изменить: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — выбор раскладки
@@ -209,9 +210,9 @@ PR 7, компонент:
   - [x] Задача 12: раскладка строками
   - [x] Приёмка
 - PR 6: дети располагаются по модели `arrangement`
-  - [ ] Задача 13: наложение
-  - [ ] Задача 14: раскладка целиком
-  - [ ] Приёмка
+  - [x] Задача 13: наложение
+  - [x] Задача 14: раскладка целиком
+  - [x] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
   - [ ] Задача 15: событие контейнера становится `ContainerInteraction`
   - [ ] Задача 16: `ContainerView`
@@ -3635,7 +3636,7 @@ PR 7, компонент:
 - Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
 - Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — `fill`, `min`, детей нет
 
-- [ ] 1. Тест: наложение в месте 300 × 300.
+- [x] 1. Тест: наложение в месте 300 × 300.
   Файл `containerTest/arrangement/overlay/OverlayMeasurerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.overlay
@@ -3796,7 +3797,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: наложение.
+- [x] 2. Минимальный код: наложение.
   Файл `container/arrangement/overlay/OverlayMeasurer.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.overlay
@@ -3885,19 +3886,20 @@ PR 7, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*OverlayMeasurerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*OverlayMeasurerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 14: раскладка целиком
 - Изменить: `container/arrangement/measuring/ContainerChild.kt` — закрепление ребёнка
+- Создать: `container/arrangement/measuring/IntrinsicMeasurableExt.kt` — чтение `Layout` ребёнка
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Изменить: `container/arrangement/ContainerArrangementExt.kt:13` — `createMeasurer`
 - Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком, ответ о ширине
 - Изменить: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — выбор раскладки
 - Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, линия текста, ответ о ширине
 
-- [ ] 1. Тест: выбор раскладки, закреплённый ребёнок, линия текста.
+- [x] 1. Тест: выбор раскладки, закреплённый ребёнок, линия текста.
   В `containerTest/arrangement/ContainerArrangementExtSpecData.kt` добавить импорты по алфавиту:
   ```kotlin
   import androidx.compose.ui.unit.Constraints
@@ -4189,16 +4191,34 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: закрепление и сборка раскладки.
+- [x] 2. Минимальный код: закрепление и сборка раскладки.
   В `container/arrangement/measuring/ContainerChild.kt` последним добавить импорт:
   ```kotlin
   import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
   ```
-  и после свойства `layout`:
+  удалить импорты `androidx.compose.ui.layout.layoutId` и `io.github.nakulov.uidesign.compose.core.layout.hug`, а свойство `layout` вместе с комментарием над ним заменить на:
   ```kotlin
+      val layout: Layout = measurable.getLayout()
+
       // null — ребёнок стоит в потоке.
       val pinned: LayoutPosition.Pinned?
           get() = layout.position as? LayoutPosition.Pinned
+  ```
+  Файл `container/arrangement/measuring/IntrinsicMeasurableExt.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
+
+  import androidx.compose.ui.layout.IntrinsicMeasurable
+  import androidx.compose.ui.layout.LayoutIdParentData
+  import io.github.nakulov.uidesign.compose.core.layout.hug
+  import io.github.nakulov.uidesign.core.layout.Layout
+
+  // Готовый layoutId из Compose объявлен только для Measurable, а на вопрос о ширине приходят IntrinsicMeasurable.
+  internal fun IntrinsicMeasurable.getLayout(): Layout {
+      val layoutIdData = parentData as? LayoutIdParentData
+      // Компонент не применил modifier, который получил от контейнера, — стоит в потоке по содержимому.
+      return layoutIdData?.layoutId as? Layout ?: Layout.hug
+  }
   ```
   В `container/arrangement/ContainerArrangementExt.kt` после импорта `LinearArrangement` добавить:
   ```kotlin
@@ -4253,7 +4273,6 @@ PR 7, компонент:
   import androidx.compose.ui.layout.FirstBaseline
   import androidx.compose.ui.layout.IntrinsicMeasurable
   import androidx.compose.ui.layout.IntrinsicMeasureScope
-  import androidx.compose.ui.layout.LayoutIdParentData
   import androidx.compose.ui.layout.Measurable
   import androidx.compose.ui.layout.MeasurePolicy
   import androidx.compose.ui.layout.MeasureResult
@@ -4263,9 +4282,9 @@ PR 7, компонент:
   import androidx.compose.ui.unit.IntSize
   import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
   import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getLayout
   import io.github.nakulov.uidesign.compose.container.position.PinnedArea
   import io.github.nakulov.uidesign.compose.container.position.createEdgeArea
-  import io.github.nakulov.uidesign.core.layout.Layout
   import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
   import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
 
@@ -4284,6 +4303,12 @@ PR 7, компонент:
           val size = placement.size
           val flowingOffsets = flowing.zip(placement.offsets)
           // После размера контейнера: закреплённые дети на него не влияют.
+          measurePinned(
+              children,
+              size,
+              scope = this,
+          )
+          // После измерения: место у конечной стороны зависит от размера ребёнка.
           val pinnedOffsets = createPinnedOffsets(
               children,
               size,
@@ -4314,6 +4339,24 @@ PR 7, компонент:
           return arrangement.getContentWidth(widths, density = this)
       }
 
+      private fun measurePinned(
+          children: List<ContainerChild>,
+          contentSize: IntSize,
+          scope: MeasureScope,
+      ) {
+          children.forEach { child ->
+              child.pinned
+                  ?.let { pinned ->
+                      val area = createPinnedArea(
+                          pinned.relativeTo,
+                          contentSize,
+                          scope,
+                      )
+                      child.measure(area.getConstraints(child.layout, pinned))
+                  }
+          }
+      }
+
       private fun createPinnedOffsets(
           children: List<ContainerChild>,
           contentSize: IntSize,
@@ -4327,8 +4370,6 @@ PR 7, компонент:
                           contentSize,
                           scope,
                       )
-                      // Место у конечной стороны зависит от размера ребёнка.
-                      child.measure(area.getConstraints(child.layout, pinned))
                       child to area.getOffset(pinned, IntSize(child.width, child.height))
                   }
           }
@@ -4359,20 +4400,19 @@ PR 7, компонент:
       }
 
       private fun isPinned(measurable: IntrinsicMeasurable): Boolean {
-          val layoutIdData = measurable.parentData as? LayoutIdParentData
-          val layout = layoutIdData?.layoutId as? Layout
-          return layout?.position is LayoutPosition.Pinned
+          val layout = measurable.getLayout()
+          return layout.position is LayoutPosition.Pinned
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
-- [ ] Дети располагаются по модели `arrangement` — проверено спеками
-- [ ] Крайние случаи обработаны: закреплённый от края поверх отступов и от содержимого, текст только у закреплённого, закреплённый не влияет на ширину, в наложении только `fill`, детей нет
+- [x] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [x] Дети располагаются по модели `arrangement` — проверено спеками
+- [x] Крайние случаи обработаны: закреплённый от края поверх отступов и от содержимого, текст только у закреплённого, закреплённый не влияет на ширину, в наложении только `fill`, детей нет
 
 ## PR 7: `ContainerView` рисует контейнер из модели
 **Объём:** модуль `uidesign-compose-container` — события, компонент; ≈ 6 файлов

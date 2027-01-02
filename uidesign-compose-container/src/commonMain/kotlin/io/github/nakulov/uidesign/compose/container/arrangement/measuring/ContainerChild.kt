@@ -4,22 +4,24 @@ import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
-import io.github.nakulov.uidesign.compose.core.layout.hug
 import io.github.nakulov.uidesign.compose.core.layout.toFixedPx
 import io.github.nakulov.uidesign.compose.core.layout.toPxBounds
 import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
+import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
 
 internal class ContainerChild(
     private val measurable: Measurable,
     val density: Density,
 ) {
 
-    // Компонент не применил modifier, который получил от контейнера, — стоит в потоке по содержимому.
-    val layout: Layout = measurable.layoutId as? Layout ?: Layout.hug
+    val layout: Layout = measurable.getLayout()
+
+    // null — ребёнок стоит в потоке.
+    val pinned: LayoutPosition.Pinned?
+        get() = layout.position as? LayoutPosition.Pinned
 
     val minWidth: Int
         get() = getMinSize(layout.width)

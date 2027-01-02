@@ -1,7 +1,10 @@
 package io.github.nakulov.uidesign.compose.container.arrangement
 
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
@@ -16,11 +19,49 @@ import io.github.nakulov.uidesign.components.container.definitions.distribution.
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArrangement
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 
 class ContainerArrangementExtSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
     val density = Density(density = 2f)
+
+    withGivens(
+        nameFn = { case -> "раскладка: ${case.arg1}" },
+        case(
+            arg1 = makePackedRow(),
+            arg2 = IntSize(width = 300, height = 20),
+            arg3 = listOf(IntOffset.Zero, IntOffset(x = 166, y = 0)),
+        ),
+        case(
+            arg1 = makePackedColumn(),
+            arg2 = IntSize(width = 150, height = 40),
+            arg3 = listOf(IntOffset.Zero, IntOffset(x = 0, y = 26)),
+        ),
+        case(
+            arg1 = makePackedWrapRow(),
+            arg2 = IntSize(width = 150, height = 30),
+            arg3 = listOf(IntOffset.Zero, IntOffset(x = 0, y = 10)),
+        ),
+        case(
+            arg1 = makePackedWrapColumn(),
+            arg2 = IntSize(width = 290, height = 20),
+            arg3 = listOf(IntOffset.Zero, IntOffset(x = 150, y = 0)),
+        ),
+        case(
+            arg1 = makeCenterOverlay(),
+            arg2 = IntSize(width = 150, height = 20),
+            arg3 = listOf(IntOffset(x = 0, y = 5), IntOffset(x = 5, y = 0)),
+        ),
+    ) { arrangement, size, offsets ->
+        shouldReturnTest(expected = ContainerPlacement(size = size, offsets = offsets)) {
+            arrangement.createMeasurer(density)
+                .createPlacement(makeFixedChildren(), Constraints(maxWidth = 300, maxHeight = 40))
+        }
+    }
 
     withGivens(
         nameFn = { case -> "horizontal, выравнивание: ${case.arg1}" },
