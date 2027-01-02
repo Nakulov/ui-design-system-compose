@@ -5,7 +5,6 @@ import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.IntrinsicMeasurable
 import androidx.compose.ui.layout.IntrinsicMeasureScope
-import androidx.compose.ui.layout.LayoutIdParentData
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.layout.MeasureResult
@@ -15,9 +14,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
 import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getLayout
 import io.github.nakulov.uidesign.compose.container.position.PinnedArea
 import io.github.nakulov.uidesign.compose.container.position.createEdgeArea
-import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
 import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
 
@@ -36,6 +35,12 @@ internal class ContainerMeasurePolicy(
         val size = placement.size
         val flowingOffsets = flowing.zip(placement.offsets)
         // После размера контейнера: закреплённые дети на него не влияют.
+        measurePinned(
+            children,
+            size,
+            scope = this,
+        )
+        // После измерения: место у конечной стороны зависит от размера ребёнка.
         val pinnedOffsets = createPinnedOffsets(
             children,
             size,
@@ -66,6 +71,24 @@ internal class ContainerMeasurePolicy(
         return arrangement.getContentWidth(widths, density = this)
     }
 
+    private fun measurePinned(
+        children: List<ContainerChild>,
+        contentSize: IntSize,
+        scope: MeasureScope,
+    ) {
+        children.forEach { child ->
+            child.pinned
+                ?.let { pinned ->
+                    val area = createPinnedArea(
+                        pinned.relativeTo,
+                        contentSize,
+                        scope,
+                    )
+                    child.measure(area.getConstraints(child.layout, pinned))
+                }
+        }
+    }
+
     private fun createPinnedOffsets(
         children: List<ContainerChild>,
         contentSize: IntSize,
@@ -79,8 +102,6 @@ internal class ContainerMeasurePolicy(
                         contentSize,
                         scope,
                     )
-                    // Место у конечной стороны зависит от размера ребёнка.
-                    child.measure(area.getConstraints(child.layout, pinned))
                     child to area.getOffset(pinned, IntSize(child.width, child.height))
                 }
         }
@@ -111,8 +132,7 @@ internal class ContainerMeasurePolicy(
     }
 
     private fun isPinned(measurable: IntrinsicMeasurable): Boolean {
-        val layoutIdData = measurable.parentData as? LayoutIdParentData
-        val layout = layoutIdData?.layoutId as? Layout
-        return layout?.position is LayoutPosition.Pinned
+        val layout = measurable.getLayout()
+        return layout.position is LayoutPosition.Pinned
     }
 }
