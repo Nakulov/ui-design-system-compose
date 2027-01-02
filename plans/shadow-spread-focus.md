@@ -86,7 +86,7 @@
   - [x] Задача 2: Произвольный контур растягивается до размера тени
   - [x] Задача 3: Форма тени строится по форме компонента
   - [x] Задача 4: makeShadow рисует увеличенную форму
-  - [ ] Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
+  - [x] Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -576,8 +576,8 @@
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressFeedbackModifierExt.kt:14` — слой фокуса
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceModifierExt.kt:48` — фокус доступного компонента, KDoc
 
-- [ ] 1. Тест: не применим — меняются только функции `@Composable`, тесты на них не пишем (`docs/project/deviations.md`); цвет и форму из `pressed` уже проверяет `AppearanceExtSpec`
-- [ ] 2. Минимальный код: слой под волной
+- [x] 1. Тест: не применим — меняются только функции `@Composable`, тесты на них не пишем (`docs/project/deviations.md`); цвет и форму из `pressed` уже проверяет `AppearanceExtSpec`
+- [x] 2. Минимальный код: слой под волной
 
   `PressFeedbackModifierExt.kt` — функцию заменить, импорты прежние:
   ```kotlin
@@ -629,8 +629,8 @@
    * Фокус с клавиатуры у `Control` и `Selectable` — ровное затемнение цвета `pressed.overlay`, пока фокус не уйдёт.
    * У `Plain` и там, где `pressed.overlay` не задан, его рисует `LocalIndication`, у `Focusable` — вид `focused`.
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит: «Фокус с клавиатуры виден у нажимаемых компонентов»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит: «Фокус с клавиатуры виден у нажимаемых компонентов»
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`

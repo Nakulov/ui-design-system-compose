@@ -11,7 +11,11 @@ import io.github.nakulov.uidesign.compose.core.corners.toShape
 import io.github.nakulov.uidesign.core.appearance.definitions.plain.AppearanceFill
 
 @Composable
-internal fun Modifier.makePressFeedback(feedback: PressFeedback, interactionSource: InteractionSource): Modifier {
+internal fun Modifier.makePressFeedback(
+    feedback: PressFeedback,
+    interactionSource: InteractionSource,
+    isFocused: Boolean,
+): Modifier {
     return when (feedback) {
         is PressFeedback.None -> this
 
@@ -20,12 +24,19 @@ internal fun Modifier.makePressFeedback(feedback: PressFeedback, interactionSour
         is PressFeedback.Ripple -> {
             val shape = feedback.cornerRadius
                 ?.toShape() ?: RectangleShape
-            when (val fill = feedback.fill) {
+            val rippled = when (val fill = feedback.fill) {
                 is AppearanceFill.Solid -> {
                     val color = fill.value
                         .toColor()
                     indication(interactionSource, PressRipple(color = color, shape = shape))
                 }
+            }
+            // Фокус рисует слой, а не ripple: узел волны пересоздаётся при смене isSelected, и отметка пропала бы.
+            // Слой добавлен после волны — значит, рисуется под ней.
+            if (isFocused) {
+                rippled.makeOverlay(feedback.fill, shape)
+            } else {
+                rippled
             }
         }
     }

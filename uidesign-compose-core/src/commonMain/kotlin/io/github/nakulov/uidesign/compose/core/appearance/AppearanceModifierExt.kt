@@ -24,6 +24,9 @@ import io.github.nakulov.uidesign.core.appearance.Appearance
  * Отклик на нажатие у `Control` и `Selectable` — волна цвета `pressed.overlay`, у `Focusable` его нет. У `Plain`
  * и там, где `pressed.overlay` не задан, — `LocalIndication`: его задаёт приложение, иначе Compose рисует серый
  * прямоугольник. По скруглению `LocalIndication` обрезается, только если включён `isClip`.
+ *
+ * Фокус с клавиатуры у `Control` и `Selectable` — ровное затемнение цвета `pressed.overlay`, пока фокус не уйдёт.
+ * У `Plain` и там, где `pressed.overlay` не задан, его рисует `LocalIndication`, у `Focusable` — вид `focused`.
  */
 @Composable
 public fun Modifier.makeAppearance(
@@ -45,7 +48,11 @@ public fun Modifier.makeAppearance(
     val plainModifier = makePlain(plain)
     // Отклик — после clip: рисуется поверх содержимого, под наложением и обводкой, и обрезается вместе с содержимым.
     return interactionSource?.let { source ->
-        plainModifier.makePressFeedback(appearance.toPressFeedback(isSelected), source)
+        plainModifier.makePressFeedback(
+            appearance.toPressFeedback(isSelected),
+            source,
+            isFocused = isEnabled && isFocused,
+        )
     } ?: plainModifier
 }
 
