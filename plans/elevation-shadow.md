@@ -73,7 +73,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компонент получает тень вызовом `makeShadow`
-  - [ ] Задача 1: Расчёт параметров тени
+  - [x] Задача 1: Расчёт параметров тени
   - [ ] Задача 2: Отрисовка тени снаружи компонента
   - [ ] Приёмка
 
@@ -87,7 +87,7 @@
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationStyleExtSpec.kt` — тестируются `toShadow` и `isVisible`
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationStyleExt.kt` — расчёты параметров тени
 
-- [ ] 1. Тест: радиус уровня `M` на экране 2x; `custom` с `blur` меньше 1 px, своими смещениями и `spread`; видимость при разном `spread`, узкой ширине, узкой высоте и прозрачном цвете
+- [x] 1. Тест: радиус уровня `M` на экране 2x; `custom` с `blur` меньше 1 px, своими смещениями и `spread`; видимость при разном `spread`, узкой ширине, узкой высоте и прозрачном цвете
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.elevation
@@ -160,7 +160,7 @@ class ElevationStyleExtSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: `toShadow`, `isVisible` и пересчёт радиуса
+- [x] 2. Минимальный код: `toShadow`, `isVisible` и пересчёт радиуса
 
 ```kotlin
 package io.github.nakulov.uidesign.compose.core.elevation
@@ -204,9 +204,9 @@ private fun ElevationStyle.getShadowRadius(density: Density): Dp {
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: `task commit --message-file <файл>`, первая строка — «Параметры тени рассчитываются из ElevationStyle»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ElevationStyleExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: `task commit --message-file <файл>`, первая строка — «Параметры тени рассчитываются из ElevationStyle»
 
 ### Задача 2: Отрисовка тени снаружи компонента
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationModifierExt.kt` — отрисовка тени снаружи формы
