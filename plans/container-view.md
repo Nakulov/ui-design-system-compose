@@ -172,7 +172,7 @@ PR 5, компонент:
   - [x] Задача 5: модели `arrangement` переводятся в `LinearArrangement`
   - [x] Приёмка
 - PR 3: место ребёнка считается по размерам его соседей и контейнера
-  - [ ] Задача 6: разбиение на строки
+  - [x] Задача 6: разбиение на строки
   - [ ] Задача 7: размер `fill` по остальным детям
   - [ ] Задача 8: общая базовая линия
   - [ ] Задача 9: место закреплённого ребёнка
@@ -1341,7 +1341,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/CreateLineRanges.kt` — строки по порядку детей
 - Создать: `containerTest/arrangement/CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` — перенос
 
-- [ ] 1. Тест: ровно помещается, не хватает пикселя, ребёнок шире строки, место бесконечно, детей нет.
+- [x] 1. Тест: ровно помещается, не хватает пикселя, ребёнок шире строки, место бесконечно, детей нет.
   Файл `containerTest/arrangement/CreateLineRangesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -1424,7 +1424,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: строки по порядку детей. Файл `container/arrangement/CreateLineRanges.kt`:
+- [x] 2. Минимальный код: строки по порядку детей. Файл `container/arrangement/CreateLineRanges.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
 
@@ -1453,9 +1453,9 @@ PR 5, компонент:
       return ranges
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateLineRangesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateLineRangesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: размер `fill` по остальным детям
 - Создать: `container/arrangement/GetStretchedSize.kt` — размер `fill`
