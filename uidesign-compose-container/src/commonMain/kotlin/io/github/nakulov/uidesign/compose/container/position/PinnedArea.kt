@@ -10,8 +10,10 @@ import io.github.nakulov.uidesign.core.layout.Layout
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
 import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
 
-// Ноль — начало содержимого контейнера, поэтому у области от края начало отрицательное. Горизонталь отсчитывается от
-// начальной стороны: при письме справа налево — от правой.
+// Ноль — начало содержимого, после внутреннего отступа контейнера, поэтому край контейнера — в точке минус отступ.
+// Содержимое 100, отступ 10: область от содержимого — 0..100, от края — -10..110. От края ребёнок встаёт в угол
+// контейнера, будто внутреннего отступа нет.
+// Горизонталь отсчитывается от начальной стороны: при письме справа налево — от правой.
 internal class PinnedArea(
     private val horizontal: IntRange,
     private val vertical: IntRange,
@@ -41,6 +43,8 @@ internal class PinnedArea(
         )
     }
 
+    // Место не ограничено областью: при отрицательном смещении ребёнок выходит за неё. Обрезает его только clip
+    // контейнера, если он включён.
     fun getOffset(pinned: LayoutPosition.Pinned, size: IntSize): IntOffset {
         return IntOffset(
             x = pinned.horizontal
