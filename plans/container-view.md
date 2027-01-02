@@ -141,6 +141,8 @@ PR 7, компонент:
 - Изменить: `gradle/libs.versions.toml:24` — библиотека `uidesign-renderers`
 - Изменить: `uidesign-compose-container/build.gradle.kts:8` — зависимость от `uidesign-renderers`
 - Создать: `container/ContainerView.kt` — компонент; вход: `ContainerView(component, renderers, modifier, interactionConsumer)`
+- Удалить: `container/arrangement/distribution/ContainerLineDistributionExt.kt` — расширение знало о контейнере (`ARCH-3`)
+- Изменить: `container/arrangement/ContainerArrangementExt.kt` — распределение строк собирает `createLineDistribution`: здесь известны и `lineDistribution`, и `alignment` (код задачи 5 ниже — прежний)
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -155,7 +157,7 @@ PR 7, компонент:
   - контейнер заранее спрашивает ширину ребёнка, когда один ребёнок `fill` по ширине, другой `fill` по высоте с шириной `hug`, а размер контейнера не задан. Таким детям для измерения нужен размер друг друга, а второй раз измерить ребёнка Compose не даёт. Остальные случаи идут без вопроса. В груминге: «intrinsic-размеры не используем»; изменено при плане, согласовано 2027-01-02
   - на вопрос о ширине контейнер отвечает коротко: сумма ширин детей с промежутками или самая большая. Ответ Compose по умолчанию раскладывает всех детей заново, и работа удваивается с каждым уровнем вложенности (опыт, 4 уровня: 4 обращения к самому глубокому ребёнку вместо 14)
   - `min` сильнее места: контейнер `hug` растёт до `min`, а если его размер задан и меньше, ребёнок выходит за край, как `fixed`. Так же ведёт себя `min` вдоль оси; согласовано 2027-01-02
-  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже, а «текста нет» у вложенного контейнера принимает за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам — по детям в потоке. Опыт: текст под фото с закреплённой меткой, заголовок рядом вставал на 43 вместо 38
+  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже, а «текста нет» у вложенного контейнера принимает за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам — по первому по порядку ребёнку в потоке, у которого есть текст: контракт говорит «по базовой линии своего первого текста». Опыт: текст под фото с закреплённой меткой, заголовок рядом вставал на 43 вместо 38
   - граница: ленивый список и `BoxWithConstraints` о ширине не отвечают, Compose завершается ошибкой. Им задают ширину; написано в KDoc `ContainerView`, проверяется вручную
   - граница: при переносе ребёнок `hug` × `fill` поперёк берёт размер самого большого ребёнка из всех строк, а не из своей. Строки известны только после его измерения. В `horizontalWrap` высота соседей `fill` по ширине при этом не в счёт. Детей без `fill` нет — спрашивается ширина, как в строке без переноса, и ребёнок получает высоту своей строки
   - порядок измерения уточнён при плане. В груминге: «без `fill` → `fill` вдоль → `fill` поперёк». В нём разделитель `fixed` × `fill` рядом с `fill` вдоль строки не учитывался бы при делении места, и строка вышла бы за край. Теперь известный размер вдоль оси (`fixed`, `min`, спрошенная ширина) резервируется заранее
@@ -3440,7 +3442,7 @@ PR 7, компонент:
           val mainRange = if (isHorizontal) widthRange else heightRange
           val crossRange = if (isHorizontal) heightRange else widthRange
           val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
-          determineContentMain(
+          measureBeforeLines(
               linearChildren,
               mainRange.last,
               crossRange,
@@ -3457,7 +3459,9 @@ PR 7, компонент:
           )
       }
 
-      private fun determineContentMain(
+      // Разбить детей на строки можно, только когда известен их размер вдоль оси. Кого измерить ещё рано, тому место
+      // резервируется: второй раз измерить ребёнка Compose не даёт.
+      private fun measureBeforeLines(
           children: List<LinearChild>,
           maxMain: Int,
           crossRange: IntRange,
@@ -4392,11 +4396,12 @@ PR 7, компонент:
       }
 
       private fun createTextLines(offsets: List<Pair<ContainerChild, IntOffset>>): Map<AlignmentLine, Int> {
-          val lines = offsets.mapNotNull { (child, offset) ->
+          // Контракт: «по базовой линии своего первого текста» — первого по порядку детей, а не самого верхнего.
+          val line = offsets.firstNotNullOfOrNull { (child, offset) ->
               child.findTextBaseline()
                   ?.let { baseline -> offset.y + baseline }
           }
-          return mapOf(FirstBaseline to (lines.minOrNull() ?: AlignmentLine.Unspecified))
+          return mapOf(FirstBaseline to (line ?: AlignmentLine.Unspecified))
       }
 
       private fun isPinned(measurable: IntrinsicMeasurable): Boolean {

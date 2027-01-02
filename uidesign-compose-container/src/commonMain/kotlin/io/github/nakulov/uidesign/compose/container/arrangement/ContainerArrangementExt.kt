@@ -4,6 +4,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.ui.unit.Density
 import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
 import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
@@ -12,6 +13,7 @@ import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArr
 import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearMeasurer
 import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
 import io.github.nakulov.uidesign.compose.container.arrangement.overlay.OverlayMeasurer
+import io.github.nakulov.uidesign.compose.core.spacing.toPx
 
 internal fun ContainerArrangement.createMeasurer(density: Density): ContainerMeasurer {
     return when (this) {
@@ -48,7 +50,11 @@ internal fun ContainerArrangement.HorizontalWrap.toLinearArrangement(density: De
         isBaseline = alignment == ContainerRowAlignment.Baseline,
         alignment = alignment.toAxisAlignment(),
         distribution = distribution.toAxisDistribution(density),
-        lineDistribution = lineDistribution.toAxisDistribution(alignment.toAxisAlignment(), density),
+        lineDistribution = createLineDistribution(
+            lineDistribution,
+            alignment.toAxisAlignment(),
+            density,
+        ),
     )
 }
 
@@ -59,7 +65,11 @@ internal fun ContainerArrangement.VerticalWrap.toLinearArrangement(density: Dens
         isBaseline = false,
         alignment = alignment.toAxisAlignment(),
         distribution = distribution.toAxisDistribution(density),
-        lineDistribution = lineDistribution.toAxisDistribution(alignment.toAxisAlignment(), density),
+        lineDistribution = createLineDistribution(
+            lineDistribution,
+            alignment.toAxisAlignment(),
+            density,
+        ),
     )
 }
 
@@ -81,6 +91,23 @@ internal fun ContainerArrangement.getContentWidth(widths: List<Int>, density: De
 private fun getRowWidth(widths: List<Int>, distribution: AxisDistribution): Int {
     val gapCount = (widths.size - 1).coerceAtLeast(minimumValue = 0)
     return widths.sum() + distribution.gap * gapCount
+}
+
+// Положение группы строк задаёт alignment контейнера: своего у распределения строк нет.
+private fun createLineDistribution(
+    distribution: ContainerLineDistribution,
+    position: AxisAlignment,
+    density: Density,
+): AxisDistribution {
+    return when (distribution) {
+        ContainerLineDistribution.SpaceBetween -> AxisDistribution.SpaceBetween
+
+        is ContainerLineDistribution.Packed -> AxisDistribution.Packed(
+            gap = distribution.gap
+                .toPx(density),
+            position = position,
+        )
+    }
 }
 
 // Строка одна и занимает контейнер поперёк целиком, поэтому распределять строки не нужно.

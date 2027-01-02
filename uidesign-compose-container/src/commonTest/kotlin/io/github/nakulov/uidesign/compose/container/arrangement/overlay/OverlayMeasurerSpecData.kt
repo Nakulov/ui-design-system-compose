@@ -89,6 +89,25 @@ internal fun makeMutualOverlayPlacement(): ContainerPlacement {
     )
 }
 
+// Ширина контейнера — 300. Второй ребёнок на вопрос о ширине не отвечает.
+internal fun makeFixedWidthOverlay(): List<ContainerChild> {
+    return listOf(
+        makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 30)),
+        makeChild(
+            Layout.fillHeight,
+            Constraints(maxWidth = 300, maxHeight = 30),
+            IntSize(width = 80, height = 30),
+        ),
+    )
+}
+
+internal fun makeFixedWidthOverlayPlacement(): ContainerPlacement {
+    return ContainerPlacement(
+        size = IntSize(width = 300, height = 30),
+        offsets = listOf(IntOffset.Zero, IntOffset(x = 110, y = 0)),
+    )
+}
+
 internal fun makeFillOverlay(): List<ContainerChild> {
     return listOf(
         makeChild(
