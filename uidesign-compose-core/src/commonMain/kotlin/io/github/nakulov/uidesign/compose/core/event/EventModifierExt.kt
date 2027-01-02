@@ -24,9 +24,10 @@ public fun <E : Event> Modifier.makeEvents(
     isEnabled: Boolean = true,
     eventConsumer: (E) -> Unit,
 ): Modifier {
-    val click = events?.firstOrNull { event -> event is EventClick }
-    val longPress = events?.firstOrNull { event -> event is EventLongPress }
+    val click = events?.findEvent<EventClick, _>()
+    val longPress = events?.findEvent<EventLongPress, _>()
     if (isEnabled && click == null && longPress == null) return this
+    val clickAction: () -> Unit = { click?.let { event -> eventConsumer(event) } }
     val longPressAction: (() -> Unit)? = longPress?.let { event -> { eventConsumer(event) } }
     return combinedClickable(
         interactionSource = interactionSource,
@@ -34,8 +35,6 @@ public fun <E : Event> Modifier.makeEvents(
         indication = null,
         enabled = isEnabled,
         onLongClick = longPressAction,
-        onClick = {
-            click?.let { event -> eventConsumer(event) }
-        },
+        onClick = clickAction,
     )
 }

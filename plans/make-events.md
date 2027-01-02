@@ -463,9 +463,21 @@ import io.kotest.core.spec.style.BehaviorSpec
 class PressRippleSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "до нажатия: ${case.arg1}" },
-        case(arg1 = "центр", arg2 = Color.Blue, arg3 = IntOffset(x = 50, y = 50)),
-        case(arg1 = "содержимое в срезанном углу", arg2 = Color.Red, arg3 = IntOffset(x = 3, y = 3)),
-        case(arg1 = "пустой срезанный угол", arg2 = Color.Transparent, arg3 = IntOffset(x = 96, y = 3)),
+        case(
+            arg1 = "центр",
+            arg2 = Color.Blue,
+            arg3 = IntOffset(x = 50, y = 50),
+        ),
+        case(
+            arg1 = "содержимое в срезанном углу",
+            arg2 = Color.Red,
+            arg3 = IntOffset(x = 3, y = 3),
+        ),
+        case(
+            arg1 = "пустой срезанный угол",
+            arg2 = Color.Transparent,
+            arg3 = IntOffset(x = 96, y = 3),
+        ),
     ) { name, expected, point ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             makeRoundRippleScene(MutableInteractionSource()).render()
@@ -475,10 +487,26 @@ class PressRippleSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "волна разошлась: ${case.arg1}" },
-        case(arg1 = "центр", arg2 = Color(color = 0xFF00007F), arg3 = IntOffset(x = 50, y = 50)),
-        case(arg1 = "край круга", arg2 = Color(color = 0xFF00007F), arg3 = IntOffset(x = 50, y = 4)),
-        case(arg1 = "содержимое в срезанном углу", arg2 = Color.Red, arg3 = IntOffset(x = 3, y = 3)),
-        case(arg1 = "пустой срезанный угол", arg2 = Color.Transparent, arg3 = IntOffset(x = 96, y = 3)),
+        case(
+            arg1 = "центр",
+            arg2 = Color(color = 0xFF00007F),
+            arg3 = IntOffset(x = 50, y = 50),
+        ),
+        case(
+            arg1 = "край круга",
+            arg2 = Color(color = 0xFF00007F),
+            arg3 = IntOffset(x = 50, y = 4),
+        ),
+        case(
+            arg1 = "содержимое в срезанном углу",
+            arg2 = Color.Red,
+            arg3 = IntOffset(x = 3, y = 3),
+        ),
+        case(
+            arg1 = "пустой срезанный угол",
+            arg2 = Color.Transparent,
+            arg3 = IntOffset(x = 96, y = 3),
+        ),
     ) { name, expected, point ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             val interactionSource = MutableInteractionSource()
