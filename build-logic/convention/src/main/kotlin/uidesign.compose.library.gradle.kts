@@ -20,6 +20,8 @@ extensions.configure<KoverProjectExtension> {
             excludes {
                 // Отступление от KT-TEST-7 (docs/project/deviations.md): Compose не тестируем.
                 annotatedBy("androidx.compose.runtime.Composable")
+                // Значение CompositionLocal читается только в @Composable, обычным тестом его не вызвать.
+                classes("io.github.nakulov.uidesign.compose.core.color.LocalDarkThemeKt")
             }
         }
     }
