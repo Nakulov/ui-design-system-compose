@@ -10,10 +10,12 @@
 - Не трогать: `uidesign-compose-sample/` — на сэмпл другие планы (журнал груминга); временный код ручной проверки в PR не входит
 - Не трогать: поведение `makeLayout` и `makeComponent` — ими уже пользуются готовые части
 - Не входит: реализация `ComponentRenderers` — задача #59
-- Тесты — только unit, без UI-тестов экрана (журнал груминга, секция 4)
+- Тесты — только unit, на обычных данных и моках `mockk`, только в `commonTest`. `ImageComposeScene` и других тестов, которые запускают Compose, `desktopTest` и сборщиков координат в модуле контейнера нет (решение пользователя, 2027-01-02). Моками не проверить — остановиться и спросить пользователя
+- Не трогать: тесты на сцене Compose, которые уже есть в `uidesign-compose-core`, — не образец; убирает их другая задача
 - Отступление: `KT-NAME-3` — расширения модели `X` лежат в `XExt.kt`, в файле может быть несколько функций — согласовано: `docs/project/deviations.md`
 - Отступление: `KT-NAME-6` — функция `ContainerView` названа с заглавной буквы, как принято в Compose — согласовано: `docs/project/deviations.md`
 - Отступление: `KT-NAME-12` — спеки, которым не нужен экран, лежат в `commonTest` и запускаются ещё и на Android JVM — согласовано: `docs/project/deviations.md`
+- Отступление: `KT-FUN-1` — `MeasureScope.measure` и `IntrinsicMeasureScope.maxIntrinsicWidth` в `ContainerMeasurePolicy` — расширения внутри класса: так они объявлены в интерфейсе Compose `MeasurePolicy`, иначе их не переопределить — согласовано: в плане, 2027-01-02
 - Отступление: `KT-TEST-7` — функции `@Composable` не входят в подсчёт покрытия — согласовано: `docs/project/deviations.md`
 
 ## Обзор
@@ -29,7 +31,9 @@
   - `pinned` работает при любой раскладке, от края и от содержимого
   - нажатие на контейнер приходит как `ContainerInteraction`, нажатие на ребёнка со своим `click` — только событием ребёнка
   - `./gradlew :uidesign-compose-core:check` и `./gradlew :uidesign-compose-container:check` проходят, порог покрытия обоих модулей — 100
+  - в модуле контейнера нет тестов, которые запускают Compose
   - карточка товара проверена глазами на десктопе и Android
+  - глазами проверены письмо справа налево, прокрутка, ленивый список и вложенный контейнер при `baseline`
 
 ## Контекст
 - Задействованные файлы:
@@ -38,27 +42,31 @@
   - `…/core/layout/LayoutDimensionExt.kt:10` — `toMinDp`, `toMaxDp`, `toBoundedDp`, сейчас `internal`
   - `…/core/layout/LayoutExt.kt:9` — готовые `Layout.fillWidth`, `fillHeight`, `fill`, `hug`
   - `…/core/padding/PaddingExt.kt:7` — `toPaddingValues`
-  - `uidesign-compose-core/src/desktopTest/…/event/EventModifierExtSpecData.kt:50` — образец `ImageComposeScene` в тесте
+  - `docs/project/deviations.md:12` — «Compose не тестируем, вид проверяем запуском сэмпла»
 - Паттерны: функции к модели `X` — в `XExt.kt` (`LAYOUT-2`); перевод в пиксели получает `density: Density` параметром (`…/core/elevation/ElevationStyleExt.kt:14`); `layout` ребёнка передаётся готовым `Modifier.layoutId` из Compose, своего модификатора нет
 - Зависимости: `uidesign-renderers` 0.3.0 — новая строка каталога, версия общая с `uidesign-models`; репозиторий и фильтр `uidesign-.*` в `settings.gradle.kts` уже подходят
-- Весь код плана собран в отдельной копии проекта: `check` проходит на итоговом коде обоих модулей и на составе PR 2, 3 и 4 отдельно. Android на устройстве и состояние после каждой отдельной задачи не проверялись
+- PR 1–3 влиты в `long/58-container-view` (#63, #64, #66). Прежний PR 4 (#67) закрыт без слияния: раскладка лежала в одном пакете, а проверяла её сцена Compose
+- Код PR 4–7 собран в отдельной копии проекта: `check` проходит после каждого из PR 4–7 и отдельно после задачи 13. На устройстве Android не проверялось
 
 ## Структура файлов
 Карта пакетов `uidesign-compose-container`:
 - `io.github.nakulov.uidesign.compose.container` — компонент `ContainerView`
-- `….container.arrangement` — раскладка детей
+- `….container.arrangement` — сборка раскладки из модели `arrangement`
+- `….container.arrangement.measuring` — измерение ребёнка, общее для всех раскладок
+- `….container.arrangement.linear` — раскладка строками
+- `….container.arrangement.overlay` — раскладка наложением
 - `….container.arrangement.alignment` — выравнивание: положение вдоль оси и по базовой линии
 - `….container.arrangement.distribution` — распределение детей и строк вдоль оси
 - `….container.position` — место закреплённого ребёнка
 - `….container.event` — события контейнера
-- Источник структуры: `docs/project/layout.md` (`LAYOUT-4`)
+- Зависимости без циклов: `arrangement` → `linear`, `overlay`, `measuring`, `position`; `linear`, `overlay` → `measuring`, `alignment`; `linear` → `distribution` → `alignment`
+- Источник структуры: `docs/project/layout.md` (`LAYOUT-4`), внутри `arrangement` — `COM-PKG-1`, `COM-PKG-2`, `COM-PKG-3`
 
 Сокращения путей:
 - `core` = `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core`
 - `coreTest` = `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core`
 - `container` = `uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container`
 - `containerTest` = `uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container`
-- `containerDesktopTest` = `uidesign-compose-container/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/container`
 
 PR 1, размер ребёнка по его `layout`:
 - Создать: `core/size/DpExt.kt` — округление до пикселя; вход: `Dp.toRoundedPx(density): Int`
@@ -96,23 +104,36 @@ PR 3, место ребёнка на числах:
 - Создать: `container/position/PinnedArea.kt` — область закрепления; вход: `getConstraints(layout, pinned): Constraints`, `getOffset(pinned, size): IntOffset`
 - Создать: `containerTest/position/PinnedAreaSpec.kt`, `PinnedAreaSpecData.kt` — стороны, центр, растяжение
 
-PR 4, раскладка детей:
-- Создать: `container/arrangement/ContainerChild.kt` — измеряемый ребёнок
-- Создать: `container/arrangement/LinearChild.kt` — ребёнок относительно оси раскладки
-- Создать: `container/arrangement/LinearLine.kt` — одна строка детей
-- Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки; вход: `produceSize(children, constraints): IntSize`
-- Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
-- Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
-- Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
-- Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
-- Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком
-- Создать: `containerDesktopTest/arrangement/SceneChild.kt` — ребёнок сцены
-- Создать: `containerDesktopTest/arrangement/ContainerScene.kt` — места детей после раскладки
-- Создать: `containerDesktopTest/arrangement/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
-- Создать: `containerDesktopTest/arrangement/OverlayMeasurerSpec.kt` — наложение
-- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, письмо справа налево, вложенный контейнер
+PR 4, влитая часть по правилам (`PR 2` и `PR 3` выше называют прежние пути):
+- Перенести: `container/arrangement/LinearArrangement.kt`, `CreateLineRanges.kt` → `container/arrangement/linear/`
+- Перенести и изменить: `container/arrangement/CreateFillSizes.kt:12` → `container/arrangement/linear/` — ветки `if` на своих строках
+- Перенести: `container/arrangement/GetStretchedSize.kt` → `container/arrangement/measuring/`
+- Перенести: `containerTest/arrangement/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt`, `CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` → `containerTest/arrangement/linear/`
+- Перенести: `containerTest/arrangement/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` → `containerTest/arrangement/measuring/`
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:10`, `containerTest/arrangement/ContainerArrangementExtSpec.kt:17` — импорт `LinearArrangement`
+- Изменить: `docs/project/deviations.md:12` — запрет тестов, которые запускают Compose
 
-PR 5, компонент:
+PR 5, строка и колонка:
+- Создать: `container/arrangement/measuring/ContainerChild.kt` — измеряемый ребёнок
+- Создать: `container/arrangement/measuring/ContainerPlacement.kt` — размер контейнера с местами детей
+- Создать: `container/arrangement/measuring/ContainerMeasurer.kt` — общий вид раскладки; вход: `createPlacement(children, constraints): ContainerPlacement`
+- Создать: `containerTest/arrangement/measuring/ContainerChildSpec.kt`, `ContainerChildSpecData.kt` — место ребёнка, базовая линия; дети на моках для всех спек раскладки
+- Создать: `container/arrangement/linear/LinearChild.kt` — ребёнок относительно оси раскладки
+- Создать: `container/arrangement/linear/LinearLine.kt` — одна строка детей
+- Создать: `container/arrangement/linear/LinearMeasurer.kt` — раскладка строками
+- Создать: `containerTest/arrangement/linear/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
+
+PR 6, раскладка по модели `arrangement`:
+- Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
+- Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — наложение
+- Изменить: `container/arrangement/measuring/ContainerChild.kt` — закрепление ребёнка; вход: `pinned: LayoutPosition.Pinned?`
+- Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:13` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
+- Изменить: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — выбор раскладки
+- Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком
+- Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, линия текста, ответ о ширине
+
+PR 7, компонент:
 - Создать: `container/event/ContainerEventExt.kt` — событие контейнера в `ContainerInteraction`; вход: `toInteraction(): ContainerInteraction`
 - Создать: `container/event/CreateContainerEventConsumer.kt` — получатель событий контейнера
 - Создать: `containerTest/event/CreateContainerEventConsumerSpec.kt` — `Click`, `LongPress`
@@ -133,22 +154,25 @@ PR 5, компонент:
   - контейнер заранее спрашивает ширину ребёнка, когда один ребёнок `fill` по ширине, другой `fill` по высоте с шириной `hug`, а размер контейнера не задан. Таким детям для измерения нужен размер друг друга, а второй раз измерить ребёнка Compose не даёт. Остальные случаи идут без вопроса. В груминге: «intrinsic-размеры не используем»; изменено при плане, согласовано 2027-01-02
   - на вопрос о ширине контейнер отвечает коротко: сумма ширин детей с промежутками или самая большая. Ответ Compose по умолчанию раскладывает всех детей заново, и работа удваивается с каждым уровнем вложенности (опыт, 4 уровня: 4 обращения к самому глубокому ребёнку вместо 14)
   - `min` сильнее места: контейнер `hug` растёт до `min`, а если его размер задан и меньше, ребёнок выходит за край, как `fixed`. Так же ведёт себя `min` вдоль оси; согласовано 2027-01-02
-  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже. Контейнер с закреплёнными задаёт линию сам — по остальным детям: метка в углу карточки её не сбивает
-  - граница: ленивый список и `BoxWithConstraints` о ширине не отвечают, Compose завершается ошибкой. Им задают ширину; написано в KDoc `ContainerView` и закреплено тестом
-  - граница: при переносе ребёнок `hug` × `fill` поперёк берёт размер самого большого ребёнка из всех строк, а не из своей. Строки известны только после его измерения
+  - базовую линию вложенного контейнера Compose берёт по самому верхнему тексту среди всех его детей, закреплённых тоже, а «текста нет» у вложенного контейнера принимает за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам — по детям в потоке. Опыт: текст под фото с закреплённой меткой, заголовок рядом вставал на 43 вместо 38
+  - граница: ленивый список и `BoxWithConstraints` о ширине не отвечают, Compose завершается ошибкой. Им задают ширину; написано в KDoc `ContainerView`, проверяется вручную
+  - граница: при переносе ребёнок `hug` × `fill` поперёк берёт размер самого большого ребёнка из всех строк, а не из своей. Строки известны только после его измерения. В `horizontalWrap` высота соседей `fill` по ширине при этом не в счёт. Детей без `fill` нет — спрашивается ширина, как в строке без переноса, и ребёнок получает высоту своей строки
   - порядок измерения уточнён при плане. В груминге: «без `fill` → `fill` вдоль → `fill` поперёк». В нём разделитель `fixed` × `fill` рядом с `fill` вдоль строки не учитывался бы при делении места, и строка вышла бы за край. Теперь известный размер вдоль оси (`fixed`, `min`, спрошенная ширина) резервируется заранее
   - ребёнок `fill` поперёк при `baseline` стоит у верха строки: он занимает её целиком, выравнивать нечего
   - при переносе `fill` занимает в строке место `min`, но не меньше пикселя; остаток строки делится после разбиения
   - своё распределение вместо `Arrangement` из Compose: `Arrangement.spacedBy` не даёт ребёнку выйти за край и накладывает детей друг на друга, когда места не хватает
   - событие превращает в `ContainerInteraction` отдельная функция: код внутри `@Composable` не входит в покрытие (`ARCH-5`)
-  - раскладки проверяются на сцене Compose через настоящий `ContainerMeasurePolicy`: `Measurable` создаёт только Compose. `ContainerScene` — вспомогательный код теста с комментарием «Исключение KT-TEST-6». Расчёты без `Measurable` — на числах в `commonTest`
+  - раскладка возвращает размер и места одним значением `ContainerPlacement`, а не пишет места в ребёнка: спека сравнивает результат с литералом через `shouldReturnTest`, собирать координаты не нужно. Изменено при переписывании плана, 2027-01-02
+  - ребёнок в спеке — мок `Measurable`: он отвечает только на то место, которое раскладка должна ему дать, и только один раз. Другое место или второе измерение роняет тест
+  - `ContainerMeasurePolicy` проверяется моками `MeasureScope` и `PlacementScope`: спека перехватывает блок размещения и сверяет вызовы через `verifySequence`. Проверено опытом, исключение из правил не понадобилось
+  - что зависит от самого Compose — письмо справа налево, прокрутка, ленивый список, вложенный контейнер — проверяется вручную в приёмке PR 7. В груминге: «`desktopTest` через `ImageComposeScene`»; изменено при плане, согласовано 2027-01-02
 - Как вписывается в систему: первый компонент библиотеки; следующие повторяют его устройство — `makeComponent`, `renderers`, `interactionConsumer`
 - Обратная совместимость: нужна — публичные функции `core` только добавляются
 - Запасной: нет — подход проверен в копии проекта
-- Отклонено: `CompositionLocal` для `renderers` — забытый падает на экране; лямбда рисования ребёнка — при изменении `Render` правится каждый вызов (`ARCH-6`); `Row`, `Column`, `FlowRow`, `FlowColumn`, `Box` и смешанный вариант — `fill` в `hug` растягивает контейнер до места родителя; `ConstraintLayout` — устарел, `max` и `baseline` без текста неверны; `FlexBox` — падает на `BoxWithConstraints`, не учитывает `max`; раскладка совсем без вопроса о ширине — колонка `hug` с фото во всю высоту и кнопкой во всю ширину выходит 300 вместо 80; расчёт `pinned` в `core` — расширение знало бы о родителе (`ARCH-3`)
+- Отклонено: спеки раскладки на `ImageComposeScene` — проект Compose не тестирует (`docs/project/deviations.md`), а сборщик координат — логика в тесте (`KT-TEST-6`); `CompositionLocal` для `renderers` — забытый падает на экране; лямбда рисования ребёнка — при изменении `Render` правится каждый вызов (`ARCH-6`); `Row`, `Column`, `FlowRow`, `FlowColumn`, `Box` и смешанный вариант — `fill` в `hug` растягивает контейнер до места родителя; `ConstraintLayout` — устарел, `max` и `baseline` без текста неверны; `FlexBox` — падает на `BoxWithConstraints`, не учитывает `max`; раскладка совсем без вопроса о ширине — колонка `hug` с фото во всю высоту и кнопкой во всю ширину выходит 300 вместо 80; расчёт `pinned` в `core` — расширение знало бы о родителе (`ARCH-3`)
 
 ## Технические детали
-- Структуры данных и изменения: `LinearArrangement` — `orientation`, `isWrap`, `isBaseline`, `alignment`, `distribution`, `lineDistribution`. `AxisDistribution` — `Packed(gap, position)` или `SpaceBetween`. `AxisPin` — `Start`, `Center`, `End`, `Stretch`
+- Структуры данных и изменения: `LinearArrangement` — `orientation`, `isWrap`, `isBaseline`, `alignment`, `distribution`, `lineDistribution`. `AxisDistribution` — `Packed(gap, position)` или `SpaceBetween`. `AxisPin` — `Start`, `Center`, `End`, `Stretch`. `ContainerPlacement` — `size` и `offsets`, места в порядке переданных детей
 - Параметры и форматы: размеры — в пикселях; нет границы — `Constraints.Infinity`; `x` отсчитывается от начальной стороны, при письме справа налево его отражает `placeRelative`. Область закрепления: ноль — начало содержимого, у области от края начало отрицательное
 - Поток обработки, строка и колонка:
   1. дети без `fill`, по порядку, каждому — остаток места
@@ -177,12 +201,20 @@ PR 5, компонент:
   - [x] Задача 8: общая базовая линия
   - [x] Задача 9: место закреплённого ребёнка
   - [x] Приёмка
-- PR 4: дети располагаются по модели `arrangement`
-  - [ ] Задача 10: раскладка детей
+- PR 4: влитая часть контейнера соответствует правилам
+  - [ ] Задача 10: раскладка строк лежит в своих пакетах
+  - [ ] Задача 11: правила проекта запрещают тесты, которые запускают Compose
   - [ ] Приёмка
-- PR 5: `ContainerView` рисует контейнер из модели
-  - [ ] Задача 11: событие контейнера становится `ContainerInteraction`
-  - [ ] Задача 12: `ContainerView`
+- PR 5: строка и колонка считают места детей
+  - [ ] Задача 12: раскладка строками
+  - [ ] Приёмка
+- PR 6: дети располагаются по модели `arrangement`
+  - [ ] Задача 13: наложение
+  - [ ] Задача 14: раскладка целиком
+  - [ ] Приёмка
+- PR 7: `ContainerView` рисует контейнер из модели
+  - [ ] Задача 15: событие контейнера становится `ContainerInteraction`
+  - [ ] Задача 16: `ContainerView`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов): нет
@@ -2022,151 +2054,108 @@ PR 5, компонент:
 - [x] Место ребёнка считается по размерам соседей и контейнера — проверено спеками
 - [x] Крайние случаи обработаны: ребёнок длиннее строки, `min` больше соседей и области, смещения больше области, детей нет
 
-## PR 4: дети располагаются по модели `arrangement`
-**Объём:** модуль `uidesign-compose-container` — измерение детей, пять раскладок, `pinned`; ≈ 16 файлов
+## PR 4: влитая часть контейнера соответствует правилам
+**Объём:** модуль `uidesign-compose-container` — переносы по пакетам; `docs/project/deviations.md`; ≈ 4 файла в лимите, ещё 9 — перенос без правок, кроме `package`
 
-### Задача 10: раскладка детей
-- Создать: `container/arrangement/ContainerChild.kt` — измеряемый ребёнок
-- Создать: `container/arrangement/LinearChild.kt` — ребёнок относительно оси раскладки
-- Создать: `container/arrangement/LinearLine.kt` — одна строка детей
-- Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки
-- Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
-- Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
-- Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — `createMeasurer`
-- Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
-- Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком, ответ о ширине
-- Создать: `containerDesktopTest/arrangement/SceneChild.kt`, `ContainerScene.kt` — сцена
-- Создать: `containerDesktopTest/arrangement/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
-- Создать: `containerDesktopTest/arrangement/OverlayMeasurerSpec.kt` — наложение
-- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — контейнер с отступами
+### Задача 10: раскладка строк лежит в своих пакетах
+- Перенести: `container/arrangement/LinearArrangement.kt`, `CreateLineRanges.kt`, `CreateFillSizes.kt` → `container/arrangement/linear/`
+- Перенести: `container/arrangement/GetStretchedSize.kt` → `container/arrangement/measuring/`
+- Перенести: `containerTest/arrangement/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt`, `CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` → `containerTest/arrangement/linear/`
+- Перенести: `containerTest/arrangement/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` → `containerTest/arrangement/measuring/`
+- Изменить: `container/arrangement/CreateFillSizes.kt:12` — ветки `if` на своих строках
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:10`, `containerTest/arrangement/ContainerArrangementExtSpec.kt:17` — импорт `LinearArrangement`
 
-Задача не делится: тесты раскладок вызывают настоящий `ContainerMeasurePolicy`, а он собирается только со всеми пятью раскладками.
+Вид — рефакторинг без изменения поведения: проверки в спеках остаются прежними, меняются только пакеты и импорты.
 
-- [ ] 1. Тест: раскладки на сцене 300 × 300.
-  Файл `containerDesktopTest/arrangement/SceneChild.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.runtime.Composable
-  import androidx.compose.ui.Modifier
-  import io.github.nakulov.uidesign.core.layout.Layout
-
-  class SceneChild(
-      val layout: Layout,
-      val contentConsumer: @Composable (Modifier) -> Unit,
-  )
+- [ ] 1. Перенести файлы, по одной команде:
   ```
-  Файл `containerDesktopTest/arrangement/ContainerScene.kt`:
+  mkdir -p uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{linear,measuring}
+  mkdir -p uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{linear,measuring}
+  git mv uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{LinearArrangement,CreateLineRanges,CreateFillSizes}.kt uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/linear/
+  git mv uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/GetStretchedSize.kt uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/measuring/
+  git mv uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{CreateFillSizesSpec,CreateFillSizesSpecData,CreateLineRangesSpec,CreateLineRangesSpecData}.kt uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/linear/
+  git mv uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{GetStretchedSizeSpec,GetStretchedSizeSpecData}.kt uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/measuring/
+  ```
+- [ ] 2. Первая строка каждого перенесённого файла — новый пакет.
+  В семи файлах `linear/`, основных и тестовых:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.foundation.layout.Box
-  import androidx.compose.runtime.Composable
-  import androidx.compose.runtime.CompositionLocalProvider
-  import androidx.compose.ui.ImageComposeScene
-  import androidx.compose.ui.Modifier
-  import androidx.compose.ui.layout.LayoutCoordinates
-  import androidx.compose.ui.layout.layoutId
-  import androidx.compose.ui.layout.onGloballyPositioned
-  import androidx.compose.ui.layout.positionInRoot
-  import androidx.compose.ui.platform.LocalLayoutDirection
-  import androidx.compose.ui.unit.IntRect
-  import androidx.compose.ui.unit.LayoutDirection
-  import androidx.compose.ui.unit.round
-  import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
-  import io.github.nakulov.uidesign.compose.core.layout.hug
-  import io.github.nakulov.uidesign.compose.core.layout.makeLayout
-  import io.github.nakulov.uidesign.compose.core.padding.makePadding
-  import io.github.nakulov.uidesign.compose.core.padding.toPaddingValues
-  import io.github.nakulov.uidesign.core.layout.Layout
-  import io.github.nakulov.uidesign.core.padding.Padding
-  import io.github.nakulov.uidesign.foundation.spacing.Spacing
-  import androidx.compose.ui.layout.Layout as ComposeLayout
-
-  private const val SCENE_SIZE = 300
-
-  // Исключение KT-TEST-6: Compose отдаёт места детей только обратным вызовом после раскладки. Функция собирает их в
-  // список, который сравнивается с ожидаемым целиком.
-  class ContainerScene(
-      private val arrangement: ContainerArrangement,
-      private val layout: Layout = Layout.hug,
-      private val padding: Padding = Padding.All(value = Spacing.Zero),
-      private val layoutDirection: LayoutDirection = LayoutDirection.Ltr,
-      private val parentModifier: Modifier = Modifier,
-  ) {
-
-      // Место контейнера, затем места детей по порядку — в сцене 300 × 300, один dp — один пиксель.
-      fun getBounds(children: List<SceneChild>): List<IntRect> {
-          val bounds = MutableList(children.size + 1) { IntRect.Zero }
-          val scene = ImageComposeScene(width = SCENE_SIZE, height = SCENE_SIZE) {
-              CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
-                  Box(parentModifier) {
-                      Container(children) { index, place -> bounds[index] = getBounds(place) }
-                  }
-              }
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
+  ```
+  В трёх файлах `measuring/`, основном и тестовых:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
+  ```
+- [ ] 3. Импорт в `container/arrangement/ContainerArrangementExt.kt` — после импорта `distribution.toAxisDistribution`, в `containerTest/arrangement/ContainerArrangementExtSpec.kt` — после импорта `distribution.AxisDistribution`:
+  ```kotlin
+  import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArrangement
+  ```
+- [ ] 4. В `container/arrangement/linear/CreateFillSizes.kt` последний `return` функции `createFillSizes` заменить на:
+  ```kotlin
+      return sizes.mapIndexed { index, size ->
+          if (index in growing) {
+              size + 1
+          } else {
+              size
           }
-          scene.render()
-          scene.close()
-          return bounds
       }
-
-      @Composable
-      private fun Container(children: List<SceneChild>, placeConsumer: (Int, LayoutCoordinates) -> Unit) {
-          val modifier = Modifier.onGloballyPositioned { place -> placeConsumer(/* p1 = */ 0, place) }
-              .makeLayout(layout)
-              .makePadding(padding)
-          ComposeLayout(
-              content = {
-                  children.forEachIndexed { index, child ->
-                      val childModifier = Modifier.layoutId(child.layout)
-                          .onGloballyPositioned { place -> placeConsumer(index + 1, place) }
-                          .makeLayout(child.layout)
-                      child.contentConsumer(childModifier)
-                  }
-              },
-              modifier,
-              ContainerMeasurePolicy(arrangement, padding.toPaddingValues()),
-          )
-      }
-
-      private fun getBounds(place: LayoutCoordinates): IntRect {
-          val position = place.positionInRoot()
-          return IntRect(position.round(), place.size)
-      }
-  }
   ```
-  Файл `containerDesktopTest/arrangement/LinearMeasurerSpecData.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+- [ ] 5. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [ ] 6. Коммит. `task commit` не берёт удаления старых путей после `git mv`. Если `git status --short` после коммита показывает строки `D`, добавить их: `git add --update uidesign-compose-container`, затем `git commit --amend --no-edit`. В итоге `git status --short` этих строк не показывает
 
-  import androidx.compose.foundation.layout.Box
-  import androidx.compose.foundation.layout.size
-  import androidx.compose.foundation.lazy.LazyColumn
-  import androidx.compose.foundation.lazy.LazyRow
-  import androidx.compose.ui.Modifier
+### Задача 11: правила проекта запрещают тесты, которые запускают Compose
+- Изменить: `docs/project/deviations.md:12` — причина отступления `KT-TEST-7`
+
+Тест: не применим — документ без логики.
+
+- [ ] 1. Строку 12 таблицы заменить на:
+  ```
+  | `KT-TEST-7` | функции `@Composable` в модулях библиотеки не входят в подсчёт покрытия | Compose не тестируем: `ImageComposeScene` и других тестов, которые запускают Compose, не пишем; вид проверяем запуском сэмпла |
+  ```
+- [ ] 2. Коммит
+
+### Приёмка
+- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [ ] В корне пакета `arrangement` остались только `ContainerArrangementExt.kt` и его спека с данными
+- [ ] Поведение прежнее: в спеках изменились только `package` и `import`
+
+## PR 5: строка и колонка считают места детей
+**Объём:** модуль `uidesign-compose-container` — измерение ребёнка, раскладка строками; ≈ 10 файлов
+
+### Задача 12: раскладка строками
+- Создать: `container/arrangement/measuring/ContainerChild.kt` — измеряемый ребёнок
+- Создать: `container/arrangement/measuring/ContainerPlacement.kt` — размер контейнера с местами детей
+- Создать: `container/arrangement/measuring/ContainerMeasurer.kt` — общий вид раскладки
+- Создать: `container/arrangement/linear/LinearChild.kt` — ребёнок относительно оси раскладки
+- Создать: `container/arrangement/linear/LinearLine.kt` — одна строка детей
+- Создать: `container/arrangement/linear/LinearMeasurer.kt` — раскладка строками
+- Создать: `containerTest/arrangement/measuring/ContainerChildSpec.kt`, `ContainerChildSpecData.kt` — место ребёнка, базовая линия; дети на моках
+- Создать: `containerTest/arrangement/linear/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
+
+Задача не делится: ветки `ContainerChild` покрывает только раскладка, без неё порог покрытия 100 не набирается.
+
+- [ ] 1. Тест: место ребёнка, строки и колонки в месте 300 × 300.
+  Файл `containerTest/arrangement/measuring/ContainerChildSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
+
+  import androidx.compose.ui.layout.AlignmentLine
   import androidx.compose.ui.layout.FirstBaseline
-  import androidx.compose.ui.unit.IntOffset
-  import androidx.compose.ui.unit.IntRect
+  import androidx.compose.ui.layout.LayoutIdParentData
+  import androidx.compose.ui.layout.Measurable
+  import androidx.compose.ui.layout.Placeable
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.Density
   import androidx.compose.ui.unit.IntSize
-  import androidx.compose.ui.unit.constrainHeight
-  import androidx.compose.ui.unit.constrainWidth
-  import androidx.compose.ui.unit.dp
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerVerticalAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
-  import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
-  import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
-  import io.github.nakulov.uidesign.components.container.definitions.distribution.vertical.ContainerVerticalDistribution
-  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
   import io.github.nakulov.uidesign.compose.core.layout.fillWidth
   import io.github.nakulov.uidesign.compose.core.layout.hug
   import io.github.nakulov.uidesign.core.layout.Layout
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
   import io.github.nakulov.uidesign.foundation.size.Size
-  import io.github.nakulov.uidesign.foundation.spacing.Spacing
-  import androidx.compose.ui.layout.Layout as ComposeLayout
+  import io.mockk.every
+  import io.mockk.mockk
+
+  private const val SECOND_MEASURE = "Ребёнок измерен второй раз"
 
   fun makeFixed(size: Int): LayoutDimension {
       return LayoutDimension(sizing = LayoutSizing.Fixed(value = Size.Custom(value = size)))
@@ -2188,988 +2177,968 @@ PR 5, компонент:
       return LayoutDimension(sizing = LayoutSizing.Fill, min = Size.Custom(value = min))
   }
 
-  fun makeBlock(size: IntSize, layout: Layout): SceneChild {
-      return SceneChild(layout) { modifier ->
-          ComposeLayout(modifier) { _, constraints ->
-              layout(constraints.constrainWidth(size.width), constraints.constrainHeight(size.height)) {
-                  // Внутри блока располагать нечего.
-              }
-          }
+  fun makePlaceable(size: IntSize): Placeable {
+      return makeTextPlaceable(size, AlignmentLine.Unspecified)
+  }
+
+  fun makeTextPlaceable(size: IntSize, baseline: Int): Placeable {
+      return mockk {
+          every { width } returns size.width
+          every { height } returns size.height
+          every { this@mockk[FirstBaseline] } returns baseline
       }
   }
 
-  fun makeHugBlock(size: IntSize): SceneChild {
-      return makeBlock(size, Layout.hug)
-  }
-
-  fun makeDivider(): SceneChild {
-      return makeBlock(IntSize.Zero, Layout(width = makeFixed(size = 1), height = makeFill()))
-  }
-
-  fun makeText(size: IntSize, baseline: Int): SceneChild {
-      return SceneChild(Layout.hug) { modifier ->
-          ComposeLayout(modifier) { _, _ ->
-              layout(
-                  size.width,
-                  size.height,
-                  mapOf(FirstBaseline to baseline),
-              ) {
-                  // Внутри текста располагать нечего.
-              }
-          }
+  // Ребёнок знает один ответ: в месте constraints он становится placeable. Другое место, второе измерение и вопрос о
+  // ширине роняют тест, поэтому спека проверяет и то, какое место раскладка дала ребёнку.
+  fun makeMeasurable(
+      layout: Layout,
+      constraints: Constraints,
+      placeable: Placeable,
+  ): Measurable {
+      val layoutIdData = makeLayoutIdData(layout)
+      return mockk {
+          every { parentData } returns layoutIdData
+          every { measure(constraints) } returns placeable andThenThrows IllegalStateException(SECOND_MEASURE)
       }
   }
 
-  fun makeLazyColumn(itemCount: Int): SceneChild {
-      return SceneChild(Layout.hug) { modifier ->
-          LazyColumn(modifier) {
-              items(itemCount) {
-                  Box(Modifier.size(width = 50.dp, height = 10.dp))
-              }
-          }
+  // Компонент не применил modifier, поэтому своего Layout контейнеру не передал.
+  fun makeMeasurableWithoutLayout(): Measurable {
+      return mockk {
+          every { parentData } returns null
       }
   }
 
-  fun makeLazyRow(layout: Layout): SceneChild {
-      return SceneChild(layout) { modifier ->
-          LazyRow(modifier) {
-              items(count = 2) {
-                  Box(Modifier.size(width = 50.dp, height = 10.dp))
-              }
-          }
+  internal fun makeChild(
+      layout: Layout,
+      constraints: Constraints,
+      size: IntSize,
+  ): ContainerChild {
+      val measurable = makeMeasurable(
+          layout,
+          constraints,
+          makePlaceable(size),
+      )
+      return ContainerChild(measurable, makeDensity())
+  }
+
+  internal fun makeHugChild(constraints: Constraints, size: IntSize): ContainerChild {
+      return makeChild(
+          Layout.hug,
+          constraints,
+          size,
+      )
+  }
+
+  internal fun makeFillWidthChild(constraints: Constraints, size: IntSize): ContainerChild {
+      return makeChild(
+          Layout.fillWidth,
+          constraints,
+          size,
+      )
+  }
+
+  internal fun makeTextChild(
+      constraints: Constraints,
+      size: IntSize,
+      baseline: Int,
+  ): ContainerChild {
+      val measurable = makeMeasurable(
+          Layout.hug,
+          constraints,
+          makeTextPlaceable(size, baseline),
+      )
+      return ContainerChild(measurable, makeDensity())
+  }
+
+  // Ребёнок, ширину которого раскладка спрашивает до измерения.
+  internal fun makeAskedChild(
+      layout: Layout,
+      contentWidth: Int,
+      constraints: Constraints,
+      size: IntSize,
+  ): ContainerChild {
+      val layoutIdData = makeLayoutIdData(layout)
+      val placeable = makePlaceable(size)
+      val measurable = mockk<Measurable> {
+          every { parentData } returns layoutIdData
+          every { maxIntrinsicWidth(Constraints.Infinity) } returns contentWidth
+          every { measure(constraints) } returns placeable andThenThrows IllegalStateException(SECOND_MEASURE)
       }
+      return ContainerChild(measurable, makeDensity())
   }
 
-  fun makeStretchedColumn(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 80, height = 20)),
-          makeBlock(IntSize.Zero, Layout(width = makeFill(), height = makeFixed(size = 1))),
-      )
+  // Один dp — один пиксель.
+  fun makeDensity(): Density {
+      return Density(density = 1f)
   }
 
-  fun makeStretchedColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 21)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 20)),
-          IntRect(IntOffset(x = 0, y = 20), IntSize(width = 80, height = 1)),
-      )
-  }
-
-  // Ребёнок 80, fill с min 100 и ещё один fill.
-  fun makeMinColumn(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 80, height = 20)),
-          makeBlock(IntSize(width = 0, height = 10), Layout(width = makeMinFill(min = 100), height = makeHug())),
-          makeBlock(IntSize(width = 0, height = 10), Layout.fillWidth),
-      )
-  }
-
-  fun makeMinColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 20)),
-          IntRect(IntOffset(x = 0, y = 20), IntSize(width = 100, height = 10)),
-          IntRect(IntOffset(x = 0, y = 30), IntSize(width = 100, height = 10)),
-      )
-  }
-
-  fun makeNarrowMinColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 90, height = 40)),
-          IntRect(IntOffset(x = 10, y = 0), IntSize(width = 80, height = 20)),
-          IntRect(IntOffset(x = -10, y = 20), IntSize(width = 100, height = 10)),
-          IntRect(IntOffset(x = 0, y = 30), IntSize(width = 90, height = 10)),
-      )
-  }
-
-  // Текст высотой 40 и разделитель fill с min 60.
-  fun makeMinDividerRow(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 50, height = 40)),
-          makeBlock(IntSize.Zero, Layout(width = makeFixed(size = 1), height = makeMinFill(min = 60))),
-      )
-  }
-
-  fun makeMinDividerRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 51, height = 60)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 50, height = 40)),
-          IntRect(IntOffset(x = 50, y = 0), IntSize(width = 1, height = 60)),
-      )
-  }
-
-  fun makeMaxRow(): List<SceneChild> {
-      return listOf(
-          makeBlock(IntSize(width = 0, height = 10), Layout(width = makeMaxFill(max = 64), height = makeHug())),
-          makeBlock(IntSize(width = 0, height = 10), Layout.fillWidth),
-      )
-  }
-
-  fun makeMaxRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 10)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 64, height = 10)),
-          IntRect(IntOffset(x = 64, y = 0), IntSize(width = 236, height = 10)),
-      )
-  }
-
-  fun makeDividerRow(): List<SceneChild> {
-      return listOf(makeBlock(IntSize(width = 50, height = 40), Layout.fillWidth), makeDivider())
-  }
-
-  fun makeDividerRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 299, height = 40)),
-          IntRect(IntOffset(x = 299, y = 0), IntSize(width = 1, height = 40)),
-      )
-  }
-
-  fun makeLazyListColumn(): List<SceneChild> {
-      return listOf(makeLazyColumn(itemCount = 2), makeHugBlock(IntSize(width = 30, height = 20)))
-  }
-
-  fun makeLazyListColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 50, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 50, height = 20)),
-          IntRect(IntOffset(x = 0, y = 20), IntSize(width = 30, height = 20)),
-      )
-  }
-
-  fun makeShrunkRow(): List<SceneChild> {
-      return listOf(makeHugBlock(IntSize(width = 250, height = 10)), makeHugBlock(IntSize(width = 100, height = 10)))
-  }
-
-  fun makeShrunkRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 10)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 250, height = 10)),
-          IntRect(IntOffset(x = 250, y = 0), IntSize(width = 50, height = 10)),
-      )
-  }
-
-  // Место единственного ребёнка, который занял контейнер целиком.
-  fun makeFullBounds(size: IntSize): List<IntRect> {
-      return listOf(IntRect(IntOffset.Zero, size), IntRect(IntOffset.Zero, size))
-  }
-
-  // Текст во всю ширину и кнопка во всю высоту.
-  fun makeButtonRow(): List<SceneChild> {
-      return listOf(
-          makeBlock(IntSize(width = 100, height = 40), Layout.fillWidth),
-          makeBlock(IntSize(width = 60, height = 20), Layout.fillHeight),
-      )
-  }
-
-  fun makeLazyButtonRow(layout: Layout): List<SceneChild> {
-      return listOf(makeBlock(IntSize(width = 100, height = 40), Layout.fillWidth), makeLazyRow(layout))
-  }
-
-  fun makeButtonRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 240, height = 40)),
-          IntRect(IntOffset(x = 240, y = 0), IntSize(width = 60, height = 40)),
-      )
-  }
-
-  fun makeIconButtonRow(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 24, height = 24)),
-          makeBlock(IntSize(width = 100, height = 40), Layout.fillWidth),
-          makeBlock(IntSize(width = 60, height = 20), Layout.fillHeight),
-      )
-  }
-
-  fun makeIconButtonRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 24, height = 24)),
-          IntRect(IntOffset(x = 24, y = 0), IntSize(width = 216, height = 40)),
-          IntRect(IntOffset(x = 240, y = 0), IntSize(width = 60, height = 40)),
-      )
-  }
-
-  fun makeTwoButtonRow(): List<SceneChild> {
-      return listOf(
-          makeBlock(IntSize(width = 100, height = 40), Layout.fillWidth),
-          makeBlock(IntSize(width = 200, height = 20), Layout.fillHeight),
-          makeBlock(IntSize(width = 200, height = 20), Layout.fillHeight),
-      )
-  }
-
-  fun makeTwoButtonRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 0, height = 40)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 200, height = 40)),
-          IntRect(IntOffset(x = 200, y = 0), IntSize(width = 100, height = 40)),
-      )
-  }
-
-  // Фото во всю высоту и кнопка во всю ширину.
-  fun makePhotoColumn(): List<SceneChild> {
-      return listOf(
-          makeBlock(IntSize(width = 80, height = 50), Layout.fillHeight),
-          makeBlock(IntSize(width = 60, height = 20), Layout.fillWidth),
-      )
-  }
-
-  fun makePhotoColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 300)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 280)),
-          IntRect(IntOffset(x = 0, y = 280), IntSize(width = 80, height = 20)),
-      )
-  }
-
-  fun makeBaselineChildren(): List<SceneChild> {
-      return listOf(
-          makeText(IntSize(width = 30, height = 20), baseline = 15),
-          makeHugBlock(IntSize(width = 10, height = 10)),
-          makeDivider(),
-      )
-  }
-
-  fun makeBaselineBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 41, height = 20)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 30, height = 20)),
-          IntRect(IntOffset(x = 30, y = 5), IntSize(width = 10, height = 10)),
-          IntRect(IntOffset(x = 40, y = 0), IntSize(width = 1, height = 20)),
-      )
-  }
-
-  fun makeBaselineFillChildren(): List<SceneChild> {
-      return listOf(
-          makeText(IntSize(width = 30, height = 20), baseline = 15),
-          makeHugBlock(IntSize(width = 10, height = 40)),
-          makeBlock(IntSize(width = 20, height = 10), Layout.fillHeight),
-      )
-  }
-
-  fun makeBaselineFillBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 60, height = 45)),
-          IntRect(IntOffset(x = 0, y = 25), IntSize(width = 30, height = 20)),
-          IntRect(IntOffset(x = 30, y = 0), IntSize(width = 10, height = 40)),
-          IntRect(IntOffset(x = 40, y = 0), IntSize(width = 20, height = 45)),
-      )
-  }
-
-  fun makeWrapChildren(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 200, height = 20)),
-          makeHugBlock(IntSize(width = 80, height = 10)),
-          makeHugBlock(IntSize(width = 150, height = 10)),
-      )
-  }
-
-  fun makeWrapBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 288, height = 34)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 200, height = 20)),
-          IntRect(IntOffset(x = 208, y = 0), IntSize(width = 80, height = 10)),
-          IntRect(IntOffset(x = 0, y = 24), IntSize(width = 150, height = 10)),
-      )
-  }
-
-  fun makeWrapFillChildren(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 200, height = 10)),
-          makeBlock(IntSize(width = 0, height = 10), Layout.fillWidth),
-          makeHugBlock(IntSize(width = 300, height = 10)),
-          makeBlock(IntSize(width = 0, height = 10), Layout.fillWidth),
-      )
-  }
-
-  fun makeWrapFillBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 30)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 200, height = 10)),
-          IntRect(IntOffset(x = 208, y = 0), IntSize(width = 92, height = 10)),
-          IntRect(IntOffset(x = 0, y = 10), IntSize(width = 300, height = 10)),
-          IntRect(IntOffset(x = 0, y = 20), IntSize(width = 300, height = 10)),
-      )
-  }
-
-  fun makeWrapCrossFillChildren(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 40, height = 20)),
-          makeBlock(IntSize(width = 40, height = 10), Layout.fillHeight),
-      )
-  }
-
-  fun makeWrapCrossFillBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 88, height = 20)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 40, height = 20)),
-          IntRect(IntOffset(x = 48, y = 0), IntSize(width = 40, height = 20)),
-      )
-  }
-
-  // Каждый ребёнок занимает свою строку, высоту обоим задаёт только контейнер.
-  fun makeFillLines(firstHeight: LayoutDimension): List<SceneChild> {
-      return listOf(
-          makeBlock(IntSize.Zero, Layout(width = makeFixed(size = 200), height = firstHeight)),
-          makeBlock(IntSize.Zero, Layout(width = makeFixed(size = 200), height = makeFill())),
-      )
-  }
-
-  fun makeFillLineBounds(first: Int, second: Int): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 200, height = 100)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 200, height = first)),
-          IntRect(IntOffset(x = 0, y = first), IntSize(width = 200, height = second)),
-      )
-  }
-
-  fun makeWrapColumnChildren(): List<SceneChild> {
-      return listOf(
-          makeHugBlock(IntSize(width = 10, height = 30)),
-          makeHugBlock(IntSize(width = 20, height = 50)),
-          makeHugBlock(IntSize(width = 30, height = 60)),
-      )
-  }
-
-  fun makeWrapColumnBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 54, height = 100)),
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 10, height = 30)),
-          IntRect(IntOffset(x = 0, y = 50), IntSize(width = 20, height = 50)),
-          IntRect(IntOffset(x = 24, y = 0), IntSize(width = 30, height = 60)),
-      )
-  }
-
-  fun makeRow(alignment: ContainerRowAlignment): ContainerArrangement {
-      return ContainerArrangement.Horizontal(alignment = alignment, distribution = makeStartDistribution(Spacing.Zero))
-  }
-
-  fun makeColumn(alignment: ContainerHorizontalAlignment): ContainerArrangement {
-      return ContainerArrangement.Vertical(
-          alignment = alignment,
-          distribution = ContainerVerticalDistribution.Packed(
-              gap = Spacing.Zero,
-              position = ContainerVerticalAlignment.Top,
-          ),
-      )
-  }
-
-  fun makeWrapRow(lineDistribution: ContainerLineDistribution): ContainerArrangement {
-      return ContainerArrangement.HorizontalWrap(
-          alignment = ContainerRowAlignment.Top,
-          distribution = makeStartDistribution(Spacing.S),
-          lineDistribution = lineDistribution,
-      )
-  }
-
-  fun makeWrapColumn(): ContainerArrangement {
-      return ContainerArrangement.VerticalWrap(
-          alignment = ContainerHorizontalAlignment.Start,
-          distribution = ContainerVerticalDistribution.SpaceBetween,
-          lineDistribution = ContainerLineDistribution.Packed(gap = Spacing.Xs),
-      )
-  }
-
-  private fun makeStartDistribution(gap: Spacing): ContainerHorizontalDistribution {
-      return ContainerHorizontalDistribution.Packed(gap = gap, position = ContainerHorizontalAlignment.Start)
+  fun makeLayoutIdData(layout: Layout): LayoutIdParentData {
+      return mockk {
+          every { layoutId } returns layout
+      }
   }
   ```
-  Файл `containerDesktopTest/arrangement/LinearMeasurerSpec.kt`:
+  Файл `containerTest/arrangement/measuring/ContainerChildSpec.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
 
-  import androidx.compose.foundation.ScrollState
-  import androidx.compose.foundation.verticalScroll
-  import androidx.compose.ui.Modifier
-  import androidx.compose.ui.unit.IntOffset
-  import androidx.compose.ui.unit.IntRect
+  import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.IntSize
   import io.github.nakulov.kotestkit.TestOptions
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldReturnTest
-  import io.github.nakulov.kotestkit.shouldThrowExactlyTest
   import io.github.nakulov.kotestkit.withGivens
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
-  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
-  import io.github.nakulov.uidesign.compose.core.layout.fillWidth
+  import io.github.nakulov.uidesign.compose.core.layout.hug
   import io.github.nakulov.uidesign.core.layout.Layout
-  import io.github.nakulov.uidesign.foundation.spacing.Spacing
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class ContainerChildSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val constraints = Constraints(maxWidth = 300, maxHeight = 200)
+      val size = IntSize(width = 30, height = 20)
+
+      shouldReturnTest(
+          expected = Layout.hug,
+          options = TestOptions(name = "ребёнок не применил modifier — в потоке по содержимому"),
+      ) {
+          ContainerChild(makeMeasurableWithoutLayout(), makeDensity()).layout
+      }
+
+      withGivens(
+          nameFn = { case -> "базовая линия: ${case.arg1}" },
+          case(
+              arg1 = "у текста — своя",
+              arg2 = makeTextChild(
+                  constraints,
+                  size,
+                  baseline = 15,
+              ),
+              arg3 = 15,
+          ),
+          case(
+              arg1 = "без текста — нижний край",
+              arg2 = makeHugChild(constraints, size),
+              arg3 = 20,
+          ),
+      ) { _, child, expected ->
+          shouldReturnTest(expected) {
+              child.measure(maxWidth = 300, maxHeight = 200)
+              child.baseline
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "место ребёнка: ${case.arg1}" },
+          case(
+              arg1 = "fixed не ограничено",
+              arg2 = makeFixed(size = 400),
+              arg3 = Constraints(maxHeight = 200),
+          ),
+          case(
+              arg1 = "min больше места",
+              arg2 = makeMinFill(min = 400),
+              arg3 = Constraints(maxWidth = 400, maxHeight = 200),
+          ),
+      ) { _, width, expectedConstraints ->
+          val child = makeChild(
+              Layout(width = width, height = makeHug()),
+              expectedConstraints,
+              IntSize(width = 400, height = 20),
+          )
+          shouldReturnTest(expected = 400) {
+              child.measure(maxWidth = 300, maxHeight = 200)
+              child.width
+          }
+      }
+  })
+  ```
+  Файл `containerTest/arrangement/linear/LinearMeasurerSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
+
+  import androidx.compose.foundation.gestures.Orientation
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeAskedChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFill
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFillWidthChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFixed
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeHug
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeHugChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMaxFill
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMinFill
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeTextChild
+  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
+  import io.github.nakulov.uidesign.core.layout.Layout
+  import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
+
+  internal fun makeStretchedColumn(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 299), IntSize(width = 80, height = 20)),
+          makeChild(
+              Layout(width = makeFill(), height = makeFixed(size = 1)),
+              Constraints(maxWidth = 80),
+              IntSize(width = 80, height = 1),
+          ),
+      )
+  }
+
+  internal fun makeStretchedColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 80, height = 21),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 0, y = 20)),
+      )
+  }
+
+  // Ребёнок 80, fill с min 100 и ещё один fill.
+  internal fun makeMinColumn(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 20)),
+          makeMinFillChild(),
+          makeFillWidthChild(Constraints(maxWidth = 100, maxHeight = 270), IntSize(width = 100, height = 10)),
+      )
+  }
+
+  internal fun makeMinColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 100, height = 40),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 0, y = 20),
+              IntOffset(x = 0, y = 30),
+          ),
+      )
+  }
+
+  // Те же дети в колонке шириной 90: fill с min 100 всё равно получает 100.
+  internal fun makeNarrowMinColumn(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 90, maxHeight = 300), IntSize(width = 80, height = 20)),
+          makeMinFillChild(),
+          makeFillWidthChild(Constraints(maxWidth = 90, maxHeight = 270), IntSize(width = 90, height = 10)),
+      )
+  }
+
+  internal fun makeNarrowMinColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 90, height = 40),
+          offsets = listOf(
+              IntOffset(x = 10, y = 0),
+              IntOffset(x = -10, y = 20),
+              IntOffset(x = 0, y = 30),
+          ),
+      )
+  }
+
+  internal fun makeFixedColumn(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout(width = makeFixed(size = 200), height = makeHug()),
+              Constraints(maxHeight = 300),
+              IntSize(width = 200, height = 10),
+          ),
+      )
+  }
+
+  internal fun makeFixedColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 64, height = 10),
+          offsets = listOf(IntOffset(x = -136, y = 0)),
+      )
+  }
+
+  internal fun makeFillColumn(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)),
+      )
+  }
+
+  internal fun makeFillColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(size = IntSize(width = 300, height = 10), offsets = listOf(IntOffset.Zero))
+  }
+
+  // Фото во всю высоту и кнопка во всю ширину.
+  internal fun makePhotoColumn(): List<ContainerChild> {
+      return listOf(
+          makeAskedChild(
+              layout = Layout.fillHeight,
+              contentWidth = 80,
+              constraints = Constraints(maxWidth = 300, maxHeight = 280),
+              size = IntSize(width = 80, height = 280),
+          ),
+          makeFillWidthChild(Constraints(maxWidth = 80, maxHeight = 300), IntSize(width = 80, height = 20)),
+      )
+  }
+
+  internal fun makePhotoColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 80, height = 300),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 0, y = 280)),
+      )
+  }
+
+  // У прокрутки нет границы по высоте.
+  internal fun makeScrollColumn(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout.fillHeight,
+              Constraints(maxWidth = 300),
+              IntSize(width = 20, height = 15),
+          ),
+      )
+  }
+
+  internal fun makeScrollColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(size = IntSize(width = 20, height = 15), offsets = listOf(IntOffset.Zero))
+  }
+
+  internal fun makeScrollRow(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout(width = makeFixed(size = 20), height = makeFill()),
+              Constraints(),
+              IntSize(width = 20, height = 15),
+          ),
+      )
+  }
+
+  internal fun makeScrollRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(size = IntSize(width = 20, height = 15), offsets = listOf(IntOffset.Zero))
+  }
+
+  // Текст высотой 40 и разделитель fill с min 60.
+  internal fun makeMinDividerRow(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 50, height = 40)),
+          makeChild(
+              Layout(width = makeFixed(size = 1), height = makeMinFill(min = 60)),
+              Constraints(maxHeight = 60),
+              IntSize(width = 1, height = 60),
+          ),
+      )
+  }
+
+  internal fun makeMinDividerRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 51, height = 60),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 50, y = 0)),
+      )
+  }
+
+  // Второму ребёнку нужно 100, но осталось 50.
+  internal fun makeShrunkRow(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 250, height = 10)),
+          makeHugChild(Constraints(maxWidth = 50, maxHeight = 300), IntSize(width = 50, height = 10)),
+      )
+  }
+
+  internal fun makeShrunkRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 10),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 250, y = 0)),
+      )
+  }
+
+  internal fun makeMaxRow(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout(width = makeMaxFill(max = 64), height = makeHug()),
+              Constraints(maxWidth = 64, maxHeight = 300),
+              IntSize(width = 64, height = 10),
+          ),
+          makeFillWidthChild(Constraints(maxWidth = 236, maxHeight = 300), IntSize(width = 236, height = 10)),
+      )
+  }
+
+  internal fun makeMaxRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 10),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 64, y = 0)),
+      )
+  }
+
+  internal fun makeDividerRow(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 299, maxHeight = 300), IntSize(width = 299, height = 40)),
+          makeDivider(height = 40),
+      )
+  }
+
+  internal fun makeDividerRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 40),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 299, y = 0)),
+      )
+  }
+
+  // Текст во всю ширину и кнопка во всю высоту.
+  internal fun makeButtonRow(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 240, maxHeight = 300), IntSize(width = 240, height = 40)),
+          makeSmallButton(),
+      )
+  }
+
+  internal fun makeButtonRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 40),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 240, y = 0)),
+      )
+  }
+
+  internal fun makeIconButtonRow(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 24, height = 24)),
+          makeFillWidthChild(Constraints(maxWidth = 216, maxHeight = 300), IntSize(width = 216, height = 40)),
+          makeSmallButton(),
+      )
+  }
+
+  internal fun makeIconButtonRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 40),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 24, y = 0),
+              IntOffset(x = 240, y = 0),
+          ),
+      )
+  }
+
+  // Обеим кнопкам нужно по 200.
+  internal fun makeTwoButtonRow(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 0, maxHeight = 300), IntSize(width = 0, height = 40)),
+          makeLargeButton(width = 200),
+          makeLargeButton(width = 100),
+      )
+  }
+
+  internal fun makeTwoButtonRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 40),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset.Zero,
+              IntOffset(x = 200, y = 0),
+          ),
+      )
+  }
+
+  internal fun makeBaselineChildren(): List<ContainerChild> {
+      return listOf(
+          makeTextChild(
+              Constraints(maxWidth = 299, maxHeight = 300),
+              IntSize(width = 30, height = 20),
+              baseline = 15,
+          ),
+          makeHugChild(Constraints(maxWidth = 269, maxHeight = 300), IntSize(width = 10, height = 10)),
+          makeDivider(height = 20),
+      )
+  }
+
+  internal fun makeBaselinePlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 41, height = 20),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 30, y = 5),
+              IntOffset(x = 40, y = 0),
+          ),
+      )
+  }
+
+  internal fun makeBaselineFillChildren(): List<ContainerChild> {
+      return listOf(
+          makeTextChild(
+              Constraints(maxWidth = 300, maxHeight = 300),
+              IntSize(width = 30, height = 20),
+              baseline = 15,
+          ),
+          makeHugChild(Constraints(maxWidth = 270, maxHeight = 300), IntSize(width = 10, height = 40)),
+          makeChild(
+              Layout.fillHeight,
+              Constraints(maxWidth = 260, maxHeight = 45),
+              IntSize(width = 20, height = 45),
+          ),
+      )
+  }
+
+  internal fun makeBaselineFillPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 60, height = 45),
+          offsets = listOf(
+              IntOffset(x = 0, y = 25),
+              IntOffset(x = 30, y = 0),
+              IntOffset(x = 40, y = 0),
+          ),
+      )
+  }
+
+  internal fun makeWrapChildren(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 200, height = 20)),
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 10)),
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 150, height = 10)),
+      )
+  }
+
+  internal fun makeWrapPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 288, height = 34),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 208, y = 0),
+              IntOffset(x = 0, y = 24),
+          ),
+      )
+  }
+
+  internal fun makeWrapFillChildren(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 200, height = 10)),
+          makeFillWidthChild(Constraints(maxWidth = 92, maxHeight = 300), IntSize(width = 92, height = 10)),
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)),
+          makeFillWidthChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 300, height = 10)),
+      )
+  }
+
+  internal fun makeWrapFillPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 30),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 208, y = 0),
+              IntOffset(x = 0, y = 10),
+              IntOffset(x = 0, y = 20),
+          ),
+      )
+  }
+
+  internal fun makeWrapCrossFillChildren(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 40, height = 20)),
+          makeChild(
+              Layout.fillHeight,
+              Constraints(maxWidth = 300, maxHeight = 20),
+              IntSize(width = 40, height = 20),
+          ),
+      )
+  }
+
+  internal fun makeWrapCrossFillPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 88, height = 20),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 48, y = 0)),
+      )
+  }
+
+  internal fun makeWrapButtonRow(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 232, maxHeight = 300), IntSize(width = 232, height = 40)),
+          makeSmallButton(),
+      )
+  }
+
+  internal fun makeWrapButtonRowPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 300, height = 40),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 240, y = 0)),
+      )
+  }
+
+  internal fun makeWrapPhotoColumn(): List<ContainerChild> {
+      return listOf(
+          makeAskedChild(
+              layout = Layout.fillHeight,
+              contentWidth = 80,
+              constraints = Constraints(maxWidth = 300, maxHeight = 80),
+              size = IntSize(width = 80, height = 80),
+          ),
+          makeFillWidthChild(Constraints(maxWidth = 80, maxHeight = 100), IntSize(width = 80, height = 20)),
+      )
+  }
+
+  internal fun makeWrapPhotoColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 80, height = 100),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 0, y = 80)),
+      )
+  }
+
+  // Ребёнок шириной 200 занимает свою строку, высоту ему задаёт только контейнер.
+  internal fun makeFillLine(dimension: LayoutDimension, height: Int): ContainerChild {
+      return makeChild(
+          Layout(width = makeFixed(size = 200), height = dimension),
+          Constraints(maxHeight = height),
+          IntSize(width = 200, height = height),
+      )
+  }
+
+  internal fun makeFillLinePlacement(secondLine: Int): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 200, height = 100),
+          offsets = listOf(IntOffset.Zero, IntOffset(x = 0, y = secondLine)),
+      )
+  }
+
+  internal fun makeWrapColumnChildren(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 100), IntSize(width = 10, height = 30)),
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 100), IntSize(width = 20, height = 50)),
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 100), IntSize(width = 30, height = 60)),
+      )
+  }
+
+  internal fun makeWrapColumnPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 54, height = 100),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 0, y = 50),
+              IntOffset(x = 24, y = 0),
+          ),
+      )
+  }
+
+  internal fun makeRow(): LinearArrangement {
+      return makeSingleRow(isBaseline = false)
+  }
+
+  internal fun makeBaselineRow(): LinearArrangement {
+      return makeSingleRow(isBaseline = true)
+  }
+
+  internal fun makeColumn(alignment: AxisAlignment): LinearArrangement {
+      return LinearArrangement(
+          orientation = Orientation.Vertical,
+          isWrap = false,
+          isBaseline = false,
+          alignment = alignment,
+          distribution = makeStartDistribution(gap = 0),
+          lineDistribution = makeStartDistribution(gap = 0),
+      )
+  }
+
+  internal fun makeWrapRow(lineDistribution: AxisDistribution): LinearArrangement {
+      return LinearArrangement(
+          orientation = Orientation.Horizontal,
+          isWrap = true,
+          isBaseline = false,
+          alignment = AxisAlignment.Start,
+          distribution = makeStartDistribution(gap = 8),
+          lineDistribution = lineDistribution,
+      )
+  }
+
+  internal fun makeWrapColumn(): LinearArrangement {
+      return LinearArrangement(
+          orientation = Orientation.Vertical,
+          isWrap = true,
+          isBaseline = false,
+          alignment = AxisAlignment.Start,
+          distribution = AxisDistribution.SpaceBetween,
+          lineDistribution = makeStartDistribution(gap = 4),
+      )
+  }
+
+  private fun makeSingleRow(isBaseline: Boolean): LinearArrangement {
+      return LinearArrangement(
+          orientation = Orientation.Horizontal,
+          isWrap = false,
+          isBaseline = isBaseline,
+          alignment = AxisAlignment.Start,
+          distribution = makeStartDistribution(gap = 0),
+          lineDistribution = makeStartDistribution(gap = 0),
+      )
+  }
+
+  private fun makeStartDistribution(gap: Int): AxisDistribution {
+      return AxisDistribution.Packed(gap = gap, position = AxisAlignment.Start)
+  }
+
+  private fun makeMinFillChild(): ContainerChild {
+      return makeChild(
+          Layout(width = makeMinFill(min = 100), height = makeHug()),
+          Constraints(maxWidth = 100, maxHeight = 280),
+          IntSize(width = 100, height = 10),
+      )
+  }
+
+  private fun makeDivider(height: Int): ContainerChild {
+      return makeChild(
+          Layout(width = makeFixed(size = 1), height = makeFill()),
+          Constraints(maxHeight = height),
+          IntSize(width = 1, height = height),
+      )
+  }
+
+  private fun makeSmallButton(): ContainerChild {
+      return makeAskedChild(
+          layout = Layout.fillHeight,
+          contentWidth = 60,
+          constraints = Constraints(maxWidth = 60, maxHeight = 40),
+          size = IntSize(width = 60, height = 40),
+      )
+  }
+
+  private fun makeLargeButton(width: Int): ContainerChild {
+      return makeAskedChild(
+          layout = Layout.fillHeight,
+          contentWidth = 200,
+          constraints = Constraints(maxWidth = width, maxHeight = 40),
+          size = IntSize(width = width, height = 40),
+      )
+  }
+  ```
+  Файл `containerTest/arrangement/linear/LinearMeasurerSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
+
+  import androidx.compose.ui.unit.Constraints
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFill
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMinFill
+  import io.kotest.core.spec.IsolationMode
   import io.kotest.core.spec.style.BehaviorSpec
 
   class LinearMeasurerSpec : BehaviorSpec({
-      val row = makeRow(ContainerRowAlignment.Top)
-      val column = makeColumn(ContainerHorizontalAlignment.Start)
-      val fillRow = ContainerScene(row, Layout.fillWidth)
-      val baselineRow = ContainerScene(makeRow(ContainerRowAlignment.Baseline))
-      val wrapRow = makeWrapRow(ContainerLineDistribution.Packed(gap = Spacing.Zero))
-      val fixedHeight = Layout(width = makeHug(), height = makeFixed(size = 100))
-      val scroll = Modifier.verticalScroll(ScrollState(initial = 0))
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val hug = Constraints(maxWidth = 300, maxHeight = 300)
+      val fixedWidth = Constraints(
+          minWidth = 300,
+          maxWidth = 300,
+          maxHeight = 300,
+      )
+      val fixedHeight = Constraints(
+          maxWidth = 300,
+          minHeight = 100,
+          maxHeight = 100,
+      )
+      val row = makeRow()
+      val column = makeColumn(AxisAlignment.Start)
+      val endColumn = makeColumn(AxisAlignment.End)
+      val packedWrapRow = makeWrapRow(AxisDistribution.Packed(gap = 0, position = AxisAlignment.Start))
+      val spacedWrapRow = makeWrapRow(AxisDistribution.SpaceBetween)
 
       withGivens(
           nameFn = { case -> case.arg1 },
           case(
               arg1 = "колонка hug: fill — по ширине остальных",
-              arg2 = ContainerScene(column),
-              arg3 = makeStretchedColumn(),
-              arg4 = makeStretchedColumnBounds(),
+              arg2 = column,
+              arg3 = hug,
+              arg4 = makeStretchedColumn(),
+              arg5 = makeStretchedColumnPlacement(),
           ),
           case(
               arg1 = "колонка hug: min у fill больше остальных — по min",
-              arg2 = ContainerScene(column),
-              arg3 = makeMinColumn(),
-              arg4 = makeMinColumnBounds(),
+              arg2 = column,
+              arg3 = hug,
+              arg4 = makeMinColumn(),
+              arg5 = makeMinColumnPlacement(),
           ),
           case(
               arg1 = "колонка 90: min 100 у fill не помещается — выходит за край по выравниванию",
-              arg2 = ContainerScene(
-                  makeColumn(ContainerHorizontalAlignment.End),
-                  Layout(width = makeFixed(size = 90), height = makeHug()),
+              arg2 = endColumn,
+              arg3 = Constraints(
+                  minWidth = 90,
+                  maxWidth = 90,
+                  maxHeight = 300,
               ),
-              arg3 = makeMinColumn(),
-              arg4 = makeNarrowMinColumnBounds(),
-          ),
-          case(
-              arg1 = "строка hug: min у разделителя больше остальных — по min",
-              arg2 = ContainerScene(row),
-              arg3 = makeMinDividerRow(),
-              arg4 = makeMinDividerRowBounds(),
-          ),
-          case(
-              arg1 = "строка: max первого fill — остальное второму",
-              arg2 = fillRow,
-              arg3 = makeMaxRow(),
-              arg4 = makeMaxRowBounds(),
-          ),
-          case(
-              arg1 = "строка: разделитель fill рядом с fill вдоль строки",
-              arg2 = fillRow,
-              arg3 = makeDividerRow(),
-              arg4 = makeDividerRowBounds(),
-          ),
-          case(
-              arg1 = "колонка hug: ленивый список",
-              arg2 = ContainerScene(column),
-              arg3 = makeLazyListColumn(),
-              arg4 = makeLazyListColumnBounds(),
-          ),
-          case(
-              arg1 = "колонка hug: только fill — всё доступное место",
-              arg2 = ContainerScene(column),
-              arg3 = listOf(makeBlock(IntSize(width = 20, height = 10), Layout.fillWidth)),
-              arg4 = makeFullBounds(IntSize(width = 300, height = 10)),
-          ),
-          case(
-              arg1 = "строка: hug сжимается до остатка",
-              arg2 = ContainerScene(row),
-              arg3 = makeShrunkRow(),
-              arg4 = makeShrunkRowBounds(),
+              arg4 = makeNarrowMinColumn(),
+              arg5 = makeNarrowMinColumnPlacement(),
           ),
           case(
               arg1 = "колонка 64: fixed не сжимается и выходит за край по выравниванию",
-              arg2 = ContainerScene(
-                  makeColumn(ContainerHorizontalAlignment.End),
-                  Layout(width = makeFixed(size = 64), height = makeHug()),
+              arg2 = endColumn,
+              arg3 = Constraints(
+                  minWidth = 64,
+                  maxWidth = 64,
+                  maxHeight = 300,
               ),
-              arg3 = listOf(
-                  makeBlock(IntSize(width = 0, height = 10), Layout(width = makeFixed(size = 200), height = makeHug())),
-              ),
-              arg4 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 64, height = 10)),
-                  IntRect(IntOffset(x = -136, y = 0), IntSize(width = 200, height = 10)),
-              ),
+              arg4 = makeFixedColumn(),
+              arg5 = makeFixedColumnPlacement(),
           ),
           case(
-              arg1 = "текст fill и кнопка hug: кнопка — во всю высоту текста",
-              arg2 = fillRow,
-              arg3 = makeButtonRow(),
-              arg4 = makeButtonRowBounds(),
-          ),
-          case(
-              arg1 = "текст fill и кнопка hug: иконка ниже текста высоту кнопки не меняет",
-              arg2 = fillRow,
-              arg3 = makeIconButtonRow(),
-              arg4 = makeIconButtonRowBounds(),
-          ),
-          case(
-              arg1 = "текст fill и две кнопки hug: не хватает места — вторая сжимается",
-              arg2 = fillRow,
-              arg3 = makeTwoButtonRow(),
-              arg4 = makeTwoButtonRowBounds(),
+              arg1 = "колонка hug: только fill — всё доступное место",
+              arg2 = column,
+              arg3 = hug,
+              arg4 = makeFillColumn(),
+              arg5 = makeFillColumnPlacement(),
           ),
           case(
               arg1 = "фото во всю высоту и кнопка fill: колонка hug — по ширине фото",
-              arg2 = ContainerScene(column),
-              arg3 = makePhotoColumn(),
-              arg4 = makePhotoColumnBounds(),
-          ),
-          case(
-              arg1 = "текст fill и ленивый список с заданной шириной",
-              arg2 = fillRow,
-              arg3 = makeLazyButtonRow(Layout(width = makeFixed(size = 60), height = makeFill())),
-              arg4 = makeButtonRowBounds(),
-          ),
-          case(
-              arg1 = "baseline: ребёнок без текста нижним краем на линии",
-              arg2 = baselineRow,
-              arg3 = makeBaselineChildren(),
-              arg4 = makeBaselineBounds(),
-          ),
-          case(
-              arg1 = "baseline: fill поперёк — по высоте строки вместе с частью под линией",
-              arg2 = baselineRow,
-              arg3 = makeBaselineFillChildren(),
-              arg4 = makeBaselineFillBounds(),
+              arg2 = column,
+              arg3 = hug,
+              arg4 = makePhotoColumn(),
+              arg5 = makePhotoColumnPlacement(),
           ),
           case(
               arg1 = "внутри прокрутки: fill вдоль оси — по содержимому",
-              arg2 = ContainerScene(column, parentModifier = scroll),
-              arg3 = listOf(makeBlock(IntSize(width = 20, height = 15), Layout.fillHeight)),
-              arg4 = makeFullBounds(IntSize(width = 20, height = 15)),
+              arg2 = column,
+              arg3 = Constraints(maxWidth = 300),
+              arg4 = makeScrollColumn(),
+              arg5 = makeScrollColumnPlacement(),
           ),
           case(
               arg1 = "внутри прокрутки: fill поперёк оси — по содержимому",
-              arg2 = ContainerScene(row, parentModifier = scroll),
-              arg3 = listOf(
-                  makeBlock(IntSize(width = 20, height = 15), Layout(width = makeFixed(size = 20), height = makeFill())),
-              ),
-              arg4 = makeFullBounds(IntSize(width = 20, height = 15)),
+              arg2 = row,
+              arg3 = Constraints(maxWidth = 300),
+              arg4 = makeScrollRow(),
+              arg5 = makeScrollRowPlacement(),
+          ),
+          case(
+              arg1 = "строка hug: min у разделителя больше остальных — по min",
+              arg2 = row,
+              arg3 = hug,
+              arg4 = makeMinDividerRow(),
+              arg5 = makeMinDividerRowPlacement(),
+          ),
+          case(
+              arg1 = "строка: hug сжимается до остатка",
+              arg2 = row,
+              arg3 = hug,
+              arg4 = makeShrunkRow(),
+              arg5 = makeShrunkRowPlacement(),
+          ),
+          case(
+              arg1 = "строка: max первого fill — остальное второму",
+              arg2 = row,
+              arg3 = fixedWidth,
+              arg4 = makeMaxRow(),
+              arg5 = makeMaxRowPlacement(),
+          ),
+          case(
+              arg1 = "строка: разделитель fill рядом с fill вдоль строки",
+              arg2 = row,
+              arg3 = fixedWidth,
+              arg4 = makeDividerRow(),
+              arg5 = makeDividerRowPlacement(),
+          ),
+          case(
+              arg1 = "текст fill и кнопка hug: кнопка — во всю высоту текста",
+              arg2 = row,
+              arg3 = fixedWidth,
+              arg4 = makeButtonRow(),
+              arg5 = makeButtonRowPlacement(),
+          ),
+          case(
+              arg1 = "текст fill и кнопка hug: иконка ниже текста высоту кнопки не меняет",
+              arg2 = row,
+              arg3 = fixedWidth,
+              arg4 = makeIconButtonRow(),
+              arg5 = makeIconButtonRowPlacement(),
+          ),
+          case(
+              arg1 = "текст fill и две кнопки hug: не хватает места — вторая сжимается",
+              arg2 = row,
+              arg3 = fixedWidth,
+              arg4 = makeTwoButtonRow(),
+              arg5 = makeTwoButtonRowPlacement(),
+          ),
+          case(
+              arg1 = "baseline: ребёнок без текста нижним краем на линии",
+              arg2 = makeBaselineRow(),
+              arg3 = hug,
+              arg4 = makeBaselineChildren(),
+              arg5 = makeBaselinePlacement(),
+          ),
+          case(
+              arg1 = "baseline: fill поперёк — по высоте строки вместе с частью под линией",
+              arg2 = makeBaselineRow(),
+              arg3 = hug,
+              arg4 = makeBaselineFillChildren(),
+              arg5 = makeBaselineFillPlacement(),
           ),
           case(
               arg1 = "перенос: строки с промежутком",
-              arg2 = ContainerScene(makeWrapRow(ContainerLineDistribution.Packed(gap = Spacing.Xs))),
-              arg3 = makeWrapChildren(),
-              arg4 = makeWrapBounds(),
+              arg2 = makeWrapRow(AxisDistribution.Packed(gap = 4, position = AxisAlignment.Start)),
+              arg3 = hug,
+              arg4 = makeWrapChildren(),
+              arg5 = makeWrapPlacement(),
           ),
           case(
               arg1 = "перенос: fill берёт остаток строки, без остатка — новую строку",
-              arg2 = ContainerScene(wrapRow),
-              arg3 = makeWrapFillChildren(),
-              arg4 = makeWrapFillBounds(),
+              arg2 = packedWrapRow,
+              arg3 = hug,
+              arg4 = makeWrapFillChildren(),
+              arg5 = makeWrapFillPlacement(),
           ),
           case(
               arg1 = "перенос: fill поперёк — по высоте остальных",
-              arg2 = ContainerScene(wrapRow),
-              arg3 = makeWrapCrossFillChildren(),
-              arg4 = makeWrapCrossFillBounds(),
+              arg2 = packedWrapRow,
+              arg3 = hug,
+              arg4 = makeWrapCrossFillChildren(),
+              arg5 = makeWrapCrossFillPlacement(),
+          ),
+          case(
+              arg1 = "перенос: текст fill и кнопка hug — кнопка во всю высоту текста",
+              arg2 = packedWrapRow,
+              arg3 = hug,
+              arg4 = makeWrapButtonRow(),
+              arg5 = makeWrapButtonRowPlacement(),
+          ),
+          case(
+              arg1 = "перенос: фото во всю высоту и кнопка fill — кнопка по ширине фото",
+              arg2 = makeWrapColumn(),
+              arg3 = fixedHeight,
+              arg4 = makeWrapPhotoColumn(),
+              arg5 = makeWrapPhotoColumnPlacement(),
           ),
           case(
               arg1 = "перенос: строки без своей высоты делят место поровну",
-              arg2 = ContainerScene(makeWrapRow(ContainerLineDistribution.SpaceBetween), fixedHeight),
-              arg3 = makeFillLines(makeFill()),
-              arg4 = makeFillLineBounds(first = 50, second = 50),
+              arg2 = spacedWrapRow,
+              arg3 = fixedHeight,
+              arg4 = listOf(
+                  makeFillLine(makeFill(), height = 50),
+                  makeFillLine(makeFill(), height = 50),
+              ),
+              arg5 = makeFillLinePlacement(secondLine = 50),
           ),
           case(
               arg1 = "перенос: строка без своей высоты не меньше min",
-              arg2 = ContainerScene(makeWrapRow(ContainerLineDistribution.SpaceBetween), fixedHeight),
-              arg3 = makeFillLines(makeMinFill(min = 80)),
-              arg4 = makeFillLineBounds(first = 80, second = 20),
+              arg2 = spacedWrapRow,
+              arg3 = fixedHeight,
+              arg4 = listOf(
+                  makeFillLine(makeMinFill(min = 80), height = 80),
+                  makeFillLine(makeFill(), height = 20),
+              ),
+              arg5 = makeFillLinePlacement(secondLine = 80),
           ),
           case(
               arg1 = "перенос: колонки, дети в колонке у краёв",
-              arg2 = ContainerScene(makeWrapColumn(), fixedHeight),
-              arg3 = makeWrapColumnChildren(),
-              arg4 = makeWrapColumnBounds(),
+              arg2 = makeWrapColumn(),
+              arg3 = fixedHeight,
+              arg4 = makeWrapColumnChildren(),
+              arg5 = makeWrapColumnPlacement(),
           ),
-      ) { _, scene, children, expected ->
+      ) { _, arrangement, constraints, children, expected ->
           shouldReturnTest(expected) {
-              scene.getBounds(children)
-          }
-      }
-
-      // Ленивый список не отвечает, какой он ширины, — граница описана в KDoc ContainerView.
-      shouldThrowExactlyTest<IllegalStateException>(
-          options = TestOptions(name = "ленивый список hug во всю высоту рядом с fill вдоль строки"),
-      ) {
-          fillRow.getBounds(makeLazyButtonRow(Layout.fillHeight))
-      }
-  })
-  ```
-  Файл `containerDesktopTest/arrangement/OverlayMeasurerSpec.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.ui.unit.IntOffset
-  import androidx.compose.ui.unit.IntRect
-  import androidx.compose.ui.unit.IntSize
-  import io.github.nakulov.kotestkit.case
-  import io.github.nakulov.kotestkit.shouldReturnTest
-  import io.github.nakulov.kotestkit.withGivens
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerVerticalAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
-  import io.github.nakulov.uidesign.compose.core.layout.fill
-  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
-  import io.github.nakulov.uidesign.compose.core.layout.fillWidth
-  import io.github.nakulov.uidesign.core.layout.Layout
-  import io.kotest.core.spec.style.BehaviorSpec
-
-  class OverlayMeasurerSpec : BehaviorSpec({
-      val scene = ContainerScene(
-          ContainerArrangement.Overlay(
-              horizontal = ContainerHorizontalAlignment.Center,
-              vertical = ContainerVerticalAlignment.Bottom,
-          ),
-      )
-
-      withGivens(
-          nameFn = { case -> "наложение: ${case.arg1}" },
-          case(
-              arg1 = "fill — по размеру остальных",
-              arg2 = listOf(
-                  makeHugBlock(IntSize(width = 100, height = 60)),
-                  makeBlock(IntSize(width = 50, height = 20), Layout.fillWidth),
-                  makeBlock(IntSize(width = 40, height = 20), Layout.fillHeight),
-                  makeBlock(IntSize.Zero, Layout.fill),
-              ),
-              arg3 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 60)),
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 60)),
-                  IntRect(IntOffset(x = 0, y = 40), IntSize(width = 100, height = 20)),
-                  IntRect(IntOffset(x = 30, y = 0), IntSize(width = 40, height = 60)),
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 60)),
-              ),
-          ),
-          case(
-              arg1 = "min у fill больше остальных — по min",
-              arg2 = listOf(
-                  makeHugBlock(IntSize(width = 80, height = 40)),
-                  makeBlock(IntSize.Zero, Layout(width = makeMinFill(min = 100), height = makeMinFill(min = 60))),
-                  makeBlock(IntSize(width = 0, height = 10), Layout.fillWidth),
-              ),
-              arg3 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 60)),
-                  IntRect(IntOffset(x = 10, y = 20), IntSize(width = 80, height = 40)),
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 100, height = 60)),
-                  IntRect(IntOffset(x = 0, y = 50), IntSize(width = 100, height = 10)),
-              ),
-          ),
-          case(
-              arg1 = "fill по ширине и fill по высоте — по размеру друг друга",
-              arg2 = listOf(
-                  makeBlock(IntSize(width = 50, height = 30), Layout.fillWidth),
-                  makeBlock(IntSize(width = 80, height = 20), Layout.fillHeight),
-              ),
-              arg3 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 30)),
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 30)),
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 30)),
-              ),
-          ),
-          case(
-              arg1 = "только fill — всё доступное место",
-              arg2 = listOf(makeBlock(IntSize.Zero, Layout.fill)),
-              arg3 = makeFullBounds(IntSize(width = 300, height = 300)),
-          ),
-          case(
-              arg1 = "детей нет",
-              arg2 = emptyList(),
-              arg3 = listOf(IntRect.Zero),
-          ),
-      ) { _, children, expected ->
-          shouldReturnTest(expected) {
-              scene.getBounds(children)
-          }
-      }
-  })
-  ```
-  Файл `containerDesktopTest/arrangement/ContainerMeasurePolicySpecData.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.foundation.layout.Box
-  import androidx.compose.foundation.layout.size
-  import androidx.compose.runtime.Composable
-  import androidx.compose.ui.Modifier
-  import androidx.compose.ui.layout.layoutId
-  import androidx.compose.ui.unit.IntOffset
-  import androidx.compose.ui.unit.IntRect
-  import androidx.compose.ui.unit.IntSize
-  import androidx.compose.ui.unit.LayoutDirection
-  import androidx.compose.ui.unit.dp
-  import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
-  import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
-  import io.github.nakulov.uidesign.compose.core.layout.fill
-  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
-  import io.github.nakulov.uidesign.compose.core.layout.hug
-  import io.github.nakulov.uidesign.compose.core.padding.toPaddingValues
-  import io.github.nakulov.uidesign.core.layout.Layout
-  import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
-  import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
-  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
-  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.horizontal.LayoutPinHorizontal
-  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.vertical.LayoutPinVertical
-  import io.github.nakulov.uidesign.core.padding.Padding
-  import io.github.nakulov.uidesign.foundation.spacing.Spacing
-  import androidx.compose.ui.layout.Layout as ComposeLayout
-
-  // Контейнер с отступами 12 со всех сторон.
-  fun makePaddedScene(arrangement: ContainerArrangement): ContainerScene {
-      return makeDirectedScene(arrangement, LayoutDirection.Ltr)
-  }
-
-  fun makeRightToLeftScene(arrangement: ContainerArrangement): ContainerScene {
-      return makeDirectedScene(arrangement, LayoutDirection.Rtl)
-  }
-
-  fun makePinnedBlock(
-      width: LayoutDimension,
-      horizontal: LayoutPinHorizontal,
-      relativeTo: LayoutPinReference,
-  ): SceneChild {
-      val layout = Layout(
-          width = width,
-          height = makeFixed(size = 24),
-          position = LayoutPosition.Pinned(
-              horizontal = horizontal,
-              vertical = LayoutPinVertical.Top(offset = Spacing.S),
-              relativeTo = relativeTo,
-          ),
-      )
-      return makeBlock(IntSize(width = 24, height = 24), layout)
-  }
-
-  fun makeCloseBlock(): SceneChild {
-      return makePinnedBlock(
-          width = makeFixed(size = 24),
-          horizontal = LayoutPinHorizontal.End(offset = Spacing.S),
-          relativeTo = LayoutPinReference.Edge,
-      )
-  }
-
-  // Колонка 100 × 50 с закреплённым ребёнком.
-  fun makePinnedColumn(pinned: SceneChild): List<SceneChild> {
-      return listOf(makeHugBlock(IntSize(width = 100, height = 50)), pinned)
-  }
-
-  fun makePinnedColumnBounds(pinned: IntRect): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 124, height = 74)),
-          IntRect(IntOffset(x = 12, y = 12), IntSize(width = 100, height = 50)),
-          pinned,
-      )
-  }
-
-  fun makeChildWithoutModifier(): SceneChild {
-      return SceneChild(Layout.fill) {
-          Box(Modifier.size(width = 20.dp, height = 10.dp))
-      }
-  }
-
-  // Вложенная строка шириной 58: дети 20 и 30, промежуток 8. Закреплённый ребёнок шириной 24 на ширину не влияет.
-  fun makeNestedRow(): SceneChild {
-      val closeBlock = makeCloseBlock()
-      val childModifier = Modifier.layoutId(Layout.hug)
-      return SceneChild(Layout.fillHeight) { modifier ->
-          ComposeLayout(
-              content = {
-                  Box(childModifier.size(width = 20.dp, height = 10.dp))
-                  Box(childModifier.size(width = 30.dp, height = 10.dp))
-                  closeBlock.contentConsumer(Modifier.layoutId(closeBlock.layout))
-              },
-              modifier,
-              ContainerMeasurePolicy(makePackedRow(), makeMediumPadding().toPaddingValues()),
-          )
-      }
-  }
-
-  fun makeBaselineScene(): ContainerScene {
-      return ContainerScene(makeRow(ContainerRowAlignment.Baseline))
-  }
-
-  // Текст и карточка: картинка, промежуток 8, такой же текст. В углу карточки — метка с текстом.
-  fun makeCardRow(): List<SceneChild> {
-      val title = makeTitle()
-      val card = makeBadgeCard {
-          title.contentConsumer(Modifier.layoutId(title.layout))
-      }
-      return listOf(title, card)
-  }
-
-  // Текст и карточка, в которой, кроме метки, текста нет.
-  fun makeImageCardRow(): List<SceneChild> {
-      val card = makeBadgeCard {
-          // Под картинкой ничего нет.
-      }
-      return listOf(makeTitle(), card)
-  }
-
-  fun makeImageCardRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 35)),
-          IntRect(IntOffset(x = 0, y = 15), IntSize(width = 40, height = 20)),
-          IntRect(IntOffset(x = 40, y = 0), IntSize(width = 40, height = 30)),
-      )
-  }
-
-  fun makeCardRowBounds(): List<IntRect> {
-      return listOf(
-          IntRect(IntOffset(x = 0, y = 0), IntSize(width = 80, height = 58)),
-          IntRect(IntOffset(x = 0, y = 38), IntSize(width = 40, height = 20)),
-          IntRect(IntOffset(x = 40, y = 0), IntSize(width = 40, height = 58)),
-      )
-  }
-
-  private fun makeTitle(): SceneChild {
-      return makeText(IntSize(width = 40, height = 20), baseline = 15)
-  }
-
-  private fun makeBadgeCard(contentConsumer: @Composable () -> Unit): SceneChild {
-      val badge = makeText(IntSize(width = 10, height = 8), baseline = 5)
-      val closeBlock = makeCloseBlock()
-      val imageModifier = Modifier.layoutId(Layout.hug)
-      return SceneChild(Layout.hug) { modifier ->
-          ComposeLayout(
-              content = {
-                  Box(imageModifier.size(width = 40.dp, height = 30.dp))
-                  contentConsumer()
-                  badge.contentConsumer(Modifier.layoutId(closeBlock.layout))
-              },
-              modifier,
-              ContainerMeasurePolicy(makePackedColumn(), makeMediumPadding().toPaddingValues()),
-          )
-      }
-  }
-
-  private fun makeDirectedScene(arrangement: ContainerArrangement, layoutDirection: LayoutDirection): ContainerScene {
-      return ContainerScene(
-          arrangement,
-          padding = makeMediumPadding(),
-          layoutDirection = layoutDirection,
-      )
-  }
-
-  private fun makeMediumPadding(): Padding {
-      return Padding.All(value = Spacing.M)
-  }
-  ```
-  Файл `containerDesktopTest/arrangement/ContainerMeasurePolicySpec.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.ui.unit.IntOffset
-  import androidx.compose.ui.unit.IntRect
-  import androidx.compose.ui.unit.IntSize
-  import io.github.nakulov.kotestkit.case
-  import io.github.nakulov.kotestkit.shouldReturnTest
-  import io.github.nakulov.kotestkit.withGivens
-  import io.github.nakulov.uidesign.compose.core.layout.fillWidth
-  import io.github.nakulov.uidesign.core.layout.Layout
-  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
-  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.horizontal.LayoutPinHorizontal
-  import io.github.nakulov.uidesign.foundation.spacing.Spacing
-  import io.kotest.core.spec.style.BehaviorSpec
-
-  class ContainerMeasurePolicySpec : BehaviorSpec({
-      val columnScene = makePaddedScene(makePackedColumn())
-
-      withGivens(
-          nameFn = { case -> case.arg1 },
-          case(
-              arg1 = "закреплён от края, поверх отступов",
-              arg2 = columnScene,
-              arg3 = makePinnedColumn(makeCloseBlock()),
-              arg4 = makePinnedColumnBounds(IntRect(IntOffset(x = 92, y = 8), IntSize(width = 24, height = 24))),
-          ),
-          case(
-              arg1 = "закреплён от содержимого",
-              arg2 = columnScene,
-              arg3 = makePinnedColumn(
-                  makePinnedBlock(
-                      width = makeFixed(size = 24),
-                      horizontal = LayoutPinHorizontal.End(offset = Spacing.S),
-                      relativeTo = LayoutPinReference.Content,
-                  ),
-              ),
-              arg4 = makePinnedColumnBounds(IntRect(IntOffset(x = 80, y = 20), IntSize(width = 24, height = 24))),
-          ),
-          case(
-              arg1 = "закреплён и растянут между краями",
-              arg2 = columnScene,
-              arg3 = makePinnedColumn(
-                  makePinnedBlock(
-                      width = makeHug(),
-                      horizontal = LayoutPinHorizontal.Stretch(start = Spacing.S, end = Spacing.M),
-                      relativeTo = LayoutPinReference.Edge,
-                  ),
-              ),
-              arg4 = makePinnedColumnBounds(IntRect(IntOffset(x = 8, y = 8), IntSize(width = 104, height = 24))),
-          ),
-          case(
-              arg1 = "закреплён, fixed больше контейнера не сжимается",
-              arg2 = columnScene,
-              arg3 = makePinnedColumn(
-                  makePinnedBlock(
-                      width = makeFixed(size = 200),
-                      horizontal = LayoutPinHorizontal.End(offset = Spacing.S),
-                      relativeTo = LayoutPinReference.Edge,
-                  ),
-              ),
-              arg4 = makePinnedColumnBounds(IntRect(IntOffset(x = -84, y = 8), IntSize(width = 200, height = 24))),
-          ),
-          case(
-              arg1 = "письмо справа налево — строка начинается справа, закреплённый у конца — слева",
-              arg2 = makeRightToLeftScene(makePackedRow()),
-              arg3 = listOf(
-                  makeHugBlock(IntSize(width = 40, height = 50)),
-                  makeHugBlock(IntSize(width = 60, height = 50)),
-                  makeCloseBlock(),
-              ),
-              arg4 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 132, height = 74)),
-                  IntRect(IntOffset(x = 80, y = 12), IntSize(width = 40, height = 50)),
-                  IntRect(IntOffset(x = 12, y = 12), IntSize(width = 60, height = 50)),
-                  IntRect(IntOffset(x = 8, y = 8), IntSize(width = 24, height = 24)),
-              ),
-          ),
-          case(
-              arg1 = "вложенная строка во всю высоту рядом с текстом во всю ширину",
-              arg2 = makePaddedScene(makePackedRow()),
-              arg3 = listOf(makeBlock(IntSize(width = 100, height = 40), Layout.fillWidth), makeNestedRow()),
-              arg4 = listOf(
-                  IntRect(IntOffset(x = 0, y = 0), IntSize(width = 300, height = 64)),
-                  IntRect(IntOffset(x = 12, y = 12), IntSize(width = 210, height = 40)),
-                  IntRect(IntOffset(x = 230, y = 12), IntSize(width = 58, height = 40)),
-              ),
-          ),
-          case(
-              arg1 = "baseline: вложенный контейнер — по своему первому тексту, закреплённая метка не в счёт",
-              arg2 = makeBaselineScene(),
-              arg3 = makeCardRow(),
-              arg4 = makeCardRowBounds(),
-          ),
-          case(
-              arg1 = "baseline: во вложенном контейнере текст только в закреплённой метке — нижним краем на линии",
-              arg2 = makeBaselineScene(),
-              arg3 = makeImageCardRow(),
-              arg4 = makeImageCardRowBounds(),
-          ),
-          case(
-              arg1 = "ребёнок не применил modifier — в потоке по содержимому",
-              arg2 = columnScene,
-              arg3 = listOf(makeChildWithoutModifier()),
-              arg4 = listOf(IntRect(IntOffset.Zero, IntSize(width = 44, height = 34)), IntRect.Zero),
-          ),
-          case(
-              arg1 = "детей нет — размер равен отступам",
-              arg2 = columnScene,
-              arg3 = emptyList(),
-              arg4 = listOf(IntRect(IntOffset.Zero, IntSize(width = 24, height = 24))),
-          ),
-      ) { _, scene, children, expected ->
-          shouldReturnTest(expected) {
-              scene.getBounds(children)
+              LinearMeasurer(arrangement).createPlacement(children, constraints)
           }
       }
   })
   ```
 - [ ] 2. Минимальный код: измерение и места детей.
-  Файл `container/arrangement/ContainerChild.kt`:
+  Файл `container/arrangement/measuring/ContainerChild.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
 
   import androidx.compose.ui.layout.AlignmentLine
   import androidx.compose.ui.layout.FirstBaseline
@@ -3178,13 +3147,11 @@ PR 5, компонент:
   import androidx.compose.ui.layout.layoutId
   import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.Density
-  import androidx.compose.ui.unit.IntOffset
   import io.github.nakulov.uidesign.compose.core.layout.hug
   import io.github.nakulov.uidesign.compose.core.layout.toFixedPx
   import io.github.nakulov.uidesign.compose.core.layout.toPxBounds
   import io.github.nakulov.uidesign.core.layout.Layout
   import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
-  import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
 
   internal class ContainerChild(
       private val measurable: Measurable,
@@ -3193,9 +3160,6 @@ PR 5, компонент:
 
       // Компонент не применил modifier, который получил от контейнера, — стоит в потоке по содержимому.
       val layout: Layout = measurable.layoutId as? Layout ?: Layout.hug
-
-      val isPinned: Boolean
-          get() = layout.position is LayoutPosition.Pinned
 
       val minWidth: Int
           get() = getMinSize(layout.width)
@@ -3213,17 +3177,14 @@ PR 5, компонент:
       val baseline: Int
           get() = findTextBaseline() ?: placeable.height
 
-      var offset: IntOffset = IntOffset.Zero
-
       val placeable: Placeable
           get() = measured
 
       private lateinit var measured: Placeable
 
-      // Базовая линия ребёнка от верха контейнера; null — текста нет.
-      fun findTextLine(): Int? {
-          val textBaseline = findTextBaseline() ?: return null
-          return offset.y + textBaseline
+      // Базовая линия от верха ребёнка; null — текста нет.
+      fun findTextBaseline(): Int? {
+          return placeable[FirstBaseline].takeIf { line -> line != AlignmentLine.Unspecified }
       }
 
       // Второй раз измерить ребёнка Compose не даёт, а спросить ширину до измерения можно. Ленивые списки и
@@ -3244,10 +3205,6 @@ PR 5, компонент:
           measure(constraints)
       }
 
-      private fun findTextBaseline(): Int? {
-          return placeable[FirstBaseline].takeIf { line -> line != AlignmentLine.Unspecified }
-      }
-
       private fun getMaxSize(dimension: LayoutDimension, space: Int): Int {
           return if (dimension.toFixedPx(density) == null) {
               // Места меньше min — ребёнок выходит за край: сжать его значило бы нарушить модель.
@@ -3263,13 +3220,40 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/LinearChild.kt`:
+  Файл `container/arrangement/measuring/ContainerPlacement.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
+
+  import androidx.compose.ui.unit.IntOffset
+  import androidx.compose.ui.unit.IntSize
+
+  // offsets — места детей в том порядке, в котором их передали раскладке.
+  internal data class ContainerPlacement(
+      val size: IntSize,
+      val offsets: List<IntOffset>,
+  )
+  ```
+  Файл `container/arrangement/measuring/ContainerMeasurer.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.measuring
+
+  import androidx.compose.ui.unit.Constraints
+
+  internal interface ContainerMeasurer {
+
+      // Размер контейнера зависит от размеров детей, поэтому дети измеряются здесь же. Для тех же детей второй раз не
+      // вызывается: измерить ребёнка дважды Compose не даёт.
+      fun createPlacement(children: List<ContainerChild>, constraints: Constraints): ContainerPlacement
+  }
+  ```
+  Файл `container/arrangement/linear/LinearChild.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
   import androidx.compose.foundation.gestures.Orientation
   import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.IntOffset
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
   import io.github.nakulov.uidesign.compose.core.layout.isFill
   import io.github.nakulov.uidesign.compose.core.layout.toFixedPx
   import io.github.nakulov.uidesign.compose.core.layout.toPxBounds
@@ -3342,16 +3326,17 @@ PR 5, компонент:
           }
       }
 
-      fun moveTo(mainOffset: Int, crossOffset: Int) {
-          child.offset = if (isHorizontal) IntOffset(mainOffset, crossOffset) else IntOffset(crossOffset, mainOffset)
+      fun createOffset(mainOffset: Int, crossOffset: Int): IntOffset {
+          return if (isHorizontal) IntOffset(mainOffset, crossOffset) else IntOffset(crossOffset, mainOffset)
       }
   }
   ```
-  Файл `container/arrangement/LinearLine.kt`:
+  Файл `container/arrangement/linear/LinearLine.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
   import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
   import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
   import io.github.nakulov.uidesign.compose.container.arrangement.alignment.BaselineAlignment
   import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
@@ -3382,7 +3367,11 @@ PR 5, компонент:
           val (filling, others) = children.partition { child -> child.isMainFill }
           if (maxMain != Constraints.Infinity) {
               val occupied = others.sumOf { child ->
-                  if (child.isWaitingForCross) child.reservedMain else child.mainSize
+                  if (child.isWaitingForCross) {
+                      child.reservedMain
+                  } else {
+                      child.mainSize
+                  }
               }
               createFillSizes(maxMain - gaps - occupied, filling.map { child -> child.mainBounds })
                   .forEachIndexed { index, size -> filling[index].maxMain = size }
@@ -3404,10 +3393,10 @@ PR 5, компонент:
           crossSize = size.coerceIn(crossRange)
       }
 
-      fun place(mainSpace: Int, crossOffset: Int) {
-          val offsets = distribution.getOffsets(mainSpace, children.map { child -> child.mainSize })
-          children.forEachIndexed { index, child ->
-              child.moveTo(mainOffset = offsets[index], crossOffset = crossOffset + getCrossOffset(child))
+      fun createOffsets(mainSpace: Int, lineOffset: Int): List<IntOffset> {
+          val mainOffsets = distribution.getOffsets(mainSpace, children.map { child -> child.mainSize })
+          return children.mapIndexed { index, child ->
+              child.createOffset(mainOffsets[index], crossOffset = lineOffset + getCrossOffset(child))
           }
       }
 
@@ -3434,26 +3423,18 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/ContainerMeasurer.kt`:
+  Файл `container/arrangement/linear/LinearMeasurer.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
-
-  import androidx.compose.ui.unit.Constraints
-  import androidx.compose.ui.unit.IntSize
-
-  internal interface ContainerMeasurer {
-
-      fun produceSize(children: List<ContainerChild>, constraints: Constraints): IntSize
-  }
-  ```
-  Файл `container/arrangement/LinearMeasurer.kt`:
-  ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
   import androidx.compose.foundation.gestures.Orientation
   import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.IntSize
   import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getStretchedSize
 
   internal class LinearMeasurer(
       private val arrangement: LinearArrangement,
@@ -3463,7 +3444,7 @@ PR 5, компонент:
       private val distribution: AxisDistribution = arrangement.distribution
       private val lineDistribution: AxisDistribution = arrangement.lineDistribution
 
-      override fun produceSize(children: List<ContainerChild>, constraints: Constraints): IntSize {
+      override fun createPlacement(children: List<ContainerChild>, constraints: Constraints): ContainerPlacement {
           val widthRange = constraints.minWidth..constraints.maxWidth
           val heightRange = constraints.minHeight..constraints.maxHeight
           val mainRange = if (isHorizontal) widthRange else heightRange
@@ -3479,9 +3460,11 @@ PR 5, компонент:
           measureWaiting(lines, crossRange)
           val mainSize = (lines.maxOfOrNull { line -> line.mainSize } ?: 0).coerceIn(mainRange)
           val crossSize = (lines.sumOf { line -> line.crossSize } + getLineGaps(lines)).coerceIn(crossRange)
-          val offsets = lineDistribution.getOffsets(crossSize, lines.map { line -> line.crossSize })
-          lines.forEachIndexed { index, line -> line.place(mainSize, offsets[index]) }
-          return if (isHorizontal) IntSize(mainSize, crossSize) else IntSize(crossSize, mainSize)
+          val lineOffsets = lineDistribution.getOffsets(crossSize, lines.map { line -> line.crossSize })
+          return ContainerPlacement(
+              size = if (isHorizontal) IntSize(mainSize, crossSize) else IntSize(crossSize, mainSize),
+              offsets = lines.flatMapIndexed { index, line -> line.createOffsets(mainSize, lineOffsets[index]) },
+          )
       }
 
       private fun measureByContent(
@@ -3501,7 +3484,12 @@ PR 5, компонент:
           val free = getReducedSpace(ownSpace, own.sumOf { child -> child.mainSize })
           // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
           // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
-          val isCrossKnown = arrangement.isWrap || crossRange.first == crossRange.last
+          // Размер контейнера поперёк строкам переноса не подходит: их высота — по детям без fill, если такие есть.
+          val isCrossKnown = if (arrangement.isWrap) {
+              isHorizontal && own.isNotEmpty()
+          } else {
+              crossRange.first == crossRange.last
+          }
           val mutual = if (isCrossKnown || stretched.isEmpty()) {
               emptyList()
           } else {
@@ -3613,15 +3601,197 @@ PR 5, компонент:
       }
   }
   ```
-  Файл `container/arrangement/OverlayMeasurer.kt`:
+- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerChildSpec*' --tests '*LinearMeasurerSpec*'` — `BUILD SUCCESSFUL`
+- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [ ] 5. Коммит — тест и код вместе
+
+### Приёмка
+- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [ ] Строка и колонка считают места детей, с переносом и без — проверено спеками
+- [ ] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк — и при переносе, нет границы по высоте, `fixed` больше контейнера, ребёнок без текста при `baseline`, ребёнок не применил `modifier`
+
+## PR 6: дети располагаются по модели `arrangement`
+**Объём:** модуль `uidesign-compose-container` — наложение, `pinned`, выбор раскладки; ≈ 11 файлов
+
+### Задача 13: наложение
+- Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
+- Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — `fill`, `min`, детей нет
+
+- [ ] 1. Тест: наложение в месте 300 × 300.
+  Файл `containerTest/arrangement/overlay/OverlayMeasurerSpecData.kt`:
   ```kotlin
-  package io.github.nakulov.uidesign.compose.container.arrangement
+  package io.github.nakulov.uidesign.compose.container.arrangement.overlay
+
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeAskedChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFillWidthChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeHugChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMinFill
+  import io.github.nakulov.uidesign.compose.core.layout.fill
+  import io.github.nakulov.uidesign.compose.core.layout.fillHeight
+  import io.github.nakulov.uidesign.core.layout.Layout
+
+  // Ребёнок 100 × 60 и три fill: по ширине, по высоте и по обеим осям.
+  internal fun makeStretchedOverlay(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 100, height = 60)),
+          makeFillWidthChild(Constraints(maxWidth = 100, maxHeight = 300), IntSize(width = 100, height = 20)),
+          makeAskedChild(
+              layout = Layout.fillHeight,
+              contentWidth = 40,
+              constraints = Constraints(maxWidth = 300, maxHeight = 60),
+              size = IntSize(width = 40, height = 60),
+          ),
+          makeChild(
+              Layout.fill,
+              Constraints(maxWidth = 100, maxHeight = 60),
+              IntSize(width = 100, height = 60),
+          ),
+      )
+  }
+
+  internal fun makeStretchedOverlayPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 100, height = 60),
+          offsets = listOf(
+              IntOffset.Zero,
+              IntOffset(x = 0, y = 40),
+              IntOffset(x = 30, y = 0),
+              IntOffset.Zero,
+          ),
+      )
+  }
+
+  // Ребёнок 80 × 40, fill с min 100 × 60 и fill по ширине.
+  internal fun makeMinOverlay(): List<ContainerChild> {
+      return listOf(
+          makeHugChild(Constraints(maxWidth = 300, maxHeight = 300), IntSize(width = 80, height = 40)),
+          makeChild(
+              Layout(width = makeMinFill(min = 100), height = makeMinFill(min = 60)),
+              Constraints(maxWidth = 100, maxHeight = 60),
+              IntSize(width = 100, height = 60),
+          ),
+          makeFillWidthChild(Constraints(maxWidth = 100, maxHeight = 300), IntSize(width = 100, height = 10)),
+      )
+  }
+
+  internal fun makeMinOverlayPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 100, height = 60),
+          offsets = listOf(
+              IntOffset(x = 10, y = 20),
+              IntOffset.Zero,
+              IntOffset(x = 0, y = 50),
+          ),
+      )
+  }
+
+  // Ширину задаёт второй ребёнок, высоту — первый.
+  internal fun makeMutualOverlay(): List<ContainerChild> {
+      return listOf(
+          makeFillWidthChild(Constraints(maxWidth = 80, maxHeight = 300), IntSize(width = 80, height = 30)),
+          makeAskedChild(
+              layout = Layout.fillHeight,
+              contentWidth = 80,
+              constraints = Constraints(maxWidth = 300, maxHeight = 30),
+              size = IntSize(width = 80, height = 30),
+          ),
+      )
+  }
+
+  internal fun makeMutualOverlayPlacement(): ContainerPlacement {
+      return ContainerPlacement(
+          size = IntSize(width = 80, height = 30),
+          offsets = listOf(IntOffset.Zero, IntOffset.Zero),
+      )
+  }
+
+  internal fun makeFillOverlay(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout.fill,
+              Constraints(maxWidth = 300, maxHeight = 300),
+              IntSize(width = 300, height = 300),
+          ),
+      )
+  }
+
+  internal fun makeFillOverlayPlacement(): ContainerPlacement {
+      return ContainerPlacement(size = IntSize(width = 300, height = 300), offsets = listOf(IntOffset.Zero))
+  }
+  ```
+  Файл `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.overlay
+
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class OverlayMeasurerSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val measurer = OverlayMeasurer(horizontal = AxisAlignment.Center, vertical = AxisAlignment.End)
+
+      withGivens(
+          nameFn = { case -> "наложение: ${case.arg1}" },
+          case(
+              arg1 = "fill — по размеру остальных",
+              arg2 = makeStretchedOverlay(),
+              arg3 = makeStretchedOverlayPlacement(),
+          ),
+          case(
+              arg1 = "min у fill больше остальных — по min",
+              arg2 = makeMinOverlay(),
+              arg3 = makeMinOverlayPlacement(),
+          ),
+          case(
+              arg1 = "fill по ширине и fill по высоте — по размеру друг друга",
+              arg2 = makeMutualOverlay(),
+              arg3 = makeMutualOverlayPlacement(),
+          ),
+          case(
+              arg1 = "только fill — всё доступное место",
+              arg2 = makeFillOverlay(),
+              arg3 = makeFillOverlayPlacement(),
+          ),
+          case(
+              arg1 = "детей нет",
+              arg2 = emptyList(),
+              arg3 = ContainerPlacement(size = IntSize.Zero, offsets = emptyList()),
+          ),
+      ) { _, children, expected ->
+          shouldReturnTest(expected) {
+              measurer.createPlacement(children, Constraints(maxWidth = 300, maxHeight = 300))
+          }
+      }
+  })
+  ```
+- [ ] 2. Минимальный код: наложение.
+  Файл `container/arrangement/overlay/OverlayMeasurer.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement.overlay
 
   import androidx.compose.ui.unit.Constraints
   import androidx.compose.ui.unit.IntOffset
   import androidx.compose.ui.unit.IntSize
   import androidx.compose.ui.unit.constrain
   import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getStretchedSize
   import io.github.nakulov.uidesign.compose.core.layout.isFill
   import io.github.nakulov.uidesign.core.layout.Layout
 
@@ -3630,7 +3800,7 @@ PR 5, компонент:
       private val vertical: AxisAlignment,
   ) : ContainerMeasurer {
 
-      override fun produceSize(children: List<ContainerChild>, constraints: Constraints): IntSize {
+      override fun createPlacement(children: List<ContainerChild>, constraints: Constraints): ContainerPlacement {
           val widthRange = constraints.minWidth..constraints.maxWidth
           val heightRange = constraints.minHeight..constraints.maxHeight
           val minWidth = children.maxOfOrNull { child -> child.minWidth } ?: 0
@@ -3668,8 +3838,7 @@ PR 5, компонент:
           )
           fillBoth.forEach { child -> child.measure(fullWidth, fullHeight) }
           val size = getSize(children, constraints)
-          children.forEach { child -> align(child, size) }
-          return size
+          return ContainerPlacement(size = size, offsets = children.map { child -> createOffset(child, size) })
       }
 
       private fun isFillWidth(layout: Layout): Boolean {
@@ -3690,15 +3859,336 @@ PR 5, компонент:
           return constraints.constrain(contentSize)
       }
 
-      private fun align(child: ContainerChild, size: IntSize) {
-          child.offset = IntOffset(
+      private fun createOffset(child: ContainerChild, size: IntSize): IntOffset {
+          return IntOffset(
               x = horizontal.getOffset(size.width, child.width),
               y = vertical.getOffset(size.height, child.height),
           )
       }
   }
   ```
-  В `container/arrangement/ContainerArrangementExt.kt` перед `ContainerArrangement.Horizontal.toLinearArrangement` добавить:
+- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*OverlayMeasurerSpec*'` — `BUILD SUCCESSFUL`
+- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [ ] 5. Коммит — тест и код вместе
+
+### Задача 14: раскладка целиком
+- Изменить: `container/arrangement/measuring/ContainerChild.kt` — закрепление ребёнка
+- Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
+- Изменить: `container/arrangement/ContainerArrangementExt.kt:13` — `createMeasurer`
+- Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком, ответ о ширине
+- Изменить: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — выбор раскладки
+- Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, линия текста, ответ о ширине
+
+- [ ] 1. Тест: выбор раскладки, закреплённый ребёнок, линия текста.
+  В `containerTest/arrangement/ContainerArrangementExtSpecData.kt` добавить импорты по алфавиту:
+  ```kotlin
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeChild
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFixed
+  import io.github.nakulov.uidesign.core.layout.Layout
+  ```
+  и после `makeChildWidths`:
+  ```kotlin
+  // Размеры fixed, поэтому место у этих детей одно и то же при любой раскладке.
+  internal fun makeFixedChildren(): List<ContainerChild> {
+      return listOf(
+          makeChild(
+              Layout(width = makeFixed(size = 150), height = makeFixed(size = 10)),
+              Constraints(),
+              IntSize(width = 150, height = 10),
+          ),
+          makeChild(
+              Layout(width = makeFixed(size = 140), height = makeFixed(size = 20)),
+              Constraints(),
+              IntSize(width = 140, height = 20),
+          ),
+      )
+  }
+  ```
+  В `containerTest/arrangement/ContainerArrangementExtSpec.kt` добавить импорты по алфавиту:
+  ```kotlin
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerPlacement
+  import io.kotest.core.spec.IsolationMode
+  ```
+  Начало спеки, до `withGivens` с именем «horizontal, выравнивание», заменить на:
+  ```kotlin
+  class ContainerArrangementExtSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val density = Density(density = 2f)
+
+      withGivens(
+          nameFn = { case -> "раскладка: ${case.arg1}" },
+          case(
+              arg1 = makePackedRow(),
+              arg2 = IntSize(width = 300, height = 20),
+              arg3 = listOf(IntOffset.Zero, IntOffset(x = 166, y = 0)),
+          ),
+          case(
+              arg1 = makePackedColumn(),
+              arg2 = IntSize(width = 150, height = 40),
+              arg3 = listOf(IntOffset.Zero, IntOffset(x = 0, y = 26)),
+          ),
+          case(
+              arg1 = makePackedWrapRow(),
+              arg2 = IntSize(width = 150, height = 30),
+              arg3 = listOf(IntOffset.Zero, IntOffset(x = 0, y = 10)),
+          ),
+          case(
+              arg1 = makePackedWrapColumn(),
+              arg2 = IntSize(width = 290, height = 20),
+              arg3 = listOf(IntOffset.Zero, IntOffset(x = 150, y = 0)),
+          ),
+          case(
+              arg1 = makeCenterOverlay(),
+              arg2 = IntSize(width = 150, height = 20),
+              arg3 = listOf(IntOffset(x = 0, y = 5), IntOffset(x = 5, y = 0)),
+          ),
+      ) { arrangement, size, offsets ->
+          shouldReturnTest(expected = ContainerPlacement(size = size, offsets = offsets)) {
+              arrangement.createMeasurer(density)
+                  .createPlacement(makeFixedChildren(), Constraints(maxWidth = 300, maxHeight = 40))
+          }
+      }
+  ```
+  Файл `containerTest/arrangement/ContainerMeasurePolicySpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement
+
+  import androidx.compose.ui.layout.IntrinsicMeasurable
+  import androidx.compose.ui.layout.Measurable
+  import androidx.compose.ui.layout.Placeable
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntSize
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeFixed
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeLayoutIdData
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeMeasurable
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeTextPlaceable
+  import io.github.nakulov.uidesign.compose.core.layout.hug
+  import io.github.nakulov.uidesign.core.layout.Layout
+  import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
+  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
+  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.horizontal.LayoutPinHorizontal
+  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.vertical.LayoutPinVertical
+  import io.github.nakulov.uidesign.foundation.spacing.Spacing
+  import io.mockk.every
+  import io.mockk.mockk
+
+  fun makeTextMeasurable(placeable: Placeable): Measurable {
+      return makeMeasurable(
+          Layout.hug,
+          Constraints(maxWidth = 300, maxHeight = 300),
+          placeable,
+      )
+  }
+
+  fun makeCloseMeasurable(relativeTo: LayoutPinReference, placeable: Placeable): Measurable {
+      return makeMeasurable(
+          makeCloseLayout(relativeTo),
+          Constraints(),
+          placeable,
+      )
+  }
+
+  fun makeClosePlaceable(): Placeable {
+      return makeTextPlaceable(IntSize(width = 24, height = 24), baseline = 5)
+  }
+
+  fun makeIntrinsicText(width: Int): IntrinsicMeasurable {
+      return makeIntrinsicMeasurable(Layout.hug, width)
+  }
+
+  fun makeIntrinsicClose(width: Int): IntrinsicMeasurable {
+      return makeIntrinsicMeasurable(makeCloseLayout(LayoutPinReference.Edge), width)
+  }
+
+  private fun makeIntrinsicMeasurable(layout: Layout, width: Int): IntrinsicMeasurable {
+      val layoutIdData = makeLayoutIdData(layout)
+      return mockk {
+          every { parentData } returns layoutIdData
+          every { maxIntrinsicWidth(Constraints.Infinity) } returns width
+      }
+  }
+
+  // Крестик 24 × 24 в правом верхнем углу, смещения — 8.
+  private fun makeCloseLayout(relativeTo: LayoutPinReference): Layout {
+      return Layout(
+          width = makeFixed(size = 24),
+          height = makeFixed(size = 24),
+          position = LayoutPosition.Pinned(
+              horizontal = LayoutPinHorizontal.End(offset = Spacing.S),
+              vertical = LayoutPinVertical.Top(offset = Spacing.S),
+              relativeTo = relativeTo,
+          ),
+      )
+  }
+  ```
+  Файл `containerTest/arrangement/ContainerMeasurePolicySpec.kt`:
+  ```kotlin
+  package io.github.nakulov.uidesign.compose.container.arrangement
+
+  import androidx.compose.foundation.layout.PaddingValues
+  import androidx.compose.ui.layout.AlignmentLine
+  import androidx.compose.ui.layout.FirstBaseline
+  import androidx.compose.ui.layout.IntrinsicMeasurable
+  import androidx.compose.ui.layout.Measurable
+  import androidx.compose.ui.layout.MeasureResult
+  import androidx.compose.ui.layout.MeasureScope
+  import androidx.compose.ui.layout.Placeable
+  import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
+  import androidx.compose.ui.unit.IntSize
+  import androidx.compose.ui.unit.LayoutDirection
+  import androidx.compose.ui.unit.dp
+  import io.github.nakulov.kotestkit.TestOptions
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.makeTextPlaceable
+  import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.every
+  import io.mockk.mockk
+  import io.mockk.slot
+  import io.mockk.verifySequence
+
+  private const val TEXT_BASELINE = 15
+
+  class ContainerMeasurePolicySpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val result = mockk<MeasureResult>()
+      // Плотность 1: один dp — один пиксель.
+      val scope = mockk<MeasureScope> {
+          every { density } returns 1f
+          every { layoutDirection } returns LayoutDirection.Ltr
+          every {
+              12.dp
+                  .roundToPx()
+          } returns 12
+          every {
+              4.dp
+                  .roundToPx()
+          } returns 4
+          every {
+              16.dp
+                  .roundToPx()
+          } returns 16
+          every {
+              8.dp
+                  .roundToPx()
+          } returns 8
+      }
+      val policy = ContainerMeasurePolicy(
+          makePackedColumn(),
+          PaddingValues(
+              start = 12.dp,
+              top = 4.dp,
+              end = 16.dp,
+              bottom = 8.dp,
+          ),
+      )
+      // measure и maxIntrinsicWidth — расширения внутри MeasurePolicy: вызвать их можно только с policy в роли this.
+      val measureFunction: ContainerMeasurePolicy.(List<Measurable>) -> MeasureResult = { children ->
+          scope.measure(children, Constraints(maxWidth = 300, maxHeight = 300))
+      }
+      val widthFunction: ContainerMeasurePolicy.(List<IntrinsicMeasurable>) -> Int = { children ->
+          scope.maxIntrinsicWidth(children, Constraints.Infinity)
+      }
+
+      withGivens(
+          nameFn = { case -> "крестик под текстом, место от ${case.arg1}" },
+          case(arg1 = LayoutPinReference.Edge, arg2 = IntOffset(x = 84, y = 4)),
+          case(arg1 = LayoutPinReference.Content, arg2 = IntOffset(x = 68, y = 8)),
+      ) { reference, closeOffset ->
+          val close = makeClosePlaceable()
+          val text = makeTextPlaceable(IntSize(width = 100, height = 50), TEXT_BASELINE)
+          val placementScope = mockk<Placeable.PlacementScope>(relaxUnitFun = true)
+          val placementConsumer = slot<Placeable.PlacementScope.() -> Unit>()
+          val expectedPlacementConsumer: Placeable.PlacementScope.() -> Unit = {
+              close.placeRelative(closeOffset)
+              text.placeRelative(IntOffset.Zero)
+          }
+          every {
+              scope.layout(
+                  width = 100,
+                  height = 50,
+                  alignmentLines = mapOf(FirstBaseline to TEXT_BASELINE),
+                  placementBlock = capture(placementConsumer),
+              )
+          } returns result
+          `when` {
+              policy.measureFunction(listOf(makeCloseMeasurable(reference, close), makeTextMeasurable(text)))
+              placementConsumer.captured
+                  .invoke(placementScope)
+              then {
+                  verifySequence { placementScope.expectedPlacementConsumer() }
+              }
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "линия контейнера: ${case.arg1}" },
+          case(
+              arg1 = "текст только у закреплённого — линии нет",
+              arg2 = listOf(makeCloseMeasurable(LayoutPinReference.Edge, makeClosePlaceable())),
+              arg3 = IntSize.Zero,
+              arg4 = AlignmentLine.Unspecified,
+          ),
+          case(
+              arg1 = "закреплённых нет — по тексту ребёнка",
+              arg2 = listOf(makeTextMeasurable(makeTextPlaceable(IntSize(width = 100, height = 50), TEXT_BASELINE))),
+              arg3 = IntSize(width = 100, height = 50),
+              arg4 = TEXT_BASELINE,
+          ),
+      ) { _, children, size, baseline ->
+          every {
+              scope.layout(
+                  width = size.width,
+                  height = size.height,
+                  alignmentLines = mapOf(FirstBaseline to baseline),
+                  placementBlock = any(),
+              )
+          } returns result
+          shouldReturnTest(expected = result) {
+              policy.measureFunction(children)
+          }
+      }
+
+      shouldReturnTest(
+          expected = 80,
+          options = TestOptions(name = "ширина для внешнего контейнера: закреплённый не в счёт"),
+      ) {
+          policy.widthFunction(listOf(makeIntrinsicText(width = 80), makeIntrinsicClose(width = 200)))
+      }
+  })
+  ```
+- [ ] 2. Минимальный код: закрепление и сборка раскладки.
+  В `container/arrangement/measuring/ContainerChild.kt` последним добавить импорт:
+  ```kotlin
+  import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
+  ```
+  и после свойства `layout`:
+  ```kotlin
+      // null — ребёнок стоит в потоке.
+      val pinned: LayoutPosition.Pinned?
+          get() = layout.position as? LayoutPosition.Pinned
+  ```
+  В `container/arrangement/ContainerArrangementExt.kt` после импорта `LinearArrangement` добавить:
+  ```kotlin
+  import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearMeasurer
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+  import io.github.nakulov.uidesign.compose.container.arrangement.overlay.OverlayMeasurer
+  ```
+  и перед `ContainerArrangement.Horizontal.toLinearArrangement`:
   ```kotlin
   internal fun ContainerArrangement.createMeasurer(density: Density): ContainerMeasurer {
       return when (this) {
@@ -3751,8 +4241,10 @@ PR 5, компонент:
   import androidx.compose.ui.layout.MeasureResult
   import androidx.compose.ui.layout.MeasureScope
   import androidx.compose.ui.unit.Constraints
+  import androidx.compose.ui.unit.IntOffset
   import androidx.compose.ui.unit.IntSize
   import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+  import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
   import io.github.nakulov.uidesign.compose.container.position.PinnedArea
   import io.github.nakulov.uidesign.compose.container.position.createEdgeArea
   import io.github.nakulov.uidesign.core.layout.Layout
@@ -3768,30 +4260,30 @@ PR 5, компонент:
 
       override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
           val children = measurables.map { measurable -> ContainerChild(measurable, density = this) }
-          val (pinned, flowing) = children.partition { child -> child.isPinned }
-          val size = arrangement.createMeasurer(density = this)
-              .produceSize(flowing, constraints)
+          val flowing = children.filter { child -> child.pinned == null }
+          val placement = arrangement.createMeasurer(density = this)
+              .createPlacement(flowing, constraints)
+          val size = placement.size
+          val flowingOffsets = flowing.zip(placement.offsets)
           // После размера контейнера: закреплённые дети на него не влияют.
-          pinned.forEach { child ->
-              measurePinned(
-                  child,
-                  size,
-                  scope = this,
-              )
-          }
-          // Compose сам берёт линию самого верхнего текста, закреплённые дети тоже в счёт. Чтобы метка в углу не сбивала
-          // baseline, контейнер с закреплёнными задаёт линию по остальным.
-          val textLines = if (pinned.isEmpty()) emptyMap() else createTextLines(flowing)
+          val pinnedOffsets = createPinnedOffsets(
+              children,
+              size,
+              scope = this,
+          )
+          val offsets = (flowingOffsets + pinnedOffsets).toMap()
+          // Compose сам берёт линию самого верхнего текста и ошибается дважды: считает закреплённых детей и принимает
+          // «текста нет» у вложенного контейнера за самую верхнюю линию. Поэтому контейнер всегда задаёт линию сам.
           return layout(
               size.width,
               size.height,
-              textLines,
+              createTextLines(flowingOffsets),
           ) {
               // Порядок детей — порядок слоёв, в том числе для закреплённых. При письме справа налево placeRelative
               // отсчитывает место справа.
               children.forEach { child ->
                   child.placeable
-                      .placeRelative(child.offset)
+                      .placeRelative(offsets.getValue(child))
               }
           }
       }
@@ -3804,25 +4296,32 @@ PR 5, компонент:
           return arrangement.getContentWidth(widths, density = this)
       }
 
-      private fun createTextLines(children: List<ContainerChild>): Map<AlignmentLine, Int> {
-          val lines = children.mapNotNull { child -> child.findTextLine() }
-          return mapOf(FirstBaseline to (lines.minOrNull() ?: AlignmentLine.Unspecified))
-      }
-
-      private fun isPinned(measurable: IntrinsicMeasurable): Boolean {
-          val layoutIdData = measurable.parentData as? LayoutIdParentData
-          val layout = layoutIdData?.layoutId as? Layout
-          return layout?.position is LayoutPosition.Pinned
-      }
-
-      private fun measurePinned(
-          child: ContainerChild,
+      private fun createPinnedOffsets(
+          children: List<ContainerChild>,
           contentSize: IntSize,
           scope: MeasureScope,
-      ) {
-          val layout = child.layout
-          val pinned = layout.position as? LayoutPosition.Pinned ?: return
-          val area = when (pinned.relativeTo) {
+      ): List<Pair<ContainerChild, IntOffset>> {
+          return children.mapNotNull { child ->
+              child.pinned
+                  ?.let { pinned ->
+                      val area = createPinnedArea(
+                          pinned.relativeTo,
+                          contentSize,
+                          scope,
+                      )
+                      // Место у конечной стороны зависит от размера ребёнка.
+                      child.measure(area.getConstraints(child.layout, pinned))
+                      child to area.getOffset(pinned, IntSize(child.width, child.height))
+                  }
+          }
+      }
+
+      private fun createPinnedArea(
+          reference: LayoutPinReference,
+          contentSize: IntSize,
+          scope: MeasureScope,
+      ): PinnedArea {
+          return when (reference) {
               LayoutPinReference.Edge -> scope.createEdgeArea(contentSize, contentPadding)
 
               LayoutPinReference.Content -> PinnedArea(
@@ -3831,24 +4330,36 @@ PR 5, компонент:
                   density = scope,
               )
           }
-          child.measure(area.getConstraints(layout, pinned))
-          child.offset = area.getOffset(pinned, IntSize(child.width, child.height))
+      }
+
+      private fun createTextLines(offsets: List<Pair<ContainerChild, IntOffset>>): Map<AlignmentLine, Int> {
+          val lines = offsets.mapNotNull { (child, offset) ->
+              child.findTextBaseline()
+                  ?.let { baseline -> offset.y + baseline }
+          }
+          return mapOf(FirstBaseline to (lines.minOrNull() ?: AlignmentLine.Unspecified))
+      }
+
+      private fun isPinned(measurable: IntrinsicMeasurable): Boolean {
+          val layoutIdData = measurable.parentData as? LayoutIdParentData
+          val layout = layoutIdData?.layoutId as? Layout
+          return layout?.position is LayoutPosition.Pinned
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*LinearMeasurerSpec*' --tests '*OverlayMeasurerSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
+- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
 - [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
 - [ ] Дети располагаются по модели `arrangement` — проверено спеками
-- [ ] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк, `fill` внутри прокрутки, `fixed` больше контейнера, ребёнок без текста и вложенный контейнер при `baseline`, письмо справа налево, ребёнок не применил `modifier`, детей нет
+- [ ] Крайние случаи обработаны: закреплённый от края поверх отступов и от содержимого, текст только у закреплённого, закреплённый не влияет на ширину, в наложении только `fill`, детей нет
 
-## PR 5: `ContainerView` рисует контейнер из модели
+## PR 7: `ContainerView` рисует контейнер из модели
 **Объём:** модуль `uidesign-compose-container` — события, компонент; ≈ 6 файлов
 
-### Задача 11: событие контейнера становится `ContainerInteraction`
+### Задача 15: событие контейнера становится `ContainerInteraction`
 - Создать: `container/event/ContainerEventExt.kt` — перевод события
 - Создать: `container/event/CreateContainerEventConsumer.kt` — получатель событий контейнера
 - Создать: `containerTest/event/CreateContainerEventConsumerSpec.kt` — `Click`, `LongPress`
@@ -3926,12 +4437,12 @@ PR 5, компонент:
 - [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
 - [ ] 5. Коммит — тест и код вместе
 
-### Задача 12: `ContainerView`
+### Задача 16: `ContainerView`
 - Изменить: `gradle/libs.versions.toml:24` — библиотека `uidesign-renderers`
 - Изменить: `uidesign-compose-container/build.gradle.kts:8` — зависимость
 - Создать: `container/ContainerView.kt` — компонент
 
-Тест: не применим — `@Composable` не входит в покрытие (`docs/project/deviations.md`, `KT-TEST-7`), расчёты и события проверены в задачах 3–11. Вид и нажатия — ручная проверка в приёмке.
+Тест: не применим — `@Composable` не входит в покрытие (`docs/project/deviations.md`, `KT-TEST-7`), расчёты и события проверены в задачах 3–15. Вид и нажатия — ручная проверка в приёмке.
 
 - [ ] 1. Код: зависимость и компонент.
   В `gradle/libs.versions.toml` после строки `uidesign-models` раздела `[libraries]` добавить:
@@ -4015,11 +4526,19 @@ PR 5, компонент:
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-core:check :uidesign-compose-container:check --parallel` — `BUILD SUCCESSFUL`, порог покрытия 100 в обоих модулях
+- [ ] Тестов на Compose в модуле нет: `git grep -nE 'ImageComposeScene|runComposeUiTest' -- uidesign-compose-container` ничего не выводит, папки `uidesign-compose-container/src/desktopTest` нет
 - [ ] Крайние случаи обработаны: у модели нет детей, у ребёнка нет `id`
 - [ ] Ручная проверка до PR, временный код в репозиторий не попадает. Собрать `Container` по образцу `ContainerProductCardSample.json` из `ui-design-system`: фото, название и цена — вложенные `Container` с разным фоном, крестик — `Container` с `click` и `pinned` справа сверху. `ComponentRenderers` — временный, его `Container` вызывает `ContainerView`
   - на десктопе и на Android фото, название и цена стоят в колонке, крестик — в правом верхнем углу
   - нажатие на крестик — приходит только его событие, нажатие на карточку — событие карточки
   - на Android волна от нажатия расходится от пальца и не выходит за скруглённые углы (осталось от #50)
+- [ ] Ручная проверка на десктопе — то, что зависит от самого Compose. `ComponentRenderers` — тот же временный
+  - письмо справа налево (`LocalLayoutDirection provides LayoutDirection.Rtl`): строка начинается справа, крестик с `pinned` у конца — слева
+  - контейнер внутри `verticalScroll`: ребёнок с высотой `fill` занимает высоту по содержимому, ошибки нет
+  - колонка `hug` с `LazyColumn` по содержимому рисуется. `LazyRow` с высотой `fill` и шириной `fixed` рядом с текстом `fill` по ширине рисуется, с шириной `hug` — Compose завершается ошибкой, как написано в KDoc
+  - строка с `baseline`, текст и карточка: картинка, под ней такой же текст, в углу метка с `pinned`. Тексты стоят на одной линии, метка её не сбивает. Карточка без текста под картинкой стоит на линии нижним краем
+  - то же, но картинка с меткой — отдельный контейнер внутри карточки: тексты по-прежнему на одной линии
+  - строка: текст `fill` по ширине и вложенная строка `fill` по высоте с двумя детьми и крестиком `pinned`. Вложенная строка шириной по детям, крестик её не расширяет
 - [ ] Критерии цели из «Обзора» — по пунктам
 
 ## Открыто
