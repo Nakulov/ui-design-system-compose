@@ -202,7 +202,7 @@ PR 7, компонент:
   - [x] Задача 9: место закреплённого ребёнка
   - [x] Приёмка
 - PR 4: влитая часть контейнера соответствует правилам
-  - [ ] Задача 10: раскладка строк лежит в своих пакетах
+  - [x] Задача 10: раскладка строк лежит в своих пакетах
   - [ ] Задача 11: правила проекта запрещают тесты, которые запускают Compose
   - [ ] Приёмка
 - PR 5: строка и колонка считают места детей
@@ -2067,7 +2067,7 @@ PR 7, компонент:
 
 Вид — рефакторинг без изменения поведения: проверки в спеках остаются прежними, меняются только пакеты и импорты.
 
-- [ ] 1. Перенести файлы, по одной команде:
+- [x] 1. Перенести файлы, по одной команде:
   ```
   mkdir -p uidesign-compose-container/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{linear,measuring}
   mkdir -p uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{linear,measuring}
@@ -2076,7 +2076,7 @@ PR 7, компонент:
   git mv uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{CreateFillSizesSpec,CreateFillSizesSpecData,CreateLineRangesSpec,CreateLineRangesSpecData}.kt uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/linear/
   git mv uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/{GetStretchedSizeSpec,GetStretchedSizeSpecData}.kt uidesign-compose-container/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/container/arrangement/measuring/
   ```
-- [ ] 2. Первая строка каждого перенесённого файла — новый пакет.
+- [x] 2. Первая строка каждого перенесённого файла — новый пакет.
   В семи файлах `linear/`, основных и тестовых:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.linear
@@ -2085,11 +2085,11 @@ PR 7, компонент:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.measuring
   ```
-- [ ] 3. Импорт в `container/arrangement/ContainerArrangementExt.kt` — после импорта `distribution.toAxisDistribution`, в `containerTest/arrangement/ContainerArrangementExtSpec.kt` — после импорта `distribution.AxisDistribution`:
+- [x] 3. Импорт в `container/arrangement/ContainerArrangementExt.kt` — после импорта `distribution.toAxisDistribution`, в `containerTest/arrangement/ContainerArrangementExtSpec.kt` — после импорта `distribution.AxisDistribution`:
   ```kotlin
   import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArrangement
   ```
-- [ ] 4. В `container/arrangement/linear/CreateFillSizes.kt` последний `return` функции `createFillSizes` заменить на:
+- [x] 4. В `container/arrangement/linear/CreateFillSizes.kt` последний `return` функции `createFillSizes` заменить на:
   ```kotlin
       return sizes.mapIndexed { index, size ->
           if (index in growing) {
@@ -2099,8 +2099,8 @@ PR 7, компонент:
           }
       }
   ```
-- [ ] 5. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит. `task commit` не берёт удаления старых путей после `git mv`. Если `git status --short` после коммита показывает строки `D`, добавить их: `git add --update uidesign-compose-container`, затем `git commit --amend --no-edit`. В итоге `git status --short` этих строк не показывает
+- [x] 5. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит. `task commit` не берёт удаления старых путей после `git mv`. Если `git status --short` после коммита показывает строки `D`, добавить их: `git add --update uidesign-compose-container`, затем `git commit --amend --no-edit`. В итоге `git status --short` этих строк не показывает
 
 ### Задача 11: правила проекта запрещают тесты, которые запускают Compose
 - Изменить: `docs/project/deviations.md:12` — причина отступления `KT-TEST-7`

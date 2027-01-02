@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest

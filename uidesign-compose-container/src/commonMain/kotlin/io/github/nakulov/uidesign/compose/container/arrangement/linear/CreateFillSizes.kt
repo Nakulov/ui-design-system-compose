@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 // Место, которое ребёнок fill не взял из-за max, получают остальные.
 internal fun createFillSizes(space: Int, bounds: List<IntRange>): List<Int> {
@@ -9,7 +9,13 @@ internal fun createFillSizes(space: Int, bounds: List<IntRange>): List<Int> {
     val growing = bounds.indices
         .filter { index -> share in bounds[index] && share < bounds[index].last }
         .take(remainder)
-    return sizes.mapIndexed { index, size -> if (index in growing) size + 1 else size }
+    return sizes.mapIndexed { index, size ->
+        if (index in growing) {
+            size + 1
+        } else {
+            size
+        }
+    }
 }
 
 // Наибольшая доля, при которой дети помещаются. С ростом доли сумма размеров не убывает, поэтому подходит деление
