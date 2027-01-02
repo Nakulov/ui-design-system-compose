@@ -206,8 +206,8 @@ PR 7, компонент:
   - [x] Задача 11: правила проекта запрещают тесты, которые запускают Compose
   - [x] Приёмка
 - PR 5: строка и колонка считают места детей
-  - [ ] Задача 12: раскладка строками
-  - [ ] Приёмка
+  - [x] Задача 12: раскладка строками
+  - [x] Приёмка
 - PR 6: дети располагаются по модели `arrangement`
   - [ ] Задача 13: наложение
   - [ ] Задача 14: раскладка целиком
@@ -2133,7 +2133,7 @@ PR 7, компонент:
 
 Задача не делится: ветки `ContainerChild` покрывает только раскладка, без неё порог покрытия 100 не набирается.
 
-- [ ] 1. Тест: место ребёнка, строки и колонки в месте 300 × 300.
+- [x] 1. Тест: место ребёнка, строки и колонки в месте 300 × 300.
   Файл `containerTest/arrangement/measuring/ContainerChildSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.measuring
@@ -3135,7 +3135,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: измерение и места детей.
+- [x] 2. Минимальный код: измерение и места детей.
   Файл `container/arrangement/measuring/ContainerChild.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.measuring
@@ -3601,14 +3601,14 @@ PR 7, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerChildSpec*' --tests '*LinearMeasurerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerChildSpec*' --tests '*LinearMeasurerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
-- [ ] Строка и колонка считают места детей, с переносом и без — проверено спеками
-- [ ] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк — и при переносе, нет границы по высоте, `fixed` больше контейнера, ребёнок без текста при `baseline`, ребёнок не применил `modifier`
+- [x] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [x] Строка и колонка считают места детей, с переносом и без — проверено спеками
+- [x] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк — и при переносе, нет границы по высоте, `fixed` больше контейнера, ребёнок без текста при `baseline`, ребёнок не применил `modifier`
 
 ## PR 6: дети располагаются по модели `arrangement`
 **Объём:** модуль `uidesign-compose-container` — наложение, `pinned`, выбор раскладки; ≈ 11 файлов
