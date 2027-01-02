@@ -166,7 +166,7 @@ PR 5, компонент:
   - [x] Приёмка
 - PR 2: модель `arrangement` переводится в числа
   - [x] Задача 3: модуль и распределение вдоль оси
-  - [ ] Задача 4: деление места между `fill`
+  - [x] Задача 4: деление места между `fill`
   - [ ] Задача 5: модели `arrangement` переводятся в `LinearArrangement`
   - [ ] Приёмка
 - PR 3: место ребёнка считается по размерам его соседей и контейнера
@@ -721,7 +721,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/CreateFillSizes.kt` — размеры `fill`
 - Создать: `containerTest/arrangement/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt` — `min`, `max`, остаток
 
-- [ ] 1. Тест: поровну, `min`, `max`, остаток, места нет.
+- [x] 1. Тест: поровну, `min`, `max`, остаток, места нет.
   Файл `containerTest/arrangement/CreateFillSizesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -829,7 +829,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: наибольшая общая доля и остаток по пикселю. Файл `container/arrangement/CreateFillSizes.kt`:
+- [x] 2. Минимальный код: наибольшая общая доля и остаток по пикселю. Файл `container/arrangement/CreateFillSizes.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
 
@@ -862,9 +862,9 @@ PR 5, компонент:
       return low
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateFillSizesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateFillSizesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 5: модели `arrangement` переводятся в `LinearArrangement`
 - Создать: `container/arrangement/LinearArrangement.kt` — раскладка строками
