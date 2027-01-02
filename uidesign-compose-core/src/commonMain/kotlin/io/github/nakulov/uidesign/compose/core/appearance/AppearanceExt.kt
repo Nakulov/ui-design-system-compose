@@ -38,6 +38,10 @@ internal fun Appearance.toPressFeedback(isSelected: Boolean): PressFeedback {
     }
 }
 
+internal fun isFocusVisible(isEnabled: Boolean, isFocused: Boolean): Boolean {
+    return isEnabled && isFocused
+}
+
 private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): Appearance.Plain {
     return when {
         !isEnabled -> disabled

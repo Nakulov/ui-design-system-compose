@@ -51,7 +51,7 @@ public fun Modifier.makeAppearance(
         plainModifier.makePressFeedback(
             appearance.toPressFeedback(isSelected),
             source,
-            isFocused = isEnabled && isFocused,
+            isFocused = isFocusVisible(isEnabled, isFocused),
         )
     } ?: plainModifier
 }

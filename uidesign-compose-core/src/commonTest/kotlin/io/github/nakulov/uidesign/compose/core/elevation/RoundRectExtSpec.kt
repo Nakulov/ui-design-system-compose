@@ -45,6 +45,12 @@ class RoundRectExtSpec : BehaviorSpec({
             arg4 = 30f,
         ),
         case(
+            arg1 = "разные углы меняются каждый от своего радиуса",
+            arg2 = makeGrownDifferentCornersRoundRect(),
+            arg3 = makeDifferentCornersRoundRect(),
+            arg4 = 30f,
+        ),
+        case(
             arg1 = "без spread ничего не меняется",
             arg2 = makeTopRoundedRoundRect(size = cardSize, topRadius = 20f),
             arg3 = makeTopRoundedRoundRect(size = cardSize, topRadius = 20f),

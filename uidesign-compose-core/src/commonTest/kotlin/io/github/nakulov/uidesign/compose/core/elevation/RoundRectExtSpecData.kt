@@ -17,3 +17,23 @@ fun makeTopRoundedRoundRect(size: Size, topRadius: Float): RoundRect {
         topRight = CornerRadius(topRadius),
     )
 }
+
+fun makeDifferentCornersRoundRect(): RoundRect {
+    return RoundRect(
+        rect = Rect(Offset.Zero, Size(width = 100f, height = 100f)),
+        topLeft = CornerRadius(x = 5f),
+        topRight = CornerRadius(x = 10f),
+        bottomRight = CornerRadius(x = 15f),
+        bottomLeft = CornerRadius(x = 20f),
+    )
+}
+
+fun makeGrownDifferentCornersRoundRect(): RoundRect {
+    return RoundRect(
+        rect = Rect(Offset.Zero, Size(width = 160f, height = 160f)),
+        topLeft = CornerRadius(x = 35f),
+        topRight = CornerRadius(x = 40f),
+        bottomRight = CornerRadius(x = 45f),
+        bottomLeft = CornerRadius(x = 50f),
+    )
+}

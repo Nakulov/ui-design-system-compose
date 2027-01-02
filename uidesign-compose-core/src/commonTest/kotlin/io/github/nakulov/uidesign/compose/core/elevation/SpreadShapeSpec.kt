@@ -32,23 +32,48 @@ class SpreadShapeSpec : BehaviorSpec({
         right = 320f,
         bottom = 220f,
     )
+    val shrunkShadowSize = Size(width = 160f, height = 60f)
+    val shrunkShadowRect = Rect(
+        left = 0f,
+        top = 0f,
+        right = 160f,
+        bottom = 60f,
+    )
 
     withGivens(
-        nameFn = { case -> "форма: ${case.arg1}" },
+        nameFn = { case -> "форма: ${case.arg1}, spread: ${case.arg5}" },
         case(
             arg1 = "прямоугольник",
             arg2 = Outline.Rectangle(shadowRect),
             arg3 = RectangleShape,
+            arg4 = shadowSize,
+            arg5 = 30.dp,
+        ),
+        case(
+            arg1 = "прямоугольник",
+            arg2 = Outline.Rectangle(shrunkShadowRect),
+            arg3 = RectangleShape,
+            arg4 = shrunkShadowSize,
+            arg5 = (-10).dp,
         ),
         case(
             arg1 = "радиус 20",
             arg2 = Outline.Rounded(makeCardRoundRect(size = shadowSize, radius = 100f)),
             arg3 = RoundedCornerShape(20.dp),
+            arg4 = shadowSize,
+            arg5 = 30.dp,
         ),
-    ) { name, expected, shape ->
+        case(
+            arg1 = "радиус 20",
+            arg2 = Outline.Rounded(makeCardRoundRect(size = shrunkShadowSize, radius = 20f)),
+            arg3 = RoundedCornerShape(20.dp),
+            arg4 = shrunkShadowSize,
+            arg5 = (-10).dp,
+        ),
+    ) { name, expected, shape, size, spread ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            SpreadShape(shape = shape, spread = 30.dp).createOutline(
-                shadowSize,
+            SpreadShape(shape = shape, spread = spread).createOutline(
+                size,
                 LayoutDirection.Ltr,
                 density,
             )

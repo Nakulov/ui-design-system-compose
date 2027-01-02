@@ -20,7 +20,8 @@ internal data class SpreadShape(
         density: Density,
     ): Outline {
         val spreadPx = spread.value * density.density
-        val componentSize = Size(width = size.width - spreadPx * 2, height = size.height - spreadPx * 2)
+        val growth = spreadPx * 2
+        val componentSize = Size(width = size.width - growth, height = size.height - growth)
         val outline = shape.createOutline(
             componentSize,
             layoutDirection,
@@ -29,7 +30,7 @@ internal data class SpreadShape(
         return when (outline) {
             is Outline.Rectangle -> {
                 val rect = outline.rect
-                Outline.Rectangle(rect.copy(right = rect.right + spreadPx * 2, bottom = rect.bottom + spreadPx * 2))
+                Outline.Rectangle(rect.copy(right = rect.right + growth, bottom = rect.bottom + growth))
             }
 
             is Outline.Rounded -> {
