@@ -210,7 +210,7 @@ PR 7, компонент:
   - [x] Приёмка
 - PR 6: дети располагаются по модели `arrangement`
   - [x] Задача 13: наложение
-  - [ ] Задача 14: раскладка целиком
+  - [x] Задача 14: раскладка целиком
   - [ ] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
   - [ ] Задача 15: событие контейнера становится `ContainerInteraction`
@@ -3897,7 +3897,7 @@ PR 7, компонент:
 - Изменить: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — выбор раскладки
 - Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, линия текста, ответ о ширине
 
-- [ ] 1. Тест: выбор раскладки, закреплённый ребёнок, линия текста.
+- [x] 1. Тест: выбор раскладки, закреплённый ребёнок, линия текста.
   В `containerTest/arrangement/ContainerArrangementExtSpecData.kt` добавить импорты по алфавиту:
   ```kotlin
   import androidx.compose.ui.unit.Constraints
@@ -4189,7 +4189,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: закрепление и сборка раскладки.
+- [x] 2. Минимальный код: закрепление и сборка раскладки.
   В `container/arrangement/measuring/ContainerChild.kt` последним добавить импорт:
   ```kotlin
   import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
@@ -4365,9 +4365,9 @@ PR 7, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
