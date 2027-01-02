@@ -16,7 +16,7 @@ kotlin {
         namespace = createNamespace(SampleBuild.GROUP)
     }
     sourceSets {
-        getByName(/* name = */ "desktopTest").dependencies {
+        commonTest.dependencies {
             implementation(libs.kotestkit.serialization)
         }
     }

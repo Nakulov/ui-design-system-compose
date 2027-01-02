@@ -19,10 +19,14 @@ kotlin {
             }
         }
         minSdk = PlatformVersions.ANDROID_MIN_SDK
+        // Отступление от KT-NAME-12 (docs/project/deviations.md): спеки commonTest идут и на Android JVM.
+        withHostTest {
+            // Неподменённый вызов Android API в тесте падает, а не возвращает молча null или 0.
+            isReturnDefaultValues = false
+        }
     }
     sourceSets {
-        // Спеки общего кода идут на JVM-цели (KT-NAME-12).
-        getByName(/* name = */ "desktopTest").dependencies {
+        commonTest.dependencies {
             implementation(libs.kotestkit)
             implementation(libs.mockk)
         }
