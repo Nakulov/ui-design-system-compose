@@ -7,7 +7,7 @@
 | `KT-NAME-3` | расширения модели `X` лежат в `XExt.kt` и `XModifierExt.kt`, в файле может быть несколько функций | модели — в библиотеке `uidesign-models`, рядом с классом расширение не положить |
 | `KT-NAME-6` | функции `@Composable`, которые рисуют UI, называются с заглавной буквы | соглашение Compose |
 | `KT-NAME-6` | свойство `CompositionLocal` называется с заглавной буквы: `LocalDarkTheme` | соглашение Compose: `LocalDensity`, `LocalContext` |
-| `KT-NAME-12` | спеки, которым не нужен экран, лежат в `commonTest`, а не в `desktopTest`; спеки с `ImageComposeScene` — в `desktopTest` | из `commonTest` они запускаются и на Android JVM, а не только на десктопе |
+| `KT-NAME-12` | спеки, которым не нужен экран, лежат в `commonTest` | так они запускаются и на Android JVM |
 | `KT-TEST-7` | код, созданный Dagger и Strata, не входит в подсчёт покрытия | его никто не правит, тесты на него не пишем |
 | `KT-TEST-7` | функции `@Composable` в модулях библиотеки не входят в подсчёт покрытия | Compose не тестируем, вид проверяем запуском сэмпла |
 | `KT-TEST-7` | `LocalDarkTheme.kt` не входит в подсчёт покрытия | значение `CompositionLocal` читается только в `@Composable`, обычным тестом его не вызвать |
