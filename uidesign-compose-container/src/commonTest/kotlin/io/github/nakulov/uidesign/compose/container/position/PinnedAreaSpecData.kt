@@ -10,12 +10,14 @@ import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.vertic
 import io.github.nakulov.uidesign.foundation.size.Size
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 
+private const val PIXEL_DENSITY = 2f
+
 // Содержимое 100 × 50, при плотности 2 отступ 4 — 8 пикселей.
 internal fun makeContentArea(): PinnedArea {
     return PinnedArea(
         horizontal = 0..100,
         vertical = 0..50,
-        density = Density(density = 2f),
+        density = Density(PIXEL_DENSITY),
     )
 }
 
@@ -24,7 +26,7 @@ internal fun makeEdgeArea(): PinnedArea {
     return PinnedArea(
         horizontal = -10..110,
         vertical = -6..56,
-        density = Density(density = 2f),
+        density = Density(PIXEL_DENSITY),
     )
 }
 
