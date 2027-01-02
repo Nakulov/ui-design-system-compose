@@ -22,6 +22,7 @@ kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", ve
 compose-foundation-layout = { module = "org.jetbrains.compose.foundation:foundation-layout", version.ref = "compose-multiplatform" }
 compose-material-ripple = { module = "org.jetbrains.compose.material:material-ripple", version.ref = "compose-multiplatform" }
 uidesign-models ={ module = "io.github.nakulov:uidesign-models", version.ref = "uidesign" }
+uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
 
 # Sample
 strata-detekt = { module = "io.github.nakulov.strata:strata-detekt", version.ref = "strata" }

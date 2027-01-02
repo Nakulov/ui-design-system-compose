@@ -215,7 +215,7 @@ PR 7, компонент:
   - [x] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
   - [x] Задача 15: событие контейнера становится `ContainerInteraction`
-  - [ ] Задача 16: `ContainerView`
+  - [x] Задача 16: `ContainerView`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов): нет
@@ -4502,7 +4502,7 @@ PR 7, компонент:
 
 Тест: не применим — `@Composable` не входит в покрытие (`docs/project/deviations.md`, `KT-TEST-7`), расчёты и события проверены в задачах 3–15. Вид и нажатия — ручная проверка в приёмке.
 
-- [ ] 1. Код: зависимость и компонент.
+- [x] 1. Код: зависимость и компонент.
   В `gradle/libs.versions.toml` после строки `uidesign-models` раздела `[libraries]` добавить:
   ```toml
   uidesign-renderers = { module = "io.github.nakulov:uidesign-renderers", version.ref = "uidesign" }
@@ -4579,8 +4579,8 @@ PR 7, компонент:
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew :uidesign-compose-core:check :uidesign-compose-container:check --parallel` — `BUILD SUCCESSFUL`, порог покрытия 100 в обоих модулях
