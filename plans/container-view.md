@@ -174,7 +174,7 @@ PR 5, компонент:
 - PR 3: место ребёнка считается по размерам его соседей и контейнера
   - [x] Задача 6: разбиение на строки
   - [x] Задача 7: размер `fill` по остальным детям
-  - [ ] Задача 8: общая базовая линия
+  - [x] Задача 8: общая базовая линия
   - [ ] Задача 9: место закреплённого ребёнка
   - [ ] Приёмка
 - PR 4: дети располагаются по модели `arrangement`
@@ -1548,7 +1548,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/alignment/BaselineAlignment.kt` — высота строки и место ребёнка по линии
 - Создать: `containerTest/arrangement/alignment/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
 
-- [ ] 1. Тест: текст с заголовком, текст с картинкой, детей нет.
+- [x] 1. Тест: текст с заголовком, текст с картинкой, детей нет.
   Файл `containerTest/arrangement/alignment/BaselineAlignmentSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.alignment
@@ -1623,7 +1623,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: линия по самой высокой части над ней. Файл `container/arrangement/alignment/BaselineAlignment.kt`:
+- [x] 2. Минимальный код: линия по самой высокой части над ней. Файл `container/arrangement/alignment/BaselineAlignment.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.alignment
 
@@ -1645,9 +1645,9 @@ PR 5, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*BaselineAlignmentSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*BaselineAlignmentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 9: место закреплённого ребёнка
 - Создать: `container/position/AxisPin.kt` — закрепление по одной оси
