@@ -8,7 +8,7 @@ kotlin {
             api(libs.uidesign.models)
             api(libs.compose.ui)
             api(libs.compose.foundation.layout)
-            implementation(libs.compose.foundation)
+            api(libs.compose.foundation)
         }
     }
 }
