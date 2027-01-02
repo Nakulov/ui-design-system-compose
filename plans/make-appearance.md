@@ -89,8 +89,8 @@
 - PR 1: компонент применяет вид одним вызовом `makeAppearance`
   - [x] Задача 1: Выбор вида по состоянию
   - [x] Задача 2: Заливка фона и наложения
-  - [ ] Задача 3: Вид одним вызовом
-  - [ ] Приёмка
+  - [x] Задача 3: Вид одним вызовом
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - вид на Android — с первым компонентом
@@ -463,7 +463,7 @@
 - Изменить: `docs/project/architecture.md:33` — полный перечень частей
 - Тест: не применим — функции `@Composable` (`KT-TEST-7`, `docs/project/deviations.md`); выбор вида покрыт в задаче 1, отрисовка проверена при плане
 
-- [ ] 1. Зависимость: в `uidesign-compose-core/build.gradle.kts` `InteractionSource` становится частью публичной функции
+- [x] 1. Зависимость: в `uidesign-compose-core/build.gradle.kts` `InteractionSource` становится частью публичной функции
   ```kotlin
   // было
   implementation(libs.compose.foundation)
@@ -471,7 +471,7 @@
   // стало
   api(libs.compose.foundation)
   ```
-- [ ] 2. Код: `AppearanceModifierExt.kt`
+- [x] 2. Код: `AppearanceModifierExt.kt`
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.appearance
 
@@ -533,7 +533,7 @@
       return if (plain.isClip) filled.clip(shape) else filled
   }
   ```
-- [ ] 3. Документация: в `docs/project/architecture.md`, правило `ARCH-3`
+- [x] 3. Документация: в `docs/project/architecture.md`, правило `ARCH-3`
   ```text
   // было
   - Составная модель собирается из расширений своих частей: `makeAppearance` вызывает расширения заливки, обводки и скругления.
@@ -541,16 +541,16 @@
   // стало
   - Составная модель собирается из расширений своих частей: `makeAppearance` вызывает расширения тени, обводки, наложения, фона и скругления.
   ```
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит: «Вид компонента применяется одним вызовом makeAppearance»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит: «Вид компонента применяется одним вызовом makeAppearance»
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `makeAppearance` публичная, принимает любой `Appearance`, `makeBackground`, `makeOverlay` и `toPlain` — `internal`
-- [ ] Крайние случаи обработаны: выключен и нажат, выключен и в фокусе, пустой `Plain`, `interactionSource = null`
-- [ ] Слои, их порядок и `drawWithCache` в задачах 2 и 3 — как в плане: отрисовка уже проверена при плане. Правка только форматирования или имён повторной отрисовки не требует. Изменилось другое — на копии проекта во временной папке, не в рабочей: временная спека в `desktopTest` с зависимостью `compose.desktop.currentOs`, `ImageComposeScene` с плотностью 2, `render()` → `encodeToData()` → PNG. Карточки 100×100 dp с содержимым во всю площадь: все слои и полупрозрачное наложение без `clip`; то же с `clip`; `clip` и тень без обводки и наложения; `Control` до и после `PressInteraction.Press`; `Control` с `isEnabled = false`. Ожидание: тень снаружи, обводка поверх наложения, наложение скруглено и без `clip`, нажатая кнопка меняет вид, выключенная — нет
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/project/architecture.md`, `ARCH-3` — обновлена
+- [x] Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `makeAppearance` публичная, принимает любой `Appearance`, `makeBackground`, `makeOverlay` и `toPlain` — `internal`
+- [x] Крайние случаи обработаны: выключен и нажат, выключен и в фокусе, пустой `Plain`, `interactionSource = null`
+- [x] Слои, их порядок и `drawWithCache` в задачах 2 и 3 — как в плане: отрисовка уже проверена при плане. Правка только форматирования или имён повторной отрисовки не требует. Изменилось другое — на копии проекта во временной папке, не в рабочей: временная спека в `desktopTest` с зависимостью `compose.desktop.currentOs`, `ImageComposeScene` с плотностью 2, `render()` → `encodeToData()` → PNG. Карточки 100×100 dp с содержимым во всю площадь: все слои и полупрозрачное наложение без `clip`; то же с `clip`; `clip` и тень без обводки и наложения; `Control` до и после `PressInteraction.Press`; `Control` с `isEnabled = false`. Ожидание: тень снаружи, обводка поверх наложения, наложение скруглено и без `clip`, нажатая кнопка меняет вид, выключенная — нет
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/project/architecture.md`, `ARCH-3` — обновлена
 
 ## Открыто
 - нет

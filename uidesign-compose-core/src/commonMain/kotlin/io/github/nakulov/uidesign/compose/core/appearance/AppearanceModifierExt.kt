@@ -1,0 +1,59 @@
+package io.github.nakulov.uidesign.compose.core.appearance
+
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
+import io.github.nakulov.uidesign.compose.core.corners.toShape
+import io.github.nakulov.uidesign.compose.core.elevation.makeShadow
+import io.github.nakulov.uidesign.core.appearance.Appearance
+
+/**
+ * Применяет вид [appearance] для текущего состояния компонента: тень, фон, наложение, обводку и обрезку.
+ *
+ * Отступы добавляются после него: фон и обрезка идут по границе компонента, а не по отступам.
+ *
+ * [interactionSource] — источник нажатия и фокуса, тот же, что у `clickable` или поля ввода; `null` — компонент
+ * не нажимается и не получает фокус. Источник создаётся один раз: после подмены во время нажатия компонент
+ * может остаться нажатым до следующего касания.
+ */
+@Composable
+public fun Modifier.makeAppearance(
+    appearance: Appearance,
+    isEnabled: Boolean = true,
+    isSelected: Boolean = false,
+    interactionSource: InteractionSource? = null,
+): Modifier {
+    val isPressed = interactionSource?.collectIsPressedAsState()
+        ?.value ?: false
+    val isFocused = interactionSource?.collectIsFocusedAsState()
+        ?.value ?: false
+    val plain = appearance.toPlain(
+        isEnabled = isEnabled,
+        isSelected = isSelected,
+        isPressed = isPressed,
+        isFocused = isFocused,
+    )
+    return makePlain(plain)
+}
+
+@Composable
+private fun Modifier.makePlain(plain: Appearance.Plain): Modifier {
+    val shape = plain.cornerRadius
+        ?.toShape() ?: RectangleShape
+    // Тень — до clip: он обрезает всё, что выходит за границы компонента.
+    val shadowed = plain.shadow
+        ?.let { shadow -> makeShadow(shadow, shape) } ?: this
+    // Обводка и наложение рисуют сначала всё, что после них, затем себя: обводка раньше — значит, выше.
+    val stroked = plain.stroke
+        ?.let { stroke -> shadowed.makeStroke(stroke, shape) } ?: shadowed
+    val overlaid = plain.overlay
+        ?.let { fill -> stroked.makeOverlay(fill, shape) } ?: stroked
+    val filled = plain.background
+        ?.let { fill -> overlaid.makeBackground(fill, shape) } ?: overlaid
+    // clip — последний: обрезает только содержимое.
+    return if (plain.isClip) filled.clip(shape) else filled
+}
