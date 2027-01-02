@@ -167,8 +167,8 @@ PR 5, компонент:
 - PR 2: модель `arrangement` переводится в числа
   - [x] Задача 3: модуль и распределение вдоль оси
   - [x] Задача 4: деление места между `fill`
-  - [ ] Задача 5: модели `arrangement` переводятся в `LinearArrangement`
-  - [ ] Приёмка
+  - [x] Задача 5: модели `arrangement` переводятся в `LinearArrangement`
+  - [x] Приёмка
 - PR 3: место ребёнка считается по размерам его соседей и контейнера
   - [ ] Задача 6: разбиение на строки
   - [ ] Задача 7: размер `fill` по остальным детям
@@ -873,7 +873,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/ContainerArrangementExt.kt` — четыре раскладки, ширина по детям
 - Создать: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — перевод моделей, ширина по детям
 
-- [ ] 1. Тест: четыре раскладки, все значения выравнивания, ширина по детям.
+- [x] 1. Тест: четыре раскладки, все значения выравнивания, ширина по детям.
   Файл `containerTest/arrangement/ContainerArrangementExtSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -1105,7 +1105,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: перевод моделей.
+- [x] 2. Минимальный код: перевод моделей.
   Файл `container/arrangement/LinearArrangement.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -1309,14 +1309,14 @@ PR 5, компонент:
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*ContainerArrangementExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
-- [ ] Модель `arrangement` переводится в числа — проверено спеками
-- [ ] Крайние случаи обработаны: места не хватает, один ребёнок и ни одного в `spaceBetween`, `min` не помещаются, остаток от деления
+- [x] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [x] Модель `arrangement` переводится в числа — проверено спеками
+- [x] Крайние случаи обработаны: места не хватает, один ребёнок и ни одного в `spaceBetween`, `min` не помещаются, остаток от деления
 
 ## PR 3: место ребёнка считается по размерам его соседей и контейнера
 **Объём:** модуль `uidesign-compose-container` — расчёты строки и закрепления на числах; ≈ 15 файлов

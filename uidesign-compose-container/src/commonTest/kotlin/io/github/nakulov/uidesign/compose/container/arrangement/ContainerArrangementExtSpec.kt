@@ -1,0 +1,166 @@
+package io.github.nakulov.uidesign.compose.container.arrangement
+
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.ui.unit.Density
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerHorizontalAlignment
+import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
+import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerVerticalAlignment
+import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+import io.github.nakulov.uidesign.components.container.definitions.distribution.horizontal.ContainerHorizontalDistribution
+import io.github.nakulov.uidesign.components.container.definitions.distribution.line.ContainerLineDistribution
+import io.github.nakulov.uidesign.components.container.definitions.distribution.vertical.ContainerVerticalDistribution
+import io.github.nakulov.uidesign.foundation.spacing.Spacing
+import io.kotest.core.spec.style.BehaviorSpec
+
+class ContainerArrangementExtSpec : BehaviorSpec({
+    val density = Density(density = 2f)
+
+    withGivens(
+        nameFn = { case -> "horizontal, выравнивание: ${case.arg1}" },
+        case(
+            arg1 = ContainerRowAlignment.Top,
+            arg2 = AxisAlignment.Start,
+            arg3 = false,
+        ),
+        case(
+            arg1 = ContainerRowAlignment.Center,
+            arg2 = AxisAlignment.Center,
+            arg3 = false,
+        ),
+        case(
+            arg1 = ContainerRowAlignment.Bottom,
+            arg2 = AxisAlignment.End,
+            arg3 = false,
+        ),
+        case(
+            arg1 = ContainerRowAlignment.Baseline,
+            arg2 = AxisAlignment.Start,
+            arg3 = true,
+        ),
+    ) { rowAlignment, alignment, isBaseline ->
+        shouldReturnTest(
+            expected = LinearArrangement(
+                orientation = Orientation.Horizontal,
+                isWrap = false,
+                isBaseline = isBaseline,
+                alignment = alignment,
+                distribution = AxisDistribution.SpaceBetween,
+                lineDistribution = AxisDistribution.Packed(gap = 0, position = AxisAlignment.Start),
+            ),
+        ) {
+            ContainerArrangement.Horizontal(
+                alignment = rowAlignment,
+                distribution = ContainerHorizontalDistribution.SpaceBetween,
+            ).toLinearArrangement(density)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "vertical, положение группы: ${case.arg1}" },
+        case(arg1 = ContainerVerticalAlignment.Top, arg2 = AxisAlignment.Start),
+        case(arg1 = ContainerVerticalAlignment.Center, arg2 = AxisAlignment.Center),
+        case(arg1 = ContainerVerticalAlignment.Bottom, arg2 = AxisAlignment.End),
+    ) { verticalPosition, position ->
+        shouldReturnTest(
+            expected = LinearArrangement(
+                orientation = Orientation.Vertical,
+                isWrap = false,
+                isBaseline = false,
+                alignment = AxisAlignment.Center,
+                distribution = AxisDistribution.Packed(gap = 16, position = position),
+                lineDistribution = AxisDistribution.Packed(gap = 0, position = AxisAlignment.Start),
+            ),
+        ) {
+            ContainerArrangement.Vertical(
+                alignment = ContainerHorizontalAlignment.Center,
+                distribution = ContainerVerticalDistribution.Packed(gap = Spacing.S, position = verticalPosition),
+            ).toLinearArrangement(density)
+        }
+    }
+
+    shouldReturnTest(
+        expected = LinearArrangement(
+            orientation = Orientation.Horizontal,
+            isWrap = true,
+            isBaseline = false,
+            alignment = AxisAlignment.End,
+            distribution = AxisDistribution.Packed(gap = 16, position = AxisAlignment.Start),
+            lineDistribution = AxisDistribution.Packed(gap = 8, position = AxisAlignment.End),
+        ),
+        options = TestOptions(name = "horizontalWrap: положение строк — из alignment"),
+    ) {
+        ContainerArrangement.HorizontalWrap(
+            alignment = ContainerRowAlignment.Bottom,
+            distribution = ContainerHorizontalDistribution.Packed(
+                gap = Spacing.S,
+                position = ContainerHorizontalAlignment.Start,
+            ),
+            lineDistribution = ContainerLineDistribution.Packed(gap = Spacing.Xs),
+        ).toLinearArrangement(density)
+    }
+
+    shouldReturnTest(
+        expected = LinearArrangement(
+            orientation = Orientation.Vertical,
+            isWrap = true,
+            isBaseline = false,
+            alignment = AxisAlignment.End,
+            distribution = AxisDistribution.SpaceBetween,
+            lineDistribution = AxisDistribution.SpaceBetween,
+        ),
+        options = TestOptions(name = "verticalWrap: spaceBetween в колонках и между ними"),
+    ) {
+        ContainerArrangement.VerticalWrap(
+            alignment = ContainerHorizontalAlignment.End,
+            distribution = ContainerVerticalDistribution.SpaceBetween,
+            lineDistribution = ContainerLineDistribution.SpaceBetween,
+        ).toLinearArrangement(density)
+    }
+
+    withGivens(
+        nameFn = { case -> "ширина по детям ${case.arg2}: ${case.arg1}" },
+        case(
+            arg1 = makePackedRow(),
+            arg2 = makeChildWidths(),
+            arg3 = 66,
+        ),
+        case(
+            arg1 = makePackedRow(),
+            arg2 = emptyList(),
+            arg3 = 0,
+        ),
+        case(
+            arg1 = makePackedWrapRow(),
+            arg2 = makeChildWidths(),
+            arg3 = 66,
+        ),
+        case(
+            arg1 = makePackedColumn(),
+            arg2 = makeChildWidths(),
+            arg3 = 30,
+        ),
+        case(
+            arg1 = makePackedColumn(),
+            arg2 = emptyList(),
+            arg3 = 0,
+        ),
+        case(
+            arg1 = makePackedWrapColumn(),
+            arg2 = makeChildWidths(),
+            arg3 = 30,
+        ),
+        case(
+            arg1 = makeCenterOverlay(),
+            arg2 = makeChildWidths(),
+            arg3 = 30,
+        ),
+    ) { arrangement, widths, expected ->
+        shouldReturnTest(expected) {
+            arrangement.getContentWidth(widths, density)
+        }
+    }
+})
