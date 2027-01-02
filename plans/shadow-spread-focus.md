@@ -84,7 +84,7 @@
 - PR 1: вид тени и фокуса совпадает с контрактом
   - [x] Задача 1: Радиусы скруглённой формы меняются вместе со spread
   - [x] Задача 2: Произвольный контур растягивается до размера тени
-  - [ ] Задача 3: Форма тени строится по форме компонента
+  - [x] Задача 3: Форма тени строится по форме компонента
   - [ ] Задача 4: makeShadow рисует увеличенную форму
   - [ ] Задача 5: Фокус с клавиатуры виден у нажимаемых компонентов
   - [ ] Приёмка
@@ -303,7 +303,7 @@
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/SpreadShape.kt` — форма тени
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/SpreadShapeSpec.kt` — размер и выбор контура
 
-- [ ] 1. Тест: прямоугольник, скруглённая форма, произвольный контур (`Path` и `toStretched` — моками: на Android JVM настоящего `Path` нет). `makeCardRoundRect` — из задачи 1
+- [x] 1. Тест: прямоугольник, скруглённая форма, произвольный контур (`Path` и `toStretched` — моками: на Android JVM настоящего `Path` нет). `makeCardRoundRect` — из задачи 1
 
   `SpreadShapeSpec.kt`:
   ```kotlin
@@ -392,7 +392,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `SpreadShape`. Data-класс — Compose хранит готовую тень по форме, одинаковые формы должны быть равны
+- [x] 2. Минимальный код: `SpreadShape`. Data-класс — Compose хранит готовую тень по форме, одинаковые формы должны быть равны
 
   `SpreadShape.kt`:
   ```kotlin
@@ -445,9 +445,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*SpreadShapeSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*SpreadShapeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Форма тени строится по форме компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*SpreadShapeSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*SpreadShapeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Форма тени строится по форме компонента»
 
 ### Задача 4: makeShadow рисует увеличенную форму
 - Изменить: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/ElevationStyleExtSpec.kt:36` — `Shadow` без `spread`, случаи размера тени
