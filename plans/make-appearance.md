@@ -87,7 +87,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компонент применяет вид одним вызовом `makeAppearance`
-  - [ ] Задача 1: Выбор вида по состоянию
+  - [x] Задача 1: Выбор вида по состоянию
   - [ ] Задача 2: Заливка фона и наложения
   - [ ] Задача 3: Вид одним вызовом
   - [ ] Приёмка
@@ -103,7 +103,7 @@
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExtSpec.kt` — все варианты и состояния
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExtSpecData.kt` — модели с разными видами
 
-- [ ] 1. Тест: каждый вариант в каждом состоянии даёт свой `Plain`; у всех видов разный радиус, поэтому перепутанные состояния видны
+- [x] 1. Тест: каждый вариант в каждом состоянии даёт свой `Plain`; у всех видов разный радиус, поэтому перепутанные состояния видны
 
   `AppearanceExtSpecData.kt`:
   ```kotlin
@@ -359,7 +359,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `AppearanceExt.kt`
+- [x] 2. Минимальный код: `AppearanceExt.kt`
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.appearance
 
@@ -401,9 +401,9 @@
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Вид компонента выбирается по его состоянию»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Вид компонента выбирается по его состоянию»
 
 ### Задача 2: Заливка фона и наложения
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceFillModifierExt.kt` — заливка формы
