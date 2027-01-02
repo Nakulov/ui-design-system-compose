@@ -87,7 +87,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: основа для сборки компонентов готова
   - [x] Задача 1: метка компонента из `testId`
-  - [ ] Задача 2: общая часть компонента одним вызовом
+  - [x] Задача 2: общая часть компонента одним вызовом
   - [ ] Задача 3: готовые размеры `Layout`
   - [ ] Приёмка
 
@@ -161,8 +161,8 @@
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/component/ComponentModifierExt.kt` — порядок общих модификаторов
 - Изменить: `docs/project/architecture.md:43-47` — `ARCH-4` называет `makeComponent`
 
-- [ ] 1. Тест: не применим — обе функции `@Composable`, в них только вызовы готовых частей по порядку; `@Composable` вне подсчёта покрытия (`docs/project/deviations.md`, `KT-TEST-7`)
-- [ ] 2. Минимальный код: две `makeComponent` и общая приватная `makeFrame`
+- [x] 1. Тест: не применим — обе функции `@Composable`, в них только вызовы готовых частей по порядку; `@Composable` вне подсчёта покрытия (`docs/project/deviations.md`, `KT-TEST-7`)
+- [x] 2. Минимальный код: две `makeComponent` и общая приватная `makeFrame`
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.component
 
@@ -258,7 +258,7 @@
           )
   }
   ```
-- [ ] 3. Документация: в `docs/project/architecture.md`, `ARCH-4`, после строки «- Причина порядка записана в его коде: …» (строка 47) добавить
+- [x] 3. Документация: в `docs/project/architecture.md`, `ARCH-4`, после строки «- Причина порядка записана в его коде: …» (строка 47) добавить
   ````markdown
   - Это расширение — `makeComponent`. События нажимаемый компонент передаёт отдельно: так сохраняется их тип.
 
@@ -271,8 +271,8 @@
       .makePadding(container.padding)
   ```
   ````
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — код и документация вместе: «Общая часть компонента применяется одним вызовом makeComponent»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — код и документация вместе: «Общая часть компонента применяется одним вызовом makeComponent»
 
 ### Задача 3: готовые размеры `Layout`
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/layout/LayoutExt.kt` — заготовки `Layout`
