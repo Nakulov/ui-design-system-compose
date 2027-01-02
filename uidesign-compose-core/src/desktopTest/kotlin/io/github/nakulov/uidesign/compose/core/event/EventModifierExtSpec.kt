@@ -48,9 +48,21 @@ class EventModifierExtSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "нажатие не получает никто: ${case.arg1}" },
-        case(arg1 = "выключен, есть click", arg2 = setOf(makeClick()), arg3 = false),
-        case(arg1 = "выключен, событий нет", arg2 = null, arg3 = false),
-        case(arg1 = "только longPress", arg2 = setOf(makeLongPress()), arg3 = true),
+        case(
+            arg1 = "выключен, есть click",
+            arg2 = setOf(makeClick()),
+            arg3 = false,
+        ),
+        case(
+            arg1 = "выключен, событий нет",
+            arg2 = null,
+            arg3 = false,
+        ),
+        case(
+            arg1 = "только longPress",
+            arg2 = setOf(makeLongPress()),
+            arg3 = true,
+        ),
     ) { _, events, isEnabled ->
         val scene = makeNestedScene(
             events = events,
