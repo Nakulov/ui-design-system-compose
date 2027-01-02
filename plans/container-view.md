@@ -165,7 +165,7 @@ PR 5, компонент:
   - [x] Задача 2: размер по оси отвечает, сколько места нужно ребёнку
   - [x] Приёмка
 - PR 2: модель `arrangement` переводится в числа
-  - [ ] Задача 3: модуль и распределение вдоль оси
+  - [x] Задача 3: модуль и распределение вдоль оси
   - [ ] Задача 4: деление места между `fill`
   - [ ] Задача 5: модели `arrangement` переводятся в `LinearArrangement`
   - [ ] Приёмка
@@ -438,7 +438,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/AxisDistribution.kt` — места детей вдоль оси
 - Создать: `containerTest/arrangement/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
 
-- [ ] 1. Тест: модуль, положение, `packed` и `spaceBetween`.
+- [x] 1. Тест: модуль, положение, `packed` и `spaceBetween`.
   В `settings.gradle.kts` после `include(":uidesign-compose-core")` добавить:
   ```kotlin
   include(":uidesign-compose-container")
@@ -651,7 +651,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: положение и распределение.
+- [x] 2. Минимальный код: положение и распределение.
   Файл `container/arrangement/AxisAlignment.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -713,9 +713,9 @@ PR 5, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*AxisAlignmentSpec*' --tests '*AxisDistributionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*AxisAlignmentSpec*' --tests '*AxisDistributionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 4: деление места между `fill`
 - Создать: `container/arrangement/CreateFillSizes.kt` — размеры `fill`
