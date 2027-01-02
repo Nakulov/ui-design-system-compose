@@ -1,6 +1,8 @@
 package io.github.nakulov.uidesign.compose.core.spacing
 
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -16,5 +18,9 @@ class SpacingExtSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             spacing.toDp()
         }
+    }
+
+    shouldReturnTest(expected = 24, options = TestOptions(name = "отступ в пикселях")) {
+        Spacing.M.toPx(Density(density = 2f))
     }
 })
