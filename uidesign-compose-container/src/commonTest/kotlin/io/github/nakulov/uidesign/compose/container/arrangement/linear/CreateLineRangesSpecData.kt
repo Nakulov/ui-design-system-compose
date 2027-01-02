@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 private const val SMALL_CHILD = 30
 private const val MEDIUM_CHILD = 40

@@ -8,6 +8,7 @@ import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAl
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.toAxisDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArrangement
 
 internal fun ContainerArrangement.Horizontal.toLinearArrangement(density: Density): LinearArrangement {
     return createSingleLineArrangement(
