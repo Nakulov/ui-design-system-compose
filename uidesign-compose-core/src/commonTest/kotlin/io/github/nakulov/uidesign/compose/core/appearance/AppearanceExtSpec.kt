@@ -229,4 +229,32 @@ class AppearanceExtSpec : BehaviorSpec({
             appearance.toPressFeedback(isSelected)
         }
     }
+
+    withGivens(
+        nameFn = { case -> "видимость фокуса, доступен: ${case.arg2}, в фокусе: ${case.arg3}" },
+        case(
+            arg1 = true,
+            arg2 = true,
+            arg3 = true,
+        ),
+        case(
+            arg1 = false,
+            arg2 = true,
+            arg3 = false,
+        ),
+        case(
+            arg1 = false,
+            arg2 = false,
+            arg3 = true,
+        ),
+        case(
+            arg1 = false,
+            arg2 = false,
+            arg3 = false,
+        ),
+    ) { expected, isEnabled, isFocused ->
+        shouldReturnTest(expected) {
+            isFocusVisible(isEnabled, isFocused)
+        }
+    }
 })
