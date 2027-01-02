@@ -209,7 +209,7 @@ PR 7, компонент:
   - [x] Задача 12: раскладка строками
   - [x] Приёмка
 - PR 6: дети располагаются по модели `arrangement`
-  - [ ] Задача 13: наложение
+  - [x] Задача 13: наложение
   - [ ] Задача 14: раскладка целиком
   - [ ] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
@@ -3635,7 +3635,7 @@ PR 7, компонент:
 - Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
 - Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — `fill`, `min`, детей нет
 
-- [ ] 1. Тест: наложение в месте 300 × 300.
+- [x] 1. Тест: наложение в месте 300 × 300.
   Файл `containerTest/arrangement/overlay/OverlayMeasurerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.overlay
@@ -3796,7 +3796,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: наложение.
+- [x] 2. Минимальный код: наложение.
   Файл `container/arrangement/overlay/OverlayMeasurer.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement.overlay
@@ -3885,9 +3885,9 @@ PR 7, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*OverlayMeasurerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*OverlayMeasurerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 14: раскладка целиком
 - Изменить: `container/arrangement/measuring/ContainerChild.kt` — закрепление ребёнка
