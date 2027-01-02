@@ -173,7 +173,7 @@ PR 5, компонент:
   - [x] Приёмка
 - PR 3: место ребёнка считается по размерам его соседей и контейнера
   - [x] Задача 6: разбиение на строки
-  - [ ] Задача 7: размер `fill` по остальным детям
+  - [x] Задача 7: размер `fill` по остальным детям
   - [ ] Задача 8: общая базовая линия
   - [ ] Задача 9: место закреплённого ребёнка
   - [ ] Приёмка
@@ -1461,7 +1461,7 @@ PR 5, компонент:
 - Создать: `container/arrangement/GetStretchedSize.kt` — размер `fill`
 - Создать: `containerTest/arrangement/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` — `min`, границы контейнера
 
-- [ ] 1. Тест: по самому большому, `min`, в границах контейнера, остальных нет.
+- [x] 1. Тест: по самому большому, `min`, в границах контейнера, остальных нет.
   Файл `containerTest/arrangement/GetStretchedSizeSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -1525,7 +1525,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: самый большой в границах. Файл `container/arrangement/GetStretchedSize.kt`:
+- [x] 2. Минимальный код: самый большой в границах. Файл `container/arrangement/GetStretchedSize.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
 
@@ -1540,9 +1540,9 @@ PR 5, компонент:
           ?.coerceIn(range) ?: range.last
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*GetStretchedSizeSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*GetStretchedSizeSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 8: общая базовая линия
 - Создать: `container/arrangement/alignment/BaselineAlignment.kt` — высота строки и место ребёнка по линии
