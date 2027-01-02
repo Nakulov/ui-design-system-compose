@@ -88,7 +88,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: компонент применяет вид одним вызовом `makeAppearance`
   - [x] Задача 1: Выбор вида по состоянию
-  - [ ] Задача 2: Заливка фона и наложения
+  - [x] Задача 2: Заливка фона и наложения
   - [ ] Задача 3: Вид одним вызовом
   - [ ] Приёмка
 
@@ -409,7 +409,7 @@
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceFillModifierExt.kt` — заливка формы
 - Тест: не применим — функции `@Composable` (`KT-TEST-7`, `docs/project/deviations.md`); отрисовка проверена при плане
 
-- [ ] 1. Код: `AppearanceFillModifierExt.kt`; отрисовка наложения остаётся внутри `@Composable`, иначе упадёт порог покрытия
+- [x] 1. Код: `AppearanceFillModifierExt.kt`; отрисовка наложения остаётся внутри `@Composable`, иначе упадёт порог покрытия
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.appearance
 
@@ -454,8 +454,8 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит: «Фон и наложение компонента рисуются из AppearanceFill»
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит: «Фон и наложение компонента рисуются из AppearanceFill»
 
 ### Задача 3: Вид одним вызовом
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceModifierExt.kt` — порядок слоёв вида
