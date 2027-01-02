@@ -161,7 +161,7 @@ PR 5, компонент:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: размер ребёнка считается по его `layout`
-  - [ ] Задача 1: размер и отступ переводятся в пиксели
+  - [x] Задача 1: размер и отступ переводятся в пиксели
   - [ ] Задача 2: размер по оси отвечает, сколько места нужно ребёнку
   - [ ] Приёмка
 - PR 2: модель `arrangement` переводится в числа
@@ -195,7 +195,7 @@ PR 5, компонент:
 - Изменить: `core/spacing/SpacingExt.kt:7` — `Spacing.toPx`
 - Изменить: `coreTest/spacing/SpacingExtSpec.kt:10` — случай пикселей
 
-- [ ] 1. Тест: размер и отступ при плотности 2.
+- [x] 1. Тест: размер и отступ при плотности 2.
   Файл `coreTest/size/SizeExtSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.size
@@ -254,7 +254,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: округление и две функции.
+- [x] 2. Минимальный код: округление и две функции.
   Файл `core/size/DpExt.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.size
@@ -303,9 +303,9 @@ PR 5, компонент:
       return toDp().toRoundedPx(density)
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*SizeExtSpec*' --tests '*SpacingExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*SizeExtSpec*' --tests '*SpacingExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: размер по оси отвечает, сколько места нужно ребёнку
 - Изменить: `core/layout/LayoutDimensionExt.kt:10` — `isFill`, `toPxBounds`, `toFixedPx`
