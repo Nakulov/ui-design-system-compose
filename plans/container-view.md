@@ -214,7 +214,7 @@ PR 7, компонент:
   - [x] Задача 14: раскладка целиком
   - [x] Приёмка
 - PR 7: `ContainerView` рисует контейнер из модели
-  - [ ] Задача 15: событие контейнера становится `ContainerInteraction`
+  - [x] Задача 15: событие контейнера становится `ContainerInteraction`
   - [ ] Задача 16: `ContainerView`
   - [ ] Приёмка
 
@@ -4422,7 +4422,7 @@ PR 7, компонент:
 - Создать: `container/event/CreateContainerEventConsumer.kt` — получатель событий контейнера
 - Создать: `containerTest/event/CreateContainerEventConsumerSpec.kt` — `Click`, `LongPress`
 
-- [ ] 1. Тест: оба события. Файл `containerTest/event/CreateContainerEventConsumerSpec.kt`:
+- [x] 1. Тест: оба события. Файл `containerTest/event/CreateContainerEventConsumerSpec.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.event
 
@@ -4464,7 +4464,7 @@ PR 7, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: перевод события.
+- [x] 2. Минимальный код: перевод события.
   Файл `container/event/ContainerEventExt.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.event
@@ -4491,9 +4491,9 @@ PR 7, компонент:
       return { event -> interactionConsumer(event.toInteraction()) }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateContainerEventConsumerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*CreateContainerEventConsumerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 16: `ContainerView`
 - Изменить: `gradle/libs.versions.toml:24` — библиотека `uidesign-renderers`
