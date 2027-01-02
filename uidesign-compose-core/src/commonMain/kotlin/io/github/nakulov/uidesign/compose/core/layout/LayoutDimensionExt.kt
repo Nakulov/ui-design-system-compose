@@ -11,7 +11,6 @@ import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimens
 import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutSizing
 import io.github.nakulov.uidesign.foundation.size.Size
 
-/** Занимает ли компонент по этой оси всё место, которое ему даёт родитель. */
 public fun LayoutDimension.isFill(): Boolean {
     return sizing == LayoutSizing.Fill
 }
