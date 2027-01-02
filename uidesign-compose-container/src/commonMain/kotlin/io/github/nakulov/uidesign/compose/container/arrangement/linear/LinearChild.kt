@@ -1,8 +1,9 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
 import io.github.nakulov.uidesign.compose.core.layout.isFill
 import io.github.nakulov.uidesign.compose.core.layout.toFixedPx
 import io.github.nakulov.uidesign.compose.core.layout.toPxBounds

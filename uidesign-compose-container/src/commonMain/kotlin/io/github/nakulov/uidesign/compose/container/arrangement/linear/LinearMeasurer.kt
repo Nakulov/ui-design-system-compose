@@ -1,9 +1,12 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getStretchedSize
 
 internal class LinearMeasurer(
     private val arrangement: LinearArrangement,

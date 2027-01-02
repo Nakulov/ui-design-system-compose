@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 import androidx.compose.ui.unit.Constraints
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment

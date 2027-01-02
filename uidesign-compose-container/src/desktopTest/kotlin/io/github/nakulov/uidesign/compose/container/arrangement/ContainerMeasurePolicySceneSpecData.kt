@@ -12,16 +12,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.nakulov.uidesign.components.container.definitions.alignment.ContainerRowAlignment
 import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
-import io.github.nakulov.uidesign.compose.core.layout.fill
+import io.github.nakulov.uidesign.compose.container.arrangement.linear.makeRow
 import io.github.nakulov.uidesign.compose.core.layout.fillHeight
 import io.github.nakulov.uidesign.compose.core.layout.hug
 import io.github.nakulov.uidesign.compose.core.padding.toPaddingValues
 import io.github.nakulov.uidesign.core.layout.Layout
-import io.github.nakulov.uidesign.core.layout.definitions.dimension.LayoutDimension
-import io.github.nakulov.uidesign.core.layout.definitions.position.LayoutPosition
-import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.LayoutPinReference
-import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.horizontal.LayoutPinHorizontal
-import io.github.nakulov.uidesign.core.layout.definitions.position.pinned.vertical.LayoutPinVertical
 import io.github.nakulov.uidesign.core.padding.Padding
 import io.github.nakulov.uidesign.foundation.spacing.Spacing
 import androidx.compose.ui.layout.Layout as ComposeLayout
@@ -35,48 +30,8 @@ fun makeRightToLeftScene(arrangement: ContainerArrangement): ContainerScene {
     return makeDirectedScene(arrangement, LayoutDirection.Rtl)
 }
 
-fun makePinnedBlock(
-    width: LayoutDimension,
-    horizontal: LayoutPinHorizontal,
-    relativeTo: LayoutPinReference,
-): SceneChild {
-    val layout = Layout(
-        width = width,
-        height = makeFixed(size = 24),
-        position = LayoutPosition.Pinned(
-            horizontal = horizontal,
-            vertical = LayoutPinVertical.Top(offset = Spacing.S),
-            relativeTo = relativeTo,
-        ),
-    )
-    return makeBlock(IntSize(width = 24, height = 24), layout)
-}
-
 fun makeCloseBlock(): SceneChild {
-    return makePinnedBlock(
-        width = makeFixed(size = 24),
-        horizontal = LayoutPinHorizontal.End(offset = Spacing.S),
-        relativeTo = LayoutPinReference.Edge,
-    )
-}
-
-// Колонка 100 × 50 с закреплённым ребёнком.
-fun makePinnedColumn(pinned: SceneChild): List<SceneChild> {
-    return listOf(makeHugBlock(IntSize(width = 100, height = 50)), pinned)
-}
-
-fun makePinnedColumnBounds(pinned: IntRect): List<IntRect> {
-    return listOf(
-        IntRect(IntOffset(x = 0, y = 0), IntSize(width = 124, height = 74)),
-        IntRect(IntOffset(x = 12, y = 12), IntSize(width = 100, height = 50)),
-        pinned,
-    )
-}
-
-fun makeChildWithoutModifier(): SceneChild {
-    return SceneChild(Layout.fill) {
-        Box(Modifier.size(width = 20.dp, height = 10.dp))
-    }
+    return makeBlock(IntSize(width = 24, height = 24), makeCloseLayout())
 }
 
 // Вложенная строка шириной 58: дети 20 и 30, промежуток 8. Закреплённый ребёнок шириной 24 на ширину не влияет.

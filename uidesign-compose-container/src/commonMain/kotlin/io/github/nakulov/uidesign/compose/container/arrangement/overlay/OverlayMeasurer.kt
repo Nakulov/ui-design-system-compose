@@ -1,10 +1,13 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.overlay
 
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.constrain
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAlignment
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.getStretchedSize
 import io.github.nakulov.uidesign.compose.core.layout.isFill
 import io.github.nakulov.uidesign.core.layout.Layout
 

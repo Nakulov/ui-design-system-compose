@@ -46,12 +46,16 @@
 ## Структура файлов
 Карта пакетов `uidesign-compose-container`:
 - `io.github.nakulov.uidesign.compose.container` — компонент `ContainerView`
-- `….container.arrangement` — раскладка детей
+- `….container.arrangement` — сборка раскладки: выбор по модели `arrangement` и `ContainerMeasurePolicy`
+- `….container.arrangement.measuring` — измерение ребёнка, общее для всех раскладок
+- `….container.arrangement.linear` — раскладка строками: строка, колонка, перенос
+- `….container.arrangement.overlay` — наложение
 - `….container.arrangement.alignment` — выравнивание: положение вдоль оси и по базовой линии
 - `….container.arrangement.distribution` — распределение детей и строк вдоль оси
 - `….container.position` — место закреплённого ребёнка
 - `….container.event` — события контейнера
-- Источник структуры: `docs/project/layout.md` (`LAYOUT-4`)
+- Источник структуры: `docs/project/layout.md` (`LAYOUT-4`), внутри `arrangement` — `COM-PKG-1`. Зависимости без циклов (`COM-PKG-3`): `linear` и `overlay` не знают корень `arrangement`, `alignment` и `distribution` не знают `linear`
+- Раскладка `arrangement` по пакетам изменена после PR 4 (правки PR #67). Код и пути в шагах выполненных задач 4–10 — до переноса; действующие пути — в этом разделе
 
 Сокращения путей:
 - `core` = `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core`
@@ -76,19 +80,19 @@ PR 2, модель `arrangement` в числах:
 - Создать: `containerTest/arrangement/alignment/AxisAlignmentSpec.kt` — начало, центр, конец
 - Создать: `container/arrangement/distribution/AxisDistribution.kt` — распределение вдоль оси
 - Создать: `containerTest/arrangement/distribution/AxisDistributionSpec.kt`, `AxisDistributionSpecData.kt` — места детей
-- Создать: `container/arrangement/CreateFillSizes.kt` — деление места между `fill`
-- Создать: `containerTest/arrangement/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt` — `min`, `max`, остаток
-- Создать: `container/arrangement/LinearArrangement.kt` — раскладка строками, одинаковая для обеих осей
+- Создать: `container/arrangement/linear/CreateFillSizes.kt` — деление места между `fill`
+- Создать: `containerTest/arrangement/linear/CreateFillSizesSpec.kt`, `CreateFillSizesSpecData.kt` — `min`, `max`, остаток
+- Создать: `container/arrangement/linear/LinearArrangement.kt` — раскладка строками, одинаковая для обеих осей
 - Создать: `container/arrangement/alignment/ContainerHorizontalAlignmentExt.kt`, `ContainerVerticalAlignmentExt.kt`, `ContainerRowAlignmentExt.kt` — перевод выравнивания
 - Создать: `container/arrangement/distribution/ContainerHorizontalDistributionExt.kt`, `ContainerVerticalDistributionExt.kt`, `ContainerLineDistributionExt.kt` — перевод распределения
 - Создать: `container/arrangement/ContainerArrangementExt.kt` — перевод `arrangement`; вход: `toLinearArrangement(density): LinearArrangement`, `getContentWidth(widths, density): Int`
 - Создать: `containerTest/arrangement/ContainerArrangementExtSpec.kt`, `ContainerArrangementExtSpecData.kt` — перевод моделей, ширина по детям
 
 PR 3, место ребёнка на числах:
-- Создать: `container/arrangement/CreateLineRanges.kt` — разбиение на строки
-- Создать: `containerTest/arrangement/CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` — перенос
-- Создать: `container/arrangement/GetStretchedSize.kt` — размер `fill` по остальным детям
-- Создать: `containerTest/arrangement/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` — `min`, границы контейнера
+- Создать: `container/arrangement/linear/CreateLineRanges.kt` — разбиение на строки
+- Создать: `containerTest/arrangement/linear/CreateLineRangesSpec.kt`, `CreateLineRangesSpecData.kt` — перенос
+- Создать: `container/arrangement/measuring/GetStretchedSize.kt` — размер `fill` по остальным детям
+- Создать: `containerTest/arrangement/measuring/GetStretchedSizeSpec.kt`, `GetStretchedSizeSpecData.kt` — `min`, границы контейнера
 - Создать: `container/arrangement/alignment/BaselineAlignment.kt` — общая базовая линия
 - Создать: `containerTest/arrangement/alignment/BaselineAlignmentSpec.kt`, `BaselineAlignmentSpecData.kt` — линия на числах
 - Создать: `container/position/AxisPin.kt` — закрепление по одной оси
@@ -97,20 +101,24 @@ PR 3, место ребёнка на числах:
 - Создать: `containerTest/position/PinnedAreaSpec.kt`, `PinnedAreaSpecData.kt` — стороны, центр, растяжение
 
 PR 4, раскладка детей:
-- Создать: `container/arrangement/ContainerChild.kt` — измеряемый ребёнок
-- Создать: `container/arrangement/LinearChild.kt` — ребёнок относительно оси раскладки
-- Создать: `container/arrangement/LinearLine.kt` — одна строка детей
-- Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки; вход: `produceSize(children, constraints): IntSize`
-- Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
-- Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
+- Создать: `container/arrangement/measuring/ContainerChild.kt` — измеряемый ребёнок
+- Создать: `container/arrangement/linear/LinearChild.kt` — ребёнок относительно оси раскладки
+- Создать: `container/arrangement/linear/LinearLine.kt` — одна строка детей
+- Создать: `container/arrangement/measuring/ContainerMeasurer.kt` — общий вид раскладки; вход: `produceSize(children, constraints): IntSize`
+- Создать: `container/arrangement/linear/LinearMeasurer.kt` — раскладка строками
+- Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
 - Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — выбор раскладки; вход: `createMeasurer(density): ContainerMeasurer`
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком
-- Создать: `containerDesktopTest/arrangement/SceneChild.kt` — ребёнок сцены
-- Создать: `containerDesktopTest/arrangement/ContainerScene.kt` — места детей после раскладки
-- Создать: `containerDesktopTest/arrangement/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
-- Создать: `containerDesktopTest/arrangement/OverlayMeasurerSpec.kt` — наложение
-- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, письмо справа налево, вложенный контейнер
+- Создать: `containerTest/arrangement/measuring/ContainerChildSpecData.kt` — подменные дети, общие для спек раскладок
+- Создать: `containerTest/arrangement/MeasuredContainer.kt` — места подменных детей после `ContainerMeasurePolicy`
+- Создать: `containerTest/arrangement/linear/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос, `baseline`
+- Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — наложение
+- Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, ребёнок без `modifier`, детей нет
+- Создать: `containerDesktopTest/arrangement/SceneChild.kt`, `SceneChildSpecData.kt` — ребёнок сцены
+- Создать: `containerDesktopTest/arrangement/ContainerScene.kt` — места детей на сцене Compose
+- Создать: `containerDesktopTest/arrangement/linear/LinearMeasurerSceneSpec.kt`, `LinearMeasurerSceneSpecData.kt` — ленивый список, прокрутка
+- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySceneSpec.kt`, `ContainerMeasurePolicySceneSpecData.kt` — письмо справа налево, вложенный контейнер
 
 PR 5, компонент:
 - Создать: `container/event/ContainerEventExt.kt` — событие контейнера в `ContainerInteraction`; вход: `toInteraction(): ContainerInteraction`
@@ -141,7 +149,7 @@ PR 5, компонент:
   - при переносе `fill` занимает в строке место `min`, но не меньше пикселя; остаток строки делится после разбиения
   - своё распределение вместо `Arrangement` из Compose: `Arrangement.spacedBy` не даёт ребёнку выйти за край и накладывает детей друг на друга, когда места не хватает
   - событие превращает в `ContainerInteraction` отдельная функция: код внутри `@Composable` не входит в покрытие (`ARCH-5`)
-  - раскладки проверяются на сцене Compose через настоящий `ContainerMeasurePolicy`: `Measurable` создаёт только Compose. `ContainerScene` — вспомогательный код теста с комментарием «Исключение KT-TEST-6». Расчёты без `Measurable` — на числах в `commonTest`
+  - раскладки проверяются в `commonTest` через настоящий `ContainerMeasurePolicy` на подменных `Measurable` (MockK): ребёнок отвечает размером только на ожидаемое место, другое место и второе измерение роняют тест. На сцене Compose в `desktopTest` — только то, что зависит от самого Compose: ленивый список, прокрутка, вложенный контейнер, письмо справа налево. `MeasuredContainer` и `ContainerScene` — вспомогательный код тестов с комментарием «Исключение KT-TEST-6»; изменено после PR 4, согласовано 2027-01-02
 - Как вписывается в систему: первый компонент библиотеки; следующие повторяют его устройство — `makeComponent`, `renderers`, `interactionConsumer`
 - Обратная совместимость: нужна — публичные функции `core` только добавляются
 - Запасной: нет — подход проверен в копии проекта
@@ -2026,19 +2034,24 @@ PR 5, компонент:
 **Объём:** модуль `uidesign-compose-container` — измерение детей, пять раскладок, `pinned`; ≈ 16 файлов
 
 ### Задача 10: раскладка детей
-- Создать: `container/arrangement/ContainerChild.kt` — измеряемый ребёнок
-- Создать: `container/arrangement/LinearChild.kt` — ребёнок относительно оси раскладки
-- Создать: `container/arrangement/LinearLine.kt` — одна строка детей
-- Создать: `container/arrangement/ContainerMeasurer.kt` — общий вид раскладки
-- Создать: `container/arrangement/LinearMeasurer.kt` — раскладка строками
-- Создать: `container/arrangement/OverlayMeasurer.kt` — наложение
+- Создать: `container/arrangement/measuring/ContainerChild.kt` — измеряемый ребёнок
+- Создать: `container/arrangement/linear/LinearChild.kt` — ребёнок относительно оси раскладки
+- Создать: `container/arrangement/linear/LinearLine.kt` — одна строка детей
+- Создать: `container/arrangement/measuring/ContainerMeasurer.kt` — общий вид раскладки
+- Создать: `container/arrangement/linear/LinearMeasurer.kt` — раскладка строками
+- Создать: `container/arrangement/overlay/OverlayMeasurer.kt` — наложение
 - Изменить: `container/arrangement/ContainerArrangementExt.kt:12` — `createMeasurer`
 - Создать: `container/position/CreateEdgeArea.kt` — область закрепления от края
 - Создать: `container/arrangement/ContainerMeasurePolicy.kt` — раскладка целиком, ответ о ширине
-- Создать: `containerDesktopTest/arrangement/SceneChild.kt`, `ContainerScene.kt` — сцена
-- Создать: `containerDesktopTest/arrangement/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос
-- Создать: `containerDesktopTest/arrangement/OverlayMeasurerSpec.kt` — наложение
-- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — контейнер с отступами
+- Создать: `containerTest/arrangement/measuring/ContainerChildSpecData.kt`, `containerTest/arrangement/MeasuredContainer.kt` — подменные дети и их места
+- Создать: `containerTest/arrangement/linear/LinearMeasurerSpec.kt`, `LinearMeasurerSpecData.kt` — строки, колонки, перенос, `baseline`
+- Создать: `containerTest/arrangement/overlay/OverlayMeasurerSpec.kt`, `OverlayMeasurerSpecData.kt` — наложение
+- Создать: `containerTest/arrangement/ContainerMeasurePolicySpec.kt`, `ContainerMeasurePolicySpecData.kt` — `pinned`, ребёнок без `modifier`, детей нет
+- Создать: `containerDesktopTest/arrangement/SceneChild.kt`, `SceneChildSpecData.kt`, `ContainerScene.kt` — сцена
+- Создать: `containerDesktopTest/arrangement/linear/LinearMeasurerSceneSpec.kt`, `LinearMeasurerSceneSpecData.kt` — ленивый список, прокрутка
+- Создать: `containerDesktopTest/arrangement/ContainerMeasurePolicySceneSpec.kt`, `ContainerMeasurePolicySceneSpecData.kt` — письмо справа налево, вложенный контейнер
+
+Список — после правок PR #67: код в шагах ниже — до переноса по пакетам и до подменных детей.
 
 Задача не делится: тесты раскладок вызывают настоящий `ContainerMeasurePolicy`, а он собирается только со всеми пятью раскладками.
 

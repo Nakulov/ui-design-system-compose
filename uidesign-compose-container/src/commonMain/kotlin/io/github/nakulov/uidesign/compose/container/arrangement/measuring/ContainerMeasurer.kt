@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.measuring
 
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize

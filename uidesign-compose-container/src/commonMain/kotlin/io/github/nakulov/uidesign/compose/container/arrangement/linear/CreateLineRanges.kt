@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 // Ребёнок длиннее строки занимает её один.
 internal fun createLineRanges(

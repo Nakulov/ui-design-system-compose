@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import io.github.nakulov.uidesign.components.container.definitions.arrangement.ContainerArrangement
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerChild
 import io.github.nakulov.uidesign.compose.container.position.PinnedArea
 import io.github.nakulov.uidesign.compose.container.position.createEdgeArea
 import io.github.nakulov.uidesign.core.layout.Layout

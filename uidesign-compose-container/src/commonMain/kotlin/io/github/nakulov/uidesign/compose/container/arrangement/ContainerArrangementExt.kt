@@ -8,6 +8,10 @@ import io.github.nakulov.uidesign.compose.container.arrangement.alignment.AxisAl
 import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxisAlignment
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.toAxisDistribution
+import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearArrangement
+import io.github.nakulov.uidesign.compose.container.arrangement.linear.LinearMeasurer
+import io.github.nakulov.uidesign.compose.container.arrangement.measuring.ContainerMeasurer
+import io.github.nakulov.uidesign.compose.container.arrangement.overlay.OverlayMeasurer
 
 internal fun ContainerArrangement.createMeasurer(density: Density): ContainerMeasurer {
     return when (this) {

@@ -1,4 +1,4 @@
-package io.github.nakulov.uidesign.compose.container.arrangement
+package io.github.nakulov.uidesign.compose.container.arrangement.linear
 
 // Место, которое ребёнок fill не взял из-за max, получают остальные.
 internal fun createFillSizes(space: Int, bounds: List<IntRange>): List<Int> {
