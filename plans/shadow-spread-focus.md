@@ -82,7 +82,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: вид тени и фокуса совпадает с контрактом
-  - [ ] Задача 1: Радиусы скруглённой формы меняются вместе со spread
+  - [x] Задача 1: Радиусы скруглённой формы меняются вместе со spread
   - [ ] Задача 2: Произвольный контур растягивается до размера тени
   - [ ] Задача 3: Форма тени строится по форме компонента
   - [ ] Задача 4: makeShadow рисует увеличенную форму
@@ -100,7 +100,7 @@
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/RoundRectExtSpec.kt` — случаи радиусов
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/elevation/RoundRectExtSpecData.kt` — скруглённые прямоугольники для случаев
 
-- [ ] 1. Тест: рост, уменьшение, ноль, круг, прямые углы, без `spread`
+- [x] 1. Тест: рост, уменьшение, ноль, круг, прямые углы, без `spread`
 
   `RoundRectExtSpecData.kt`:
   ```kotlin
@@ -186,7 +186,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `RoundRect.toSpread`
+- [x] 2. Минимальный код: `RoundRect.toSpread`
 
   `RoundRectExt.kt`:
   ```kotlin
@@ -215,9 +215,9 @@
       )
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RoundRectExtSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*RoundRectExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Радиусы скруглённой формы меняются вместе со spread»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*RoundRectExtSpec*' :uidesign-compose-core:testAndroidHostTest --tests '*RoundRectExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Радиусы скруглённой формы меняются вместе со spread»
 
 ### Задача 2: Произвольный контур растягивается до размера тени
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/elevation/PathExt.kt` — растягивание контура
