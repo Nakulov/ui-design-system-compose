@@ -25,7 +25,10 @@ internal fun Appearance.toPlain(
 private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): Appearance.Plain {
     return when {
         !isEnabled -> disabled
-        isPressed -> pressed
+
+        // Наложение нажатого состояния рисует волна: вместе они затемнили бы компонент дважды.
+        isPressed -> pressed.copy(overlay = null)
+
         else -> default
     }
 }

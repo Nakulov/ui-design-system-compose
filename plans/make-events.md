@@ -96,7 +96,7 @@
   - [x] Приёмка
 - PR 2: нажатие на компонент видно откликом
   - [x] Задача 2: волна рисуется по форме компонента
-  - [ ] Задача 3: нажатый вид не содержит `overlay`
+  - [x] Задача 3: нажатый вид не содержит `overlay`
   - [ ] Задача 4: `makeAppearance` показывает отклик по `Appearance`
   - [ ] Приёмка
 
@@ -646,7 +646,7 @@ internal data class PressRipple(
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExt.kt:25` — нажатое состояние `Control`
 - Изменить: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExtSpecData.kt` — `overlay` у нажатых состояний
 
-- [ ] 1. Падающий тест: в данных у `pressed` появляется `overlay`, ожидаемый вид `makePressedPlain()` и `makeSelectedPressedPlain()` остаётся без него. Сама спека не меняется.
+- [x] 1. Падающий тест: в данных у `pressed` появляется `overlay`, ожидаемый вид `makePressedPlain()` и `makeSelectedPressedPlain()` остаётся без него. Сама спека не меняется.
 
 `AppearanceExtSpecData.kt` — импорты:
 ```kotlin
@@ -699,8 +699,8 @@ private fun makeFill(hex: String): AppearanceFill {
 }
 ```
 
-- [ ] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — падает: `overlay: Expected null but actual was Solid(…)` у «control: нажат», «selectable: не выбран и нажат», «selectable: выбран и нажат»
-- [ ] 3. Минимальный код: нажатое состояние отдаётся без `overlay`
+- [x] 2. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — падает: `overlay: Expected null but actual was Solid(…)` у «control: нажат», «selectable: не выбран и нажат», «selectable: выбран и нажат»
+- [x] 3. Минимальный код: нажатое состояние отдаётся без `overlay`
 
 `AppearanceExt.kt` — заменить приватную `Appearance.Control.toPlain`:
 ```kotlin
@@ -716,9 +716,9 @@ private fun Appearance.Control.toPlain(isEnabled: Boolean, isPressed: Boolean): 
 }
 ```
 
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Нажатый вид не содержит наложения: его рисует волна»
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*AppearanceExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Нажатый вид не содержит наложения: его рисует волна»
 
 ### Задача 4: `makeAppearance` показывает отклик по `Appearance`
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressFeedback.kt` — вид отклика
