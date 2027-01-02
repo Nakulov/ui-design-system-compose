@@ -175,8 +175,8 @@ PR 5, компонент:
   - [x] Задача 6: разбиение на строки
   - [x] Задача 7: размер `fill` по остальным детям
   - [x] Задача 8: общая базовая линия
-  - [ ] Задача 9: место закреплённого ребёнка
-  - [ ] Приёмка
+  - [x] Задача 9: место закреплённого ребёнка
+  - [x] Приёмка
 - PR 4: дети располагаются по модели `arrangement`
   - [ ] Задача 10: раскладка детей
   - [ ] Приёмка
@@ -1655,7 +1655,7 @@ PR 5, компонент:
 - Создать: `container/position/PinnedArea.kt` — размер и место в области
 - Создать: `containerTest/position/PinnedAreaSpec.kt`, `PinnedAreaSpecData.kt` — стороны, центр, растяжение
 
-- [ ] 1. Тест: стороны, центр, растяжение, `min` и ребёнок больше области, область от края.
+- [x] 1. Тест: стороны, центр, растяжение, `min` и ребёнок больше области, область от края.
   Файл `containerTest/position/PinnedAreaSpecData.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.position
@@ -1856,7 +1856,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: закрепление по оси и область.
+- [x] 2. Минимальный код: закрепление по оси и область.
   Файл `container/position/AxisPin.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.position
@@ -2013,14 +2013,14 @@ PR 5, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*PinnedAreaSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*PinnedAreaSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
-- [ ] Место ребёнка считается по размерам соседей и контейнера — проверено спеками
-- [ ] Крайние случаи обработаны: ребёнок длиннее строки, `min` больше соседей и области, смещения больше области, детей нет
+- [x] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [x] Место ребёнка считается по размерам соседей и контейнера — проверено спеками
+- [x] Крайние случаи обработаны: ребёнок длиннее строки, `min` больше соседей и области, смещения больше области, детей нет
 
 ## PR 4: дети располагаются по модели `arrangement`
 **Объём:** модуль `uidesign-compose-container` — измерение детей, пять раскладок, `pinned`; ≈ 16 файлов
