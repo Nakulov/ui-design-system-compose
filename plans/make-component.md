@@ -86,7 +86,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: основа для сборки компонентов готова
-  - [ ] Задача 1: метка компонента из `testId`
+  - [x] Задача 1: метка компонента из `testId`
   - [ ] Задача 2: общая часть компонента одним вызовом
   - [ ] Задача 3: готовые размеры `Layout`
   - [ ] Приёмка
@@ -102,7 +102,7 @@
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/component/ComponentTestIdModifierExtSpec.kt` — метка задана и не задана
 - Создать: `uidesign-compose-core/src/commonTest/kotlin/io/github/nakulov/uidesign/compose/core/component/ComponentTestIdModifierExtSpecData.kt` — метка для спеки
 
-- [ ] 1. Тест: метка добавлена в конец цепочки; `null` цепочку не меняет
+- [x] 1. Тест: метка добавлена в конец цепочки; `null` цепочку не меняет
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.component
 
@@ -140,7 +140,7 @@
 
   const val TEST_ID = "checkout.payButton"
   ```
-- [ ] 2. Минимальный код: `makeTestId`
+- [x] 2. Минимальный код: `makeTestId`
   ```kotlin
   package io.github.nakulov.uidesign.compose.core.component
 
@@ -153,9 +153,9 @@
       return testTag(testId.value)
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentTestIdModifierExtSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Метка компонента ставится расширением makeTestId»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*ComponentTestIdModifierExtSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Метка компонента ставится расширением makeTestId»
 
 ### Задача 2: общая часть компонента одним вызовом
 - Создать: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/component/ComponentModifierExt.kt` — порядок общих модификаторов
