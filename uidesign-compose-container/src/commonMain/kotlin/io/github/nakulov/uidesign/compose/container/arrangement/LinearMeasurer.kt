@@ -1,0 +1,164 @@
+package io.github.nakulov.uidesign.compose.container.arrangement
+
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntSize
+import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
+
+internal class LinearMeasurer(
+    private val arrangement: LinearArrangement,
+) : ContainerMeasurer {
+
+    private val isHorizontal: Boolean = arrangement.orientation == Orientation.Horizontal
+    private val distribution: AxisDistribution = arrangement.distribution
+    private val lineDistribution: AxisDistribution = arrangement.lineDistribution
+
+    override fun produceSize(children: List<ContainerChild>, constraints: Constraints): IntSize {
+        val widthRange = constraints.minWidth..constraints.maxWidth
+        val heightRange = constraints.minHeight..constraints.maxHeight
+        val mainRange = if (isHorizontal) widthRange else heightRange
+        val crossRange = if (isHorizontal) heightRange else widthRange
+        val linearChildren = children.map { child -> LinearChild(child, arrangement.orientation) }
+        measureByContent(
+            linearChildren,
+            mainRange.last,
+            crossRange,
+        )
+        val lines = createLines(linearChildren, mainRange.last)
+        lines.forEach { line -> line.measureMainFill(mainRange.last, crossRange.last) }
+        measureWaiting(lines, crossRange)
+        val mainSize = (lines.maxOfOrNull { line -> line.mainSize } ?: 0).coerceIn(mainRange)
+        val crossSize = (lines.sumOf { line -> line.crossSize } + getLineGaps(lines)).coerceIn(crossRange)
+        val offsets = lineDistribution.getOffsets(crossSize, lines.map { line -> line.crossSize })
+        lines.forEachIndexed { index, line -> line.place(mainSize, offsets[index]) }
+        return if (isHorizontal) IntSize(mainSize, crossSize) else IntSize(crossSize, mainSize)
+    }
+
+    private fun measureByContent(
+        children: List<LinearChild>,
+        maxMain: Int,
+        crossRange: IntRange,
+    ) {
+        val (reserved, measured) = children.partition { child -> child.isMainFill || child.isWaitingForCross }
+        val (stretched, own) = measured.partition { child -> child.isCrossFill }
+        val gaps = distribution.gap * (children.size - 1)
+        val ownSpace = getReducedSpace(maxMain, reserved.sumOf { child -> child.reservedMain } + gaps)
+        measureInOrder(
+            own,
+            ownSpace,
+            crossRange.last,
+        )
+        val free = getReducedSpace(ownSpace, own.sumOf { child -> child.mainSize })
+        // Дети fill вдоль и fill поперёк ждут размер друг друга, измерить первым некого. Пример: в строке hug текст во
+        // всю ширину рядом с кнопкой во всю высоту. Спрашивается ширина: высота текста без неё неизвестна.
+        val isCrossKnown = arrangement.isWrap || crossRange.first == crossRange.last
+        val mutual = if (isCrossKnown || stretched.isEmpty()) {
+            emptyList()
+        } else {
+            reserved.filterNot { child -> child.isCrossFill }
+        }
+        if (isHorizontal && mutual.isNotEmpty()) {
+            reserveInOrder(stretched, free)
+        } else {
+            // Размер вдоль оси нужен до деления места, поэтому точного размера строки такие дети не ждут.
+            val ownCross = if (own.isEmpty()) emptyList() else listOf(LinearLine(own, arrangement).getContentCross())
+            val stretchedCross = getStretchedSize(
+                ownCross + mutual.map { child -> child.getContentWidth() },
+                children.maxOfOrNull { child -> child.minCross } ?: 0,
+                getLineCrossRange(crossRange),
+            )
+            measureInOrder(
+                stretched,
+                free,
+                stretchedCross,
+            )
+        }
+    }
+
+    // Дети с известной шириной измеряются последними — по точной высоте строки.
+    private fun reserveInOrder(children: List<LinearChild>, maxMain: Int) {
+        var free = maxMain
+        children.forEach { child ->
+            child.reserveMain(minOf(child.getContentWidth(), free))
+            free = getReducedSpace(free, child.reservedMain)
+        }
+    }
+
+    private fun measureInOrder(
+        children: List<LinearChild>,
+        maxMain: Int,
+        maxCross: Int,
+    ) {
+        var free = maxMain
+        children.forEach { child ->
+            child.maxMain = free
+            child.measure(maxCross)
+            free = getReducedSpace(free, child.mainSize)
+        }
+    }
+
+    // При переносе каждому ребёнку доступна вся строка.
+    private fun getReducedSpace(space: Int, occupied: Int): Int {
+        return if (arrangement.isWrap || space == Constraints.Infinity) {
+            space
+        } else {
+            (space - occupied).coerceAtLeast(minimumValue = 0)
+        }
+    }
+
+    private fun createLines(children: List<LinearChild>, maxMain: Int): List<LinearLine> {
+        if (!arrangement.isWrap) return listOf(LinearLine(children, arrangement))
+        val ranges = createLineRanges(
+            maxMain,
+            distribution.gap,
+            children.map { child -> getWrappedSize(child) },
+        )
+        return ranges.map { range -> LinearLine(children.slice(range), arrangement) }
+    }
+
+    private fun getWrappedSize(child: LinearChild): Int {
+        return if (child.isMainFill) {
+            // fill без места в строке переходит на новую, поэтому нужен хотя бы пиксель.
+            child.reservedMain
+                .coerceAtLeast(minimumValue = 1)
+        } else if (child.isWaitingForCross) {
+            child.reservedMain
+        } else {
+            child.mainSize
+        }
+    }
+
+    private fun measureWaiting(lines: List<LinearLine>, crossRange: IntRange) {
+        val lineRange = getLineCrossRange(crossRange)
+        val (unknown, known) = lines.partition { line -> line.isCrossUnknown }
+        known.forEach { line ->
+            val size = line.getContentCross()
+            line.measureWaiting(size.coerceIn(lineRange), lineRange)
+        }
+        val occupied = known.sumOf { line -> line.crossSize } + getLineGaps(lines)
+        val sizes = createUnknownLineSizes(unknown, getFreeCross(crossRange.last, occupied))
+        unknown.forEachIndexed { index, line -> line.measureWaiting(sizes[index], lineRange) }
+    }
+
+    // Строкам без своего размера достаётся поровну всё, что не заняли остальные, но не меньше min их детей.
+    private fun createUnknownLineSizes(lines: List<LinearLine>, space: Int): List<Int> {
+        return if (space == Constraints.Infinity) {
+            lines.map { space }
+        } else {
+            createFillSizes(space, lines.map { line -> line.minCross..Constraints.Infinity })
+        }
+    }
+
+    private fun getFreeCross(maxCross: Int, occupied: Int): Int {
+        return if (maxCross == Constraints.Infinity) maxCross else maxCross - occupied
+    }
+
+    // Единственная строка без переноса занимает контейнер поперёк целиком, строки переноса — по содержимому.
+    private fun getLineCrossRange(crossRange: IntRange): IntRange {
+        return if (arrangement.isWrap) 0..crossRange.last else crossRange
+    }
+
+    private fun getLineGaps(lines: List<LinearLine>): Int {
+        return lineDistribution.gap * (lines.size - 1)
+    }
+}

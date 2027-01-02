@@ -9,6 +9,16 @@ import io.github.nakulov.uidesign.compose.container.arrangement.alignment.toAxis
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.AxisDistribution
 import io.github.nakulov.uidesign.compose.container.arrangement.distribution.toAxisDistribution
 
+internal fun ContainerArrangement.createMeasurer(density: Density): ContainerMeasurer {
+    return when (this) {
+        is ContainerArrangement.Horizontal -> LinearMeasurer(toLinearArrangement(density))
+        is ContainerArrangement.Vertical -> LinearMeasurer(toLinearArrangement(density))
+        is ContainerArrangement.HorizontalWrap -> LinearMeasurer(toLinearArrangement(density))
+        is ContainerArrangement.VerticalWrap -> LinearMeasurer(toLinearArrangement(density))
+        is ContainerArrangement.Overlay -> OverlayMeasurer(horizontal.toAxisAlignment(), vertical.toAxisAlignment())
+    }
+}
+
 internal fun ContainerArrangement.Horizontal.toLinearArrangement(density: Density): LinearArrangement {
     return createSingleLineArrangement(
         orientation = Orientation.Horizontal,

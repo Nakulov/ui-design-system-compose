@@ -178,8 +178,8 @@ PR 5, компонент:
   - [x] Задача 9: место закреплённого ребёнка
   - [x] Приёмка
 - PR 4: дети располагаются по модели `arrangement`
-  - [ ] Задача 10: раскладка детей
-  - [ ] Приёмка
+  - [x] Задача 10: раскладка детей
+  - [x] Приёмка
 - PR 5: `ContainerView` рисует контейнер из модели
   - [ ] Задача 11: событие контейнера становится `ContainerInteraction`
   - [ ] Задача 12: `ContainerView`
@@ -2042,7 +2042,7 @@ PR 5, компонент:
 
 Задача не делится: тесты раскладок вызывают настоящий `ContainerMeasurePolicy`, а он собирается только со всеми пятью раскладками.
 
-- [ ] 1. Тест: раскладки на сцене 300 × 300.
+- [x] 1. Тест: раскладки на сцене 300 × 300.
   Файл `containerDesktopTest/arrangement/SceneChild.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -3166,7 +3166,7 @@ PR 5, компонент:
       }
   })
   ```
-- [ ] 2. Минимальный код: измерение и места детей.
+- [x] 2. Минимальный код: измерение и места детей.
   Файл `container/arrangement/ContainerChild.kt`:
   ```kotlin
   package io.github.nakulov.uidesign.compose.container.arrangement
@@ -3836,14 +3836,14 @@ PR 5, компонент:
       }
   }
   ```
-- [ ] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*LinearMeasurerSpec*' --tests '*OverlayMeasurerSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :uidesign-compose-container:desktopTest --tests '*LinearMeasurerSpec*' --tests '*OverlayMeasurerSpec*' --tests '*ContainerMeasurePolicySpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
-- [ ] Дети располагаются по модели `arrangement` — проверено спеками
-- [ ] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк, `fill` внутри прокрутки, `fixed` больше контейнера, ребёнок без текста и вложенный контейнер при `baseline`, письмо справа налево, ребёнок не применил `modifier`, детей нет
+- [x] Запустить `./gradlew :uidesign-compose-container:check` — `BUILD SUCCESSFUL`, порог покрытия 100
+- [x] Дети располагаются по модели `arrangement` — проверено спеками
+- [x] Крайние случаи обработаны: `fill` в `hug`, `min` больше соседей и контейнера, `fill` вдоль рядом с `fill` поперёк, `fill` внутри прокрутки, `fixed` больше контейнера, ребёнок без текста и вложенный контейнер при `baseline`, письмо справа налево, ребёнок не применил `modifier`, детей нет
 
 ## PR 5: `ContainerView` рисует контейнер из модели
 **Объём:** модуль `uidesign-compose-container` — события, компонент; ≈ 6 файлов
