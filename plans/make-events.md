@@ -95,7 +95,7 @@
   - [x] Задача 1: `makeEvents` вызывает `eventConsumer` по нажатию
   - [x] Приёмка
 - PR 2: нажатие на компонент видно откликом
-  - [ ] Задача 2: волна рисуется по форме компонента
+  - [x] Задача 2: волна рисуется по форме компонента
   - [ ] Задача 3: нажатый вид не содержит `overlay`
   - [ ] Задача 4: `makeAppearance` показывает отклик по `Appearance`
   - [ ] Приёмка
@@ -389,7 +389,7 @@ public fun <E : Event> Modifier.makeEvents(
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressRippleSpecData.kt` — сцена с кругом
 - Создать: `uidesign-compose-core/src/desktopTest/kotlin/io/github/nakulov/uidesign/compose/core/appearance/PressRippleSpec.kt` — точки до и после нажатия
 
-- [ ] 1. Тест: волна закрашивает круг до края, содержимое в срезанном углу и пустой угол не меняются
+- [x] 1. Тест: волна закрашивает круг до края, содержимое в срезанном углу и пустой угол не меняются
 
 `ImageExt.kt`:
 ```kotlin
@@ -522,7 +522,7 @@ class PressRippleSpec : BehaviorSpec({
 })
 ```
 
-- [ ] 2. Минимальный код: зависимость и волна
+- [x] 2. Минимальный код: зависимость и волна
 
 `gradle/libs.versions.toml` — строка перед `uidesign-models`:
 ```toml
@@ -638,9 +638,9 @@ internal data class PressRipple(
 }
 ```
 
-- [ ] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PressRippleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «Волна нажатия рисуется по форме компонента»
+- [x] 3. Запустить `./gradlew :uidesign-compose-core:desktopTest --tests '*PressRippleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :uidesign-compose-core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «Волна нажатия рисуется по форме компонента»
 
 ### Задача 3: нажатый вид не содержит `overlay`
 - Изменить: `uidesign-compose-core/src/commonMain/kotlin/io/github/nakulov/uidesign/compose/core/appearance/AppearanceExt.kt:25` — нажатое состояние `Control`
