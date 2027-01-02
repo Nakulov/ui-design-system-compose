@@ -39,9 +39,6 @@ internal class PressRippleNode(
         ),
     ) as DrawModifierNode
 
-    // DrawModifierNode рисует только со своим получателем: draw — расширение ContentDrawScope внутри узла.
-    private val drawConsumer: DrawModifierNode.(ContentDrawScope) -> Unit = { scope -> scope.draw() }
-
     override fun ContentDrawScope.draw() {
         drawContent()
         val outline = shape.createOutline(
@@ -53,7 +50,12 @@ internal class PressRippleNode(
         path.addOutline(outline)
         val rippleScope = ContentlessDrawScope(this)
         clipPath(path) {
-            rippleNode.drawConsumer(rippleScope)
+            rippleNode.drawTo(rippleScope)
         }
     }
+}
+
+// DrawModifierNode рисует только со своим получателем: draw — расширение ContentDrawScope внутри узла.
+private fun DrawModifierNode.drawTo(scope: ContentDrawScope) {
+    scope.draw()
 }

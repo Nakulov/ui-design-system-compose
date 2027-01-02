@@ -1,6 +1,9 @@
 package io.github.nakulov.uidesign.compose.core.event
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
@@ -8,6 +11,8 @@ import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.uidesign.core.event.Event
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.coJustRun
+import io.mockk.coVerifySequence
 import io.mockk.confirmVerified
 import io.mockk.justRun
 import io.mockk.mockk
@@ -110,6 +115,25 @@ class EventModifierExtSpec : BehaviorSpec({
             scene.sendPointerEvent(PointerEventType.Release, makeSceneCenter())
             then {
                 verifySequence { eventConsumer(makeLongPress()) }
+            }
+        }
+    }
+
+    given(name = "нажатие и отпускание пишутся в переданный interactionSource") {
+        val interactionSource = mockk<MutableInteractionSource> {
+            coJustRun { emit(any()) }
+        }
+        val scene = makeClickScene(interactionSource, eventConsumer)
+        `when` {
+            scene.render()
+            // Касание, а не мышь: мышь добавляет в источник ещё и наведение.
+            scene.sendPointerEvent(PointerEventType.Press, makeSceneCenter(), type = PointerType.Touch)
+            scene.sendPointerEvent(PointerEventType.Release, makeSceneCenter(), type = PointerType.Touch)
+            then {
+                coVerifySequence {
+                    interactionSource.emit(ofType<PressInteraction.Press>())
+                    interactionSource.emit(ofType<PressInteraction.Release>())
+                }
             }
         }
     }

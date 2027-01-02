@@ -38,13 +38,18 @@ class PressRippleSpec : BehaviorSpec({
         nameFn = { case -> "волна разошлась: ${case.arg1}" },
         case(
             arg1 = "центр",
-            arg2 = Color(color = 0xFF00007F),
+            arg2 = Color(BLUE_UNDER_RIPPLE),
             arg3 = IntOffset(x = 50, y = 50),
         ),
         case(
             arg1 = "край круга",
-            arg2 = Color(color = 0xFF00007F),
+            arg2 = Color(BLUE_UNDER_RIPPLE),
             arg3 = IntOffset(x = 50, y = 4),
+        ),
+        case(
+            arg1 = "содержимое под волной",
+            arg2 = Color(color = 0xFF7F0000),
+            arg3 = IntOffset(x = 25, y = 55),
         ),
         case(
             arg1 = "содержимое в срезанном углу",

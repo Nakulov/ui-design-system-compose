@@ -67,6 +67,18 @@ fun makeNestedScene(
     }
 }
 
+fun makeClickScene(interactionSource: MutableInteractionSource, eventConsumer: (Event) -> Unit): ImageComposeScene {
+    return ImageComposeScene(width = SCENE_SIZE, height = SCENE_SIZE) {
+        val modifier = Modifier.fillMaxSize()
+            .makeEvents(
+                setOf(makeClick()),
+                interactionSource,
+                eventConsumer = eventConsumer,
+            )
+        Box(modifier)
+    }
+}
+
 fun makeInstantLongPressScene(events: Set<Event>, eventConsumer: (Event) -> Unit): ImageComposeScene {
     val viewConfiguration = makeInstantLongPressConfiguration()
     return ImageComposeScene(width = SCENE_SIZE, height = SCENE_SIZE) {
